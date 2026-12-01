@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nell's Memory Room</title>
+<meta name="description" content="An optional VR room from Still Here. Nell's memories drift away. You can hold some of them, but not all.">
+<meta name="theme-color" content="#1D2232">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #1D2232; color: #E6E1D3; font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
+  .intro { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 5; max-width: 34rem; background: rgba(20, 24, 38, .85); border: 1px solid rgba(230, 225, 211, .25); border-radius: 12px; padding: 1rem 1.2rem; line-height: 1.55; }
+  .intro h1 { font-size: 1.15rem; margin: 0 0 .3rem; }
+  .intro p { margin: 0 0 .5rem; }
+  .intro a, .intro button { color: #F1C987; }
+  .intro button { font: inherit; background: none; border: 1px solid rgba(230, 225, 211, .3); border-radius: 8px; padding: .4rem .8rem; cursor: pointer; min-height: 44px; }
+  #status { font-weight: 700; }
+</style>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<script>
+  /* A memory slowly fades unless you hold it. You can hold three at once. */
+  const HOLD_MAX = 3;
+  const held = [];
+  function setStatus(t) { const s = document.getElementById('status'); if (s) s.textContent = t; }
+
+  AFRAME.registerComponent('memory', {
+    schema: { life: { default: 40 }, angle: { default: 0 }, radius: { default: 3.2 }, height: { default: 1.6 } },
+    init() {
+      this.left = this.data.life + Math.random() * 15;
+      this.held = false; this.gone = false; this.a = this.data.angle;
+      this.el.classList.add('clickable');
+      this.el.addEventListener('click', () => this.toggle());
+    },
+    toggle() {
+      if (this.gone) return;
+      if (this.held) { this.release(); return; }
+      if (held.length >= HOLD_MAX) { held[0].release(); setStatus("You can't hold them all. One slips away."); }
+      else setStatus('Holding: ' + this.el.getAttribute('data-name'));
+      this.held = true; held.push(this);
+      this.el.setAttribute('material', 'color', '#E3A247');
+    },
+    release() {
+      this.held = false; const i = held.indexOf(this); if (i > -1) held.splice(i, 1);
+      this.el.setAttribute('material', 'color', '#E6E1D3');
+    },
+    tick(t, dt) {
+      if (this.gone) return;
+      const s = dt / 1000;
+      this.a += s * 0.04;
+      const r = this.data.radius + (this.held ? -0.6 : 0);
+      this.el.object3D.position.set(Math.sin(this.a) * r, this.data.height + Math.sin(t / 1800 + this.data.angle) * 0.12, -Math.cos(this.a) * r);
+      this.el.object3D.lookAt(0, 1.6, 0);
+      if (this.held) { this.left = Math.min(this.data.life, this.left + s * 2); }
+      else this.left -= s;
+      const o = Math.max(0, Math.min(1, this.left / 12));
+      this.el.setAttribute('material', 'opacity', 0.15 + o * 0.85);
+      const txt = this.el.querySelector('a-text'); if (txt) txt.setAttribute('opacity', o);
+      if (this.left <= 0) {
+        this.gone = true; this.el.setAttribute('visible', false); this.el.classList.remove('clickable');
+        const remaining = document.querySelectorAll('[memory]').length - document.querySelectorAll('[memory][visible="false"]').length;
+        if (!document.querySelector('[memory]:not([visible="false"])')) {
+          setStatus('Every memory has gone. The ones that last are the ones written down.');
+          document.getElementById('end').setAttribute('visible', true);
+        } else setStatus(this.el.getAttribute('data-name') + ' has faded.');
+      }
+    }
+  });
+
+  AFRAME.registerComponent('flicker', {
+    tick(t) { this.el.setAttribute('light', 'intensity', 1.1 + Math.sin(t / 130) * 0.08 + Math.sin(t / 47) * 0.05); }
+  });
+</script>
+</head>
+<body>
+<div class="intro" role="region" aria-label="About this room">
+  <h1>Nell's memory room</h1>
+  <p>Her memories drift around you and slowly fade. Look at one (or click it) to hold it. You can only hold three at a time.</p>
+  <p id="status" aria-live="polite">Nothing held yet.</p>
+  <p><a href="./">Back to Still Here</a> · <a href="./#plan">Go to the plan</a> · <button type="button" onclick="this.closest('.intro').hidden = true">Hide this</button></p>
+</div>
+
+<a-scene renderer="colorManagement: true" fog="type: exponential; color: #141826; density: 0.12" background="color: #141826" cursor="rayOrigin: mouse" raycaster="objects: .clickable" vr-mode-ui="enabled: true">
+  <a-entity light="type: ambient; color: #3A4466; intensity: 0.5"></a-entity>
+  <a-entity light="type: point; color: #E3A247; intensity: 1.1; distance: 9; decay: 1.5" position="0 2.2 0" flicker></a-entity>
+
+  <a-circle radius="12" rotation="-90 0 0" color="#22283A"></a-circle>
+  <a-cylinder position="0 0.45 0" radius="0.45" height="0.9" color="#3A2C22"></a-cylinder>
+  <a-sphere position="0 1.15 0" radius="0.18" color="#FFE7A8" material="emissive: #E3A247; emissiveIntensity: 1"></a-sphere>
+
+  <a-plane memory="angle: 0" data-name="Sunday lemon drizzle" width="1.5" height="0.9" material="color: #E6E1D3; transparent: true; side: double">
+    <a-text value="Sunday lemon drizzle.\n225 of everything, two lemons." align="center" color="#2A2E26" width="1.4" position="0 0 0.01"></a-text>
+  </a-plane>
+  <a-plane memory="angle: 1.05; height: 1.9" data-name="Tom, Whitby, 1979" width="1.5" height="0.9" material="color: #E6E1D3; transparent: true; side: double">
+    <a-text value="Tom and me, Whitby, 1979.\nHe bought me chips in the rain." align="center" color="#2A2E26" width="1.4" position="0 0 0.01"></a-text>
+  </a-plane>
+  <a-plane memory="angle: 2.1; height: 1.4" data-name="Ruby's sweet peas" width="1.5" height="0.9" material="color: #E6E1D3; transparent: true; side: double">
+    <a-text value="Ruby planting sweet peas.\nShe named every one." align="center" color="#2A2E26" width="1.4" position="0 0 0.01"></a-text>
+  </a-plane>
+  <a-plane memory="angle: 3.15; height: 1.8" data-name="The red door" width="1.5" height="0.9" material="color: #E6E1D3; transparent: true; side: double">
+    <a-text value="Home: a red door,\nand the sound of the sea." align="center" color="#2A2E26" width="1.4" position="0 0 0.01"></a-text>
+  </a-plane>
+  <a-plane memory="angle: 4.2; height: 1.5" data-name="Your name" width="1.5" height="0.9" material="color: #E6E1D3; transparent: true; side: double">
+    <a-text value="Your name.\nShe always knew you were hers." align="center" color="#2A2E26" width="1.4" position="0 0 0.01"></a-text>
+  </a-plane>
+  <a-plane memory="angle: 5.25; height: 1.7" data-name="The blue folder" width="1.5" height="0.9" material="color: #E6E1D3; transparent: true; side: double">
+    <a-text value="The blue folder.\nShe meant to fill it in." align="center" color="#2A2E26" width="1.4" position="0 0 0.01"></a-text>
+  </a-plane>
+
+  <a-text id="end" visible="false" value="The ones that last are the ones written down." align="center" color="#F1C987" width="5" position="0 2.4 -3"></a-text>
+
+  <a-entity camera look-controls wasd-controls="acceleration: 12" position="0 1.6 0">
+    <a-cursor fuse="true" fuse-timeout="1400" raycaster="objects: .clickable" color="#F1C987"></a-cursor>
+  </a-entity>
+</a-scene>
+</body>
+</html>

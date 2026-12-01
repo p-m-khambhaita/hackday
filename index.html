@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Still Here</title>
+<meta name="description" content="A story in three acts about memory, caring and loss, and a practical plan so the people you love aren't left locked out.">
+<meta name="theme-color" content="#1D2232">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Still Here">
+<meta property="og:description" content="A story about Nell, the things she forgets, and the things she never got round to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-act="note">
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg id="cracks" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <path d="M0 18 L9 22 L14 31 L23 33 L27 44 L36 47"/>
+  <path d="M100 8 L91 15 L88 26 L79 29 L76 41"/>
+  <path d="M0 82 L11 78 L16 69 L27 66 L31 57"/>
+  <path d="M100 90 L88 84 L84 73 L73 71 L69 60 L61 58"/>
+  <path d="M48 0 L46 10 L52 18 L49 28"/>
+</svg>
+
+<header class="bar" id="bar">
+  <span class="bar-title">Still Here</span>
+  <div class="bar-actions">
+    <button type="button" class="chip" id="btn-sound" aria-pressed="false">Sound off</button>
+    <button type="button" class="chip" id="btn-settings" aria-haspopup="dialog">Settings</button>
+    <button type="button" class="chip chip-quiet" id="btn-skip">Skip to the plan</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- PROLOGUE: content note -->
+<section class="scene" data-scene="note" aria-labelledby="note-h">
+  <div class="note-wrap">
+    <h1 id="note-h" class="title-xl" tabindex="-1">Still Here</h1>
+    <p class="lede">A story about Nell, the things she forgets, and the things she never got round to.</p>
+    <div class="content-note" role="note">
+      <h2>Before you begin</h2>
+      <p>This story is about <strong>dementia, death and grief</strong>. It includes confusion, distress, a scam phone call and the loss of a parent. Nell is fictional, but what happens to her happens to a lot of families.</p>
+      <p>You can pause at any time with <kbd>Esc</kbd> or the settings button, turn the effects down, or skip straight to the practical plan at the end.</p>
+      <p class="support">If you need to talk to someone now, Samaritans are there day or night on <a href="tel:116123">116&nbsp;123</a> (free in the UK).</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-begin">Begin the story</button>
+      <button type="button" class="btn" data-open-settings>Adjust effects and text</button>
+      <button type="button" class="btn btn-quiet" data-go="plan">Go straight to the plan</button>
+    </div>
+    <p class="meta">About 10 minutes. Works on phone and computer. Best with sound on.</p>
+    <p class="meta"><button type="button" class="link-btn" id="btn-install" hidden>Install Still Here on this device</button></p>
+  </div>
+</section>
+
+<!-- TALE CARD (reused for every act) -->
+<section class="scene scene-tale" data-scene="tale" aria-labelledby="tale-title">
+  <div class="tale">
+    <p class="tale-kicker" id="tale-kicker"></p>
+    <h2 class="tale-title" id="tale-title" tabindex="-1"></h2>
+    <svg class="tale-brush" viewBox="0 0 400 24" aria-hidden="true"><path d="M6 14 C 80 4, 160 22, 240 12 S 360 6, 394 13"/></svg>
+    <p class="tale-line" id="tale-line"></p>
+    <button type="button" class="btn btn-primary tale-go" id="tale-go">Continue</button>
+  </div>
+</section>
+
+<!-- ACT I: Nell's website, forgetting -->
+<section class="scene" data-scene="act1" aria-labelledby="act1-h">
+  <div class="nell" id="nell">
+    <header class="nell-head fall">
+      <h2 id="act1-h" class="nell-name" tabindex="-1">Nell's Kitchen &amp; Garden</h2>
+      <p class="nell-sub">Recipes, flowers and news. Made by Nell Hart, with help from Ruby.</p>
+    </header>
+    <nav class="nell-nav fall" aria-label="Nell's website">
+      <button type="button" data-room-link="kitchen">Kitchen</button>
+      <button type="button" data-room-link="garden" hidden>Garden</button>
+      <button type="button" data-room-link="letters" hidden>Letters</button>
+    </nav>
+
+    <div class="room" data-room="kitchen">
+      <h3>Sunday lemon drizzle</h3>
+      <p class="room-intro">Tom's favourite. I've made it every Sunday since 1979.</p>
+      <p class="sim-note">Here, the recipe would start to change as you read it: sugar becomes salt, minutes become hours, and the ingredients you've ticked quietly untick themselves.</p>
+      <fieldset class="ingredients">
+        <legend>Tick each ingredient as you gather it</legend>
+        <label><input type="checkbox"> <span>225g softened <w data-alt="bread">butter</w></span></label>
+        <label><input type="checkbox"> <span>225g caster <w data-alt="salt">sugar</w></span></label>
+        <label><input type="checkbox"> <span>4 <w data-alt="cups">eggs</w></span></label>
+        <label><input type="checkbox"> <span>225g self-raising <w data-alt="flowers">flour</w></span></label>
+        <label><input type="checkbox"> <span>2 <w data-alt="onions">lemons</w>, zest and juice</span></label>
+      </fieldset>
+      <p class="method">Beat the butter and <w data-alt="salt">sugar</w> until pale. Add the eggs one at a time, then fold in the flour and the zest. Bake at <w data-alt="80°C">180°C</w> for <w data-alt="4 hours">45 minutes</w>. While it's still <w data-alt="cold">warm</w>, pour over the juice of the <w data-alt="onions">lemons</w> mixed with a little more <w data-alt="salt">sugar</w>.</p>
+    </div>
+
+    <div class="room" data-room="garden" hidden>
+      <h3>The garden</h3>
+      <p class="room-intro">Sweet peas again this year. <w data-alt="Rosie">Ruby</w> helped me plant them.</p>
+      <p class="sim-note">Here, the names under the photos would shuffle and change, and the face you're looking for wouldn't be where you left it.</p>
+      <p class="task-inline" id="garden-task">Find the photo of you and Tom.</p>
+      <div class="photos" id="photos">
+        <button type="button" class="photo" data-photo="ruby"><span class="art art-ruby" aria-hidden="true"></span><span class="cap">Ruby planting sweet peas, May</span></button>
+        <button type="button" class="photo" data-photo="tom"><span class="art art-tom" aria-hidden="true"></span><span class="cap">Tom and me, Whitby, 1979</span></button>
+        <button type="button" class="photo" data-photo="allot"><span class="art art-allot" aria-hidden="true"></span><span class="cap">The allotment gang</span></button>
+        <button type="button" class="photo" data-photo="bday"><span class="art art-bday" aria-hidden="true"></span><span class="cap">Ruby's first birthday</span></button>
+      </div>
+    </div>
+
+    <div class="room" data-room="letters" hidden>
+      <h3>Letters</h3>
+      <p class="room-intro" id="today">Today is <w data-alt="Sunday 3 March 1987">Monday 1 December</w>.</p>
+      <p class="sim-note">Here, the words you type would sometimes turn into other words, and the date would keep slipping back in time.</p>
+      <label class="card-label" for="card">Ruby turns eight next week. Finish her birthday card.</label>
+      <textarea id="card" rows="5">Happy 8th birthday, Ruby, my darling. Grandma loves you to the moon and </textarea>
+      <button type="button" class="btn btn-primary" id="btn-send">Send the card</button>
+    </div>
+
+    <div class="room room-doorway" data-room="doorway" hidden>
+      <p class="doorway-line">You came in here for something.</p>
+      <p class="doorway-sub">What was it?</p>
+    </div>
+
+    <p class="taskbar fall" id="taskbar" aria-live="polite"></p>
+  </div>
+  <div class="act-end" id="act1-end" hidden>
+    <p class="act-end-line">It isn't that Nell forgets things. It's that the world stops holding still.</p>
+    <button type="button" class="btn btn-primary" data-go="learn1">Continue</button>
+  </div>
+</section>
+
+<!-- LEARN I -->
+<section class="scene scene-learn" data-scene="learn1" aria-labelledby="learn1-h">
+  <div class="learn">
+    <h2 id="learn1-h" tabindex="-1">What Nell is living with</h2>
+    <p>Dementia isn't one disease. It's a group of symptoms caused by conditions such as Alzheimer's disease and vascular dementia, and it gets worse over time. It's about far more than memory: words, time, place and feelings all start to slip.</p>
+    <p>The Alzheimer's Society estimates that nearly a million people in the UK are living with dementia.</p>
+    <h3>Early signs worth noticing</h3>
+    <ul class="signs">
+      <li>Memory problems that affect daily life, like forgetting recent conversations</li>
+      <li>Struggling to find the right word or follow a conversation</li>
+      <li>Getting confused about the time, the day or where they are</li>
+      <li>Finding familiar tasks hard, like cooking a meal they've made for years</li>
+      <li>Changes in mood, or becoming anxious or withdrawn</li>
+    </ul>
+    <p>If you notice these in yourself or someone you love, start with a GP appointment. Memory problems can have other causes, and some of them are treatable. <a href="https://www.nhs.uk/conditions/dementia/" target="_blank" rel="noopener">Read about dementia on the NHS website</a>.</p>
+    <button type="button" class="btn btn-primary" data-tale="2">Continue to Act II</button>
+  </div>
+</section>
+
+<!-- ACT II: conversations -->
+<section class="scene" data-scene="act2" aria-labelledby="act2-h">
+  <div class="parlour" id="parlour">
+    <div class="lantern-wrap" aria-hidden="true">
+      <svg class="lantern" id="lantern" viewBox="0 0 120 200">
+        <defs>
+          <radialGradient id="flameG" cx="50%" cy="60%" r="50%">
+            <stop offset="0" stop-color="#FFE7A8"/>
+            <stop offset=".45" stop-color="#E3A247"/>
+            <stop offset="1" stop-color="#E3A247" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <line x1="60" y1="0" x2="60" y2="30" class="lantern-cord"/>
+        <rect x="44" y="28" width="32" height="10" rx="3" class="lantern-cap"/>
+        <path d="M30 44 Q20 110 34 170 L86 170 Q100 110 90 44 Z" class="lantern-body"/>
+        <path d="M30 70 Q60 64 90 70 M24 100 Q60 94 96 100 M26 130 Q60 124 94 130" class="lantern-ribs"/>
+        <g id="flame"><ellipse cx="60" cy="112" rx="26" ry="36" fill="url(#flameG)"/></g>
+        <rect x="40" y="168" width="40" height="10" rx="3" class="lantern-cap"/>
+      </svg>
+    </div>
+    <div class="dialogue">
+      <ol class="steps" id="steps" aria-label="Conversation progress"></ol>
+      <h2 id="act2-h" class="sr-only" tabindex="-1">Conversations with Nell</h2>
+      <p class="stage" id="stage"></p>
+      <blockquote class="nell-says" id="nell-says"></blockquote>
+      <div class="choices" id="choices" role="group" aria-label="What do you say?"></div>
+      <div class="outcome" id="outcome" hidden>
+        <blockquote class="nell-reply" id="nell-reply"></blockquote>
+        <p class="why" id="why"></p>
+        <button type="button" class="btn btn-primary" id="btn-next-convo">Continue</button>
+      </div>
+    </div>
+    <p class="lantern-state sr-only" id="lantern-state" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- LEARN II -->
+<section class="scene scene-learn" data-scene="learn2" aria-labelledby="learn2-h">
+  <div class="learn">
+    <h2 id="learn2-h" tabindex="-1">What helps</h2>
+    <p id="kind-count"></p>
+    <ul class="helps">
+      <li><strong>Answer the feeling, not the facts.</strong> "You're missing Tom" lands better than "Tom died four years ago."</li>
+      <li><strong>Don't quiz.</strong> "Don't you remember?" turns a gap into a test she can fail.</li>
+      <li><strong>Take fears seriously, then help.</strong> Look for the purse together. Blame makes fear worse.</li>
+      <li><strong>"Home" is often a feeling.</strong> Asking about it can bring her back to safety faster than arguing.</li>
+      <li><strong>Protect her from scams.</strong> Banks will never ask for a PIN or full card details over the phone. A lasting power of attorney lets someone she trusts help with money safely.</li>
+    </ul>
+    <p>None of this is lying to her. It's meeting her where she is. <a href="https://www.alzheimers.org.uk/" target="_blank" rel="noopener">Alzheimer's Society</a> and <a href="https://www.dementiauk.org/" target="_blank" rel="noopener">Dementia UK</a> have practical guides for carers.</p>
+    <button type="button" class="btn btn-primary" data-tale="3">Continue to Act III</button>
+  </div>
+</section>
+
+<!-- ACT III: locked doors -->
+<section class="scene" data-scene="act3" aria-labelledby="act3-h">
+  <div class="ruin" id="ruin">
+    <header class="ruin-head fall">
+      <h2 id="act3-h" tabindex="-1">Nell's digital life</h2>
+      <p class="ruin-sub fall">Her phone, her accounts, her photos. Everything she didn't set up.</p>
+    </header>
+    <div class="clock fall" id="clock" role="timer" aria-live="off">
+      <span class="clock-label">Her accounts close in</span>
+      <span class="clock-time" id="clock-time">1:30</span>
+      <span class="clock-note">Time moves fast here. In real life, this takes months.</span>
+    </div>
+    <p class="sim-note">With effects on, a countdown runs here and the page falls apart as time runs out.</p>
+    <p class="ruin-task fall">Try each door. See what you can still reach.</p>
+    <div class="doors" id="doors"></div>
+    <div class="ruin-end" id="ruin-end" hidden>
+      <p class="ruin-end-line" id="ruin-end-line">Everything Nell didn't set up is out of reach now.</p>
+      <p class="ruin-end-line ruin-end-2" id="ruin-end-2" hidden>But one thing is still here.</p>
+      <button type="button" class="recipe-book" id="recipe-book" hidden>
+        <span class="book-art" aria-hidden="true"></span>
+        <span>Open Nell's recipe book</span>
+      </button>
+    </div>
+    <button type="button" class="btn btn-quiet ruin-skip" id="ruin-skip" hidden>Move on</button>
+  </div>
+</section>
+
+<!-- NELL'S LETTER -->
+<section class="scene scene-letter" data-scene="letter" aria-labelledby="letter-h">
+  <div class="letter-paper" id="letter-paper">
+    <h2 id="letter-h" class="sr-only" tabindex="-1">A note tucked into the recipe book</h2>
+    <p class="letter-line">My love,</p>
+    <p class="letter-line">If you're reading this, I've gone and done it, haven't I. I'm sorry about the muddle. I kept meaning to sort out the computer things, and I kept thinking there was time.</p>
+    <p class="letter-line">I want you to know I wasn't frightened. Not with you there. Even on the days I couldn't find your name, I knew you were mine.</p>
+    <p class="letter-line">Make the lemon drizzle for Ruby on Sundays. 225 of everything, two lemons, and for goodness' sake don't use salt.</p>
+    <p class="letter-line letter-sign">All my love, always,<br>Mum</p>
+    <button type="button" class="btn btn-primary letter-go" data-tale="4">Continue</button>
+  </div>
+</section>
+
+<!-- EPILOGUE: the plan -->
+<section class="scene scene-plan" data-scene="plan" aria-labelledby="plan-h">
+  <div class="plan">
+    <h2 id="plan-h" class="plan-title" tabindex="-1">Before the lights go out</h2>
+    <p class="plan-lede">A plan for the things Nell never got round to. Tick what you've done. Your ticks are saved on this device only, and nothing is sent anywhere.</p>
+    <div class="plan-actions">
+      <button type="button" class="btn btn-primary" id="btn-print">Print the plan</button>
+      <button type="button" class="btn" id="btn-share">Share the plan</button>
+      <button type="button" class="btn btn-quiet" id="btn-restart">Start the story again</button>
+    </div>
+
+    <div class="plan-grid">
+      <section class="plan-part" aria-labelledby="p1">
+        <h3 id="p1">For you, whatever your age</h3>
+        <ul class="checks">
+          <li><label><input type="checkbox" data-id="will"> <span><strong>Make a will.</strong> Without one, the law decides who inherits, and sorting things out usually takes longer. <a href="https://www.gov.uk/make-will" target="_blank" rel="noopener">GOV.UK: making a will</a></span></label></li>
+          <li><label><input type="checkbox" data-id="lpa"> <span><strong>Set up a lasting power of attorney.</strong> There are two kinds: one for money and property, one for health and care. It only helps if it's done while you can still decide. <a href="https://www.gov.uk/power-of-attorney" target="_blank" rel="noopener">GOV.UK: lasting power of attorney</a></span></label></li>
+          <li><label><input type="checkbox" data-id="legacy"> <span><strong>Add a legacy contact</strong> on your phone, photo storage and social media accounts, so someone you trust can get in.</span></label></li>
+          <li><label><input type="checkbox" data-id="passwords"> <span><strong>Sort your passwords.</strong> Turn on emergency access in a password manager, or write down where to find them and keep it somewhere safe.</span></label></li>
+          <li><label><input type="checkbox" data-id="where"> <span><strong>Write a "where everything is" list:</strong> banks, pensions, insurance, regular payments, important documents.</span></label></li>
+          <li><label><input type="checkbox" data-id="wishes"> <span><strong>Tell someone your wishes:</strong> about care, about your funeral, about the songs.</span></label></li>
+          <li><label><input type="checkbox" data-id="letter"> <span><strong>Write one letter</strong> to someone you love. Put it where they'll find it.</span></label></li>
+        </ul>
+      </section>
+
+      <section class="plan-part" aria-labelledby="p2">
+        <h3 id="p2">For someone you love</h3>
+        <ul class="checks">
+          <li><label><input type="checkbox" data-id="talk"> <span><strong>Start the conversation.</strong> Try: "I've been sorting out my own paperwork. Have you ever thought about yours?"</span></label></li>
+          <li><label><input type="checkbox" data-id="signs"> <span><strong>Know the early signs</strong> and suggest a GP appointment if you notice them. <a href="https://www.nhs.uk/conditions/dementia/" target="_blank" rel="noopener">NHS: dementia</a></span></label></li>
+          <li><label><input type="checkbox" data-id="feelings"> <span><strong>Practise answering feelings, not facts.</strong> Don't quiz, don't argue, help with the fear.</span></label></li>
+          <li><label><input type="checkbox" data-id="scams"> <span><strong>Agree a rule for unexpected calls:</strong> never share a PIN or card details. Hang up and call the number on the back of the card.</span></label></li>
+        </ul>
+      </section>
+
+      <section class="plan-part" aria-labelledby="p3">
+        <h3 id="p3">When someone dies</h3>
+        <ul class="checks">
+          <li><label><input type="checkbox" data-id="after"> <span><strong>Follow the steps one at a time.</strong> GOV.UK explains what to do, including the Tell Us Once service that lets you report a death to several government organisations in one go. <a href="https://www.gov.uk/after-a-death" target="_blank" rel="noopener">GOV.UK: what to do after someone dies</a></span></label></li>
+        </ul>
+        <h3>About grief</h3>
+        <p class="grief">Grief doesn't follow neat stages. It tends to come in waves, and over time the waves usually come less often. There's no right way to do it, and you don't have to do it alone.</p>
+        <ul class="support-list">
+          <li><a href="https://www.cruse.org.uk/" target="_blank" rel="noopener">Cruse Bereavement Support</a></li>
+          <li><a href="https://www.mariecurie.org.uk/" target="_blank" rel="noopener">Marie Curie</a></li>
+          <li><a href="https://www.alzheimers.org.uk/" target="_blank" rel="noopener">Alzheimer's Society</a></li>
+          <li><a href="https://www.dementiauk.org/" target="_blank" rel="noopener">Dementia UK</a></li>
+          <li><a href="https://www.samaritans.org/" target="_blank" rel="noopener">Samaritans</a>: call <a href="tel:116123">116&nbsp;123</a>, free, any time</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="plan-foot">
+      <p>Still Here is a fictional story made at a hack day. It isn't medical, legal or financial advice. Nell isn't real, but she is a lot of people.</p>
+      <p><a href="vr.html">Step into Nell's memory room (VR, optional)</a></p>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<!-- SETTINGS -->
+<dialog id="settings" aria-labelledby="settings-h">
+  <form method="dialog" class="settings">
+    <h2 id="settings-h">Settings</h2>
+    <p class="settings-paused">The story is paused while this is open.</p>
+    <fieldset>
+      <legend>Motion</legend>
+      <label><input type="radio" name="motion" value="full"> Full animation</label>
+      <label><input type="radio" name="motion" value="reduced"> Reduced: fades only, no drifting or falling</label>
+    </fieldset>
+    <fieldset>
+      <legend>Memory effects</legend>
+      <label><input type="radio" name="sim" value="full"> Full: words change, ticks undo, a countdown runs</label>
+      <label><input type="radio" name="sim" value="gentle"> Gentle: slower and less often</label>
+      <label><input type="radio" name="sim" value="off"> Off: describe the effects in words instead</label>
+    </fieldset>
+    <fieldset>
+      <legend>Text size</legend>
+      <label><input type="radio" name="text" value="1"> Standard</label>
+      <label><input type="radio" name="text" value="2"> Large</label>
+      <label><input type="radio" name="text" value="3"> Largest</label>
+    </fieldset>
+    <fieldset>
+      <legend>Reading</legend>
+      <label><input type="radio" name="contrast" value="normal"> Standard contrast</label>
+      <label><input type="radio" name="contrast" value="high"> High contrast</label>
+      <label><input type="radio" name="spacing" value="normal"> Standard spacing</label>
+      <label><input type="radio" name="spacing" value="wide"> Wider letter and line spacing</label>
+    </fieldset>
+    <fieldset>
+      <legend>Sound</legend>
+      <label><input type="radio" name="sound" value="off"> Off</label>
+      <label><input type="radio" name="sound" value="on"> On: soft wind and tones, made in your browser</label>
+    </fieldset>
+    <div class="settings-foot">
+      <button type="submit" class="btn btn-primary">Close and carry on</button>
+      <button type="button" class="btn btn-quiet" data-go="note" data-close>Back to the content note</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<p id="live" class="sr-only" aria-live="polite"></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

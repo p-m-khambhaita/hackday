@@ -1,0 +1,59 @@
+# CONTEXT — Still Here
+
+Living status doc. **Update this whenever you finish a slice of work.** Read `PRD.md` for the why and `AGENTS.md` for how to work here.
+
+## What this is
+
+A static, story-driven website about dementia, caring and preparing for death. Hack day project, 1 Dec 2026. Everything is fictional.
+
+- Live: https://p-m-khambhaita.github.io/still-here/
+- Repo: https://github.com/p-m-khambhaita/still-here
+- Hosting: GitHub Pages from `main` / root. No build step.
+
+## File map
+
+| Path | What it does |
+|---|---|
+| `index.html` | All scenes as `<section class="scene" data-scene="…">`. Only one is visible at a time. |
+| `css/style.css` | Design tokens (`:root`), per-act themes (`body[data-act]`), components, print styles, accessibility modes |
+| `js/app.js` | Scene engine (`go(id)`), settings, tale cards, Acts I–III logic, plan checklist, PWA registration |
+| `js/fx.js` | Visual effects: particle canvas + guiding wind, word swaps, collapse, cracks |
+| `js/audio.js` | Generated ambient sound (Web Audio, no files). Off by default. |
+| `vr.html` | Optional VR memory room (A-Frame) |
+| `sw.js`, `manifest.webmanifest`, `icons/` | PWA (offline + install) |
+| `PRD.md` | Product requirements v1 |
+
+## Scene order
+
+`note` → `tale-1` → `act1` → `learn-1` → `tale-2` → `act2` → `learn-2` → `tale-3` → `act3` → `letter` → `tale-4` → `plan`
+
+## Design tokens
+
+- Fonts: **Shippori Mincho** (story, titles), **Atkinson Hyperlegible** (UI, body). Google Fonts.
+- Colours: indigo `#1D2232`, moon paper `#E6E1D3`, lantern `#E3A247`, maple `#A33A3A`, moss `#6F8A66`, mist `#8E9AB0`.
+- Each act sets `body[data-act]`, which changes the sky gradient and particles.
+
+## Libraries (CDN, pinned)
+
+- anime.js 3.2.2 (cdnjs)
+- A-Frame 1.6.0 (VR page only)
+
+## Settings (localStorage key `stillhere.settings`)
+
+`motion` (full|reduced), `sim` (full|gentle|off), `text` (1|2|3), `contrast` (normal|high), `spacing` (normal|wide), `sound` (on|off). They're applied as `data-*` attributes on `<html>`.
+
+## Status
+
+- [x] PRD v1
+- [x] Core scenes, Acts I–III, plan
+- [x] Accessibility settings + content note
+- [x] PWA + icons
+- [x] VR room (basic)
+- [ ] Peer test feedback
+- [ ] Stretch: other neurological conditions wing
+- [ ] Stretch: narration / audio description
+
+## Known issues / notes
+
+- Ticks on the plan are saved on this device only.
+- Speech/VR features depend on browser support; everything has a non-VR path.
