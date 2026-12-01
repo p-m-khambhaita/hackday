@@ -2,7 +2,7 @@
 
 Six small first-person stories about memory, loneliness, access and the ordinary things that connect us.
 
-[Play Still Here](https://p-m-khambhaita.github.io/hackday/) · [Story, player guide and product design](https://p-m-khambhaita.github.io/hackday/product.html)
+[Play Still Here](https://p-m-khambhaita.github.io/hackday/) · [Watch the guided demo](https://p-m-khambhaita.github.io/hackday/?demo=1) · [Story, player guide and product design](https://p-m-khambhaita.github.io/hackday/product.html)
 
 Play as Nell, Sam, Imani, or Nell’s adult child. Walk through a familiar room, handle a small task and make choices that change the objects around you. These are particular fictional lives: quiet days and infrequent visits matter as much as the moments when someone is there.
 
@@ -12,8 +12,9 @@ Play as Nell, Sam, Imani, or Nell’s adult child. Walk through a familiar room,
 - A map of six unlocked tales in three acts. Every tale identifies its character, place and time. Death and grief require separate consent.
 - Cinematic act/tale openings, mid-scene beats and endings with original artwork, manual pacing, captions, previous/skip controls and reduced motion.
 - Small playable tasks with choices, interruptions and visible consequences. No reflex tests, memory quizzes, forced sensory filters or empathy score.
-- WASD/arrows to move, Q/E to turn and Space to interact while the scene has focus. Phone directional controls, turn buttons, A to interact and B for the map.
-- Equivalent **Objects** controls for every story action, a **Guide me** route to the next object, current objectives, help, contrast/text/motion settings and opt-in sound.
+- WASD/arrows to move, **Mouse look** to capture the pointer, Q/E or dragging to look and Space to interact while the scene has focus. Escape releases the mouse. Phone directional controls, turn buttons, A to interact and B for the map.
+- Directed tasks with a floor trail, objective beacon and **Go to [object]** shortcut. Equivalent **Objects** controls preserve every story action, with help, contrast/text/motion settings and opt-in sound.
+- An optional eight-highlight **Demo** tour with automatic walking and story choices, explanatory callouts, pause/resume, next, replay and exit. It skips grief and leaves saved story progress unchanged. Reduced motion uses camera cuts.
 - Local progress, a notebook, a printable plan and public support links. No account, telemetry, private reflections or backend.
 
 This is a **playable review edition**, not a claim to reproduce a disability or provide grief treatment. Disabled and bereaved contributor review, assistive-technology evaluation, physical-device testing and impact evaluation remain required. Playing time and emotional/behavioural outcomes are not established.
@@ -41,6 +42,7 @@ node --test tests/*.test.cjs
 - [Product design](docs/product-design.md): interface, narrative and design rationale.
 - [Research](docs/research.md): sources and limitations.
 - [Art direction](docs/art-direction.md): original generated assets and provenance.
+- [Development verification](docs/qa.md): browser checks and remaining review.
 - [Technical context](CONTEXT.md): current files, state and remaining work.
 
 The earlier companion-led Sunday-book prototype is retained at `book.html` with its own save data and regression tests. It is not the primary game. Older `js/app.js`, `js/fx.js`, `js/audio.js`, `css/style.css` and `vr.html` are unlinked references.

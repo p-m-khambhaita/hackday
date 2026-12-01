@@ -204,7 +204,49 @@ for (const scope of ['/', '/hackday/']) {
     assert.equal(unavailable.response.type, 'error', 'A missing fallback is an explicit network error');
     assert.equal(unavailable.response.status, 0);
   });
+
+  test(`offline demo navigation uses the canonical cached document within ${scope}`, async () => {
+    const f = fixture(scope);
+    await f.install();
+    const initialSize = f.cache().size;
+    f.offline();
+    for (const relative of ['./?demo=1', 'index.html?demo=1']) {
+      const result = await f.request(relative, { mode: 'navigate' });
+      assert.equal(result.handled, true, relative);
+      assert.equal(result.response.status, 200);
+      assert.match(result.response.headers.get('Content-Type'), /text\/html/);
+      assert.match(await result.response.text(), /js\/presence-demo\.js/, 'The cached active experience includes demo mode');
+      assert.ok(!f.cache().has(new URL(relative, f.root).href), 'A query-specific cache entry is unnecessary');
+    }
+    assert.equal(f.cache().size, initialSize, 'Demo navigation reuses the existing shell');
+    f.remove('./');
+    const fallback = await f.request('./?demo=1', { mode: 'navigate' });
+    assert.equal(fallback.response.status, 200);
+    assert.match(await fallback.response.text(), /js\/presence-demo\.js/, 'The canonical index fallback also serves the demo link');
+  });
 }
+
+test('online demo navigation preserves its query on the network but refreshes only the canonical cache key', async () => {
+  const f = fixture('/hackday/');
+  await f.install();
+  const body = '<!doctype html><title>Updated demo-capable experience</title>';
+  f.setNetwork(() => new Response(body, { headers: { 'Content-Type': 'text/html' } }));
+  const online = await f.request('./?demo=1', { mode: 'navigate' });
+  assert.equal(await online.response.text(), body);
+  assert.equal(f.fetched.at(-1), 'https://stillhere.example/hackday/?demo=1');
+  assert.ok(f.cache().has('https://stillhere.example/hackday/'));
+  assert.ok(!f.cache().has('https://stillhere.example/hackday/?demo=1'));
+  f.offline();
+  for (const relative of ['./', './?demo=1']) {
+    const result = await f.request(relative, { mode: 'navigate' });
+    assert.equal(await result.response.text(), body, 'Both entry forms use the updated canonical document');
+  }
+  for (const relative of ['./?demo=2', './?demo=1&extra=1', '/other-project/?demo=1', 'https://elsewhere.example/?demo=1']) {
+    assert.equal((await f.request(relative, { mode: 'navigate' })).handled, false, 'No broad query or scope normalization: ' + relative);
+  }
+  assert.equal((await f.request('./?demo=1')).handled, false, 'Only navigation requests receive demo normalization');
+  assert.equal((await f.request('./?demo=1', { method: 'POST', mode: 'navigate' })).handled, false, 'Non-GET requests remain untouched');
+});
 
 test('an offline missing script never receives HTML as a fallback', async () => {
   const f = fixture('/hackday/');

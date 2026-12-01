@@ -13,16 +13,16 @@ function events() {
     dispatch(type,event={}){for(const fn of handlers.get(type)||[])fn(event);}
   };
 }
-function context(checkGeometry=true) {
-  const ctx={draws:0};
-  for(const name of ['setTransform','beginPath','moveTo','lineTo','closePath','fill','stroke','fillRect','arc','fillText'])ctx[name]=(...args)=>{ctx.draws++;if(checkGeometry)for(const value of args)if(typeof value==='number')assert.ok(Number.isFinite(value),name+' must receive finite coordinates');};
+function context(checkGeometry=true,trackStyles=false) {
+  const ctx={draws:0,fillStyles:new Set()};
+  for(const name of ['setTransform','beginPath','moveTo','lineTo','closePath','fill','stroke','fillRect','arc','fillText'])ctx[name]=(...args)=>{ctx.draws++;if(trackStyles&&(name==='fill'||name==='fillRect'))ctx.fillStyles.add(ctx.fillStyle);if(checkGeometry)for(const value of args)if(typeof value==='number')assert.ok(Number.isFinite(value),name+' must receive finite coordinates');};
   ctx.measureText=text=>({width:String(text).length*7});
   for(const name of ['createLinearGradient','createRadialGradient'])ctx[name]=(...args)=>{assert.ok(args.every(Number.isFinite));return{addColorStop(){}};};
   return ctx;
 }
-function fixture({noCanvas=false,resizeObserver=true,checkGeometry=true}={}) {
+function fixture({noCanvas=false,resizeObserver=true,checkGeometry=true,trackStyles=false}={}) {
   let dimensions={width:1200,height:750,left:0,top:0},next=0;
-  const frames=new Map(),ctx=context(checkGeometry),targets=[],moves=[],interactions=[],errors=[],observers=[];
+  const frames=new Map(),ctx=context(checkGeometry,trackStyles),targets=[],moves=[],interactions=[],errors=[],observers=[];
   const canvas={...events(),width:0,height:0,getContext:()=>noCanvas?null:ctx,getBoundingClientRect:()=>dimensions,focus(){this.focused=true;}};
   const window={...events(),devicePixelRatio:3},document={...events(),hidden:false};
   const sandbox={window,document,requestAnimationFrame(fn){const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame(id){frames.delete(id);}};
@@ -144,6 +144,19 @@ test('walkTo travels around furniture at walking speed, faces the target and arr
   assert.equal(f.targets.at(-1).id,'phone');assert.equal(f.world.interact(),true);assert.equal(f.interactions.at(-1),'phone');
   f.tick(60000);assert.equal(arrivals.length,1,'No stale arrival callback runs again');
 });
+test('repeated unpaused synchronization preserves an active walk and its arrival callback',()=>{
+  const f=fixture({checkGeometry:false});let arrivals=0;
+  f.world.setScene({room:'garden',props:[{id:'table',kind:'table',x:0,z:0},{id:'phone',kind:'phone',x:0,z:-3}]});
+  f.world.setPaused(false);assert.equal(f.world.walkTo('phone',()=>arrivals++),true);
+  f.tick(0);f.tick(50);const moving=f.world.getPose();
+  // Dialog closure synchronizes immediately and again when its queued close
+  // event arrives. Both report the same unpaused state during the resumed walk.
+  f.world.setPaused(false);f.world.setPaused(false);
+  assert.equal(f.frames.size,1,'Repeated synchronization must retain the owned walking frame');
+  assert.deepEqual(f.world.getPose(),moving,'Synchronization does not teleport or advance the walk');
+  finishWalk(f);assert.equal(arrivals,1,'The original walk still reaches its destination exactly once');
+  f.world.setPaused(false);assert.equal(f.frames.size,0,'Idle synchronization does not start animation');
+});
 test('walk cancellation prevents callbacks after pause, hide, blur, manual controls, changes and destruction',()=>{
   for(const operation of ['cancel','pause','hide','blur','input','step','look','state','scene','destroy']) {
     const f=fixture({checkGeometry:false});let arrived=0;
@@ -192,4 +205,45 @@ test('automatic walking reaches every authored task before and after its primary
     }
     f.world.destroy();
   }
+});
+test('mouse look accepts horizontal and vertical radians, clamps pitch and preserves number compatibility',()=>{
+  const f=fixture({checkGeometry:false});f.world.setScene({room:'garden',props});f.world.setPaused(false);
+  const initial=f.world.getPose();f.world.look({x:.25,y:.3});
+  assert.ok(f.world.getPose().yaw<initial.yaw,'Positive mouse x looks right');
+  assert.ok(f.world.getPose().pitch>initial.pitch,'Positive mouse y looks down');
+  const horizontal=f.world.getPose().yaw;f.world.look(.2);assert.equal(f.world.getPose().yaw,horizontal+.2,'Legacy numeric look retains its sign');
+  f.world.look({x:NaN,y:100});assert.equal(f.world.getPose().pitch,.9);f.world.look({x:Infinity,y:-100});assert.equal(f.world.getPose().pitch,-.65);
+  assert.ok(Object.values(f.world.getPose()).every(Number.isFinite));
+  f.world.setPaused(true);const paused=f.world.getPose();f.world.look({x:.2,y:.2});assert.deepEqual(f.world.getPose(),paused);
+  f.world.setPaused(false);f.hidden(true);const hidden=f.world.getPose();f.world.look({x:.2,y:.2});assert.deepEqual(f.world.getPose(),hidden);
+});
+test('restoring a saved scene viewpoint preserves mouse-look pitch and validates imported pitch',()=>{
+  const f=fixture({checkGeometry:false});f.world.setScene({room:'garden',props});f.world.setPaused(false);
+  f.world.look({x:.3,y:.45});const saved=f.world.getPose();
+  f.world.setScene({room:'kitchen',props:[]});assert.equal(f.world.getPose().pitch,.14,'A new scene keeps its default view');
+  f.world.setScene({room:'garden',props,spawn:saved});
+  assert.deepEqual(f.world.getPose(),saved,'Returning from a demo restores the full viewpoint');
+  for(const [pitch,expected] of [[100,.9],[-100,-.65],[Infinity,.14],[NaN,.14]]) {
+    f.world.setScene({room:'garden',props,spawn:{...saved,pitch}});
+    assert.equal(f.world.getPose().pitch,expected,'Imported pitch remains finite and within camera limits');
+  }
+});
+test('unlocked dragging supports pitch, while pointer-locked movement is left to the controller',()=>{
+  const f=fixture({checkGeometry:false});f.world.setScene({room:'garden',props});f.world.setPaused(false);
+  const initial=f.world.getPose();f.canvas.dispatch('pointerdown',{button:0,clientX:200,clientY:200});f.canvas.dispatch('pointermove',{clientX:220,clientY:230});f.canvas.dispatch('pointerup',{clientX:220,clientY:230});
+  assert.ok(f.world.getPose().yaw<initial.yaw);assert.ok(f.world.getPose().pitch>initial.pitch);assert.equal(f.interactions.length,0,'Dragging is not a click');
+  f.document.pointerLockElement=f.canvas;const locked=f.world.getPose();f.canvas.dispatch('pointerdown',{button:0,clientX:200,clientY:200});f.canvas.dispatch('pointermove',{clientX:260,clientY:280});
+  assert.deepEqual(f.world.getPose(),locked,'Canvas handlers cannot double-apply pointer-lock movement');
+  f.world.look({x:.1,y:.1});assert.notEqual(f.world.getPose().yaw,locked.yaw,'The controller can supply the locked movement');
+  f.document.pointerLockElement=null;const beforeTurn=f.world.getPose().yaw;f.world.step('turnRight');assert.ok(f.world.getPose().yaw<beforeTurn,'Named right control has the same direction as mouse look');
+});
+test('the next objective gets a static collision-route trail and distinctive beacon without an idle animation loop',()=>{
+  const f=fixture({checkGeometry:false,trackStyles:true});f.world.setScene({room:'garden',props:[{id:'table',kind:'table',x:0,z:0},{id:'phone',kind:'phone',label:'The phone',x:0,z:-3}]});f.world.setPaused(false);
+  f.ctx.fillStyles.clear();f.world.setState({target:'phone'});
+  assert.ok(f.ctx.fillStyles.has('rgba(249,220,150,.78)'),'Breadcrumbs are projected on the collision-safe route');
+  assert.ok(f.ctx.fillStyles.has('#f4d698'),'The objective has a distinct diamond beacon');
+  assert.equal(f.frames.size,0,'Hints do not run an ambient animation loop');
+  f.ctx.fillStyles.clear();f.world.setReducedMotion(true);
+  assert.ok(f.ctx.fillStyles.has('rgba(249,220,150,.78)'),'Reduced motion preserves route meaning');assert.equal(f.frames.size,0);
+  f.ctx.fillStyles.clear();f.world.setState({target:'missing'});assert.ok(!f.ctx.fillStyles.has('rgba(249,220,150,.78)'),'A stale target cannot leave a misleading route');
 });

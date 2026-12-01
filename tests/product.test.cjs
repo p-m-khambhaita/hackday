@@ -23,7 +23,7 @@ test('product guide local assets and source links resolve inside the repository'
     const value = match[1];
     if (/^(?:https?:|#)/.test(value)) continue;
     assert.ok(!value.startsWith('/'), 'GitHub Pages paths must remain relative: ' + value);
-    assert.ok(fs.existsSync(path.join(root, value.split('#')[0])), value);
+    assert.ok(fs.existsSync(path.join(root, value.split(/[?#]/)[0])), value);
   }
   assert.doesNotMatch(html, /<script[^>]+src="https?:/);
 });
@@ -86,7 +86,7 @@ test('first-person guidance separates agency, loneliness and optional grief from
 test('player help uses the active director controls and covers recovery paths', () => {
   const guide = read('docs/player-guide.md');
   const ui = read('index.html') + read('js/presence.js');
-  for (const label of ['Save and leave', 'Continue your story', 'Guide me', 'Objects', 'Map', 'Notebook', 'Skip to the plan', 'Enter full screen']) {
+  for (const label of ['Save and leave', 'Continue your story', 'Go to ', 'Mouse look', 'Objects', 'Map', 'Notebook', 'Skip to the plan', 'Enter full screen']) {
     assert.ok(ui.includes(label), 'Current UI: ' + label);
     assert.ok(guide.includes(label) || (label === 'Enter full screen' && guide.includes('Full screen')), 'Player guide: ' + label);
     assert.ok(html.includes(label), 'Product guide: ' + label);
@@ -97,4 +97,36 @@ test('player help uses the active director controls and covers recovery paths', 
   assert.match(guide, /page itself does not scroll/);
   assert.match(guide, /internal scrolling/);
   assert.match(guide, /same story state, choices and consequences/);
+});
+
+test('the prominent demo link opens an explicitly started temporary presentation', () => {
+  assert.match(html, /<a class="button light" href="\.\/\?demo=1">Watch the guided demo/);
+  assert.match(html, /link opens a preview before the tour starts/);
+  const ui = read('index.html') + read('js/presence.js');
+  const guide = read('docs/player-guide.md');
+  for (const label of ['Demo', 'Start the demo tour', 'Pause tour', 'Resume tour', 'Next highlight', 'Hide explanation', 'Show explanation', 'Exit demo', 'Replay tour']) {
+    assert.ok(ui.includes(label), 'Implemented presentation control: ' + label);
+    assert.ok(html.includes(label), 'Product presentation control: ' + label);
+    assert.ok(guide.includes(label), 'Player presentation control: ' + label);
+  }
+  const context = { window: {} };
+  vm.runInNewContext(read('js/presence-demo.js'), context);
+  assert.equal(context.window.SHPresenceDemo.highlights.length, 8);
+  assert.ok(context.window.SHPresenceDemo.highlights.every(item => item.tale !== 'grief'));
+  assert.match(html, /always omits death-and-grief gameplay/);
+  assert.match(guide, /Your story progress is unchanged/);
+  assert.match(read('docs/journeys.md'), /A guided product presentation/);
+  assert.match(read('PRD.md'), /ordinary play.*untimed|Normal play remains untimed/);
+});
+
+test('guidance describes directed tasks and optional mouse capture without requiring either visual route', () => {
+  for (const source of [html, read('PRD.md'), read('docs/player-guide.md'), read('docs/product-design.md')]) {
+    assert.match(source, /floor trail/);
+    assert.match(source, /Go to \[object\]/);
+    assert.match(source, /Mouse look/);
+    assert.match(source, /Escape releases|Escape to release|Escape releases it/);
+    assert.match(source, /Objects/);
+    assert.doesNotMatch(source, /Walk &amp; look|\*\*Guide me\*\*/);
+  }
+  assert.match(read('docs/product-design.md'), /Physical-device mouse\/pointer-lock and touch review remain required/);
 });

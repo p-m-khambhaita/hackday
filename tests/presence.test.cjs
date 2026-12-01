@@ -186,10 +186,10 @@ function makeDocument(html) {
   return { document, EventTarget };
 }
 
-function fixture({storage=new Map(), canvasUnavailable=false, storageUnavailable=false, hash='', mutateData}={}) {
+function fixture({storage=new Map(), canvasUnavailable=false, storageUnavailable=false, hash='', search='', demo=false, mutateData}={}) {
   const {document,EventTarget}=makeDocument(read('index.html'));
   const window=new EventTarget();window.matchMedia=()=>({matches:false});window.print=()=>{window.printed=true;};
-  let callbacks;
+  let callbacks,now=0,timerId=0;const timers=new Map();
   const world={paused:true,scene:null,state:{},inputCalls:[],steps:[],destroyed:false,
     setScene(scene){this.scene=scene;},
     setState(state){this.state=state;},
@@ -199,14 +199,16 @@ function fixture({storage=new Map(), canvasUnavailable=false, storageUnavailable
     step(action){if(!this.paused)this.steps.push(action);},
     focusTarget(id){const p=this.scene.props.find(p=>p.id===id);if(!p)return false;callbacks.onTarget({...p,...(p.states?.[this.state[id]]||{}),reachable:true,distance:1.5});this.focused=id;return true;},
     interact(){if(!this.paused&&this.focused)callbacks.onInteract(this.focused);},
+    walkTo(id,done){this.walked=id;this.focusTarget(id);done();return true;},cancelWalk(){this.cancelled=true;},getPose(){return{x:0,z:3,yaw:0};},look(value){this.looked=value;},
     destroy(){this.destroyed=true;}
   };
   const sound={paused:true,mode:'off',modes:[],destroyed:false,setMode(value){this.mode=value;this.modes.push(value);},setPaused(value){this.paused=value;},setRoom(value){this.room=value;},setMono(value){this.mono=value;},chime(){},destroy(){this.destroyed=true;}};
   window.SHPresenceWorld={create(options){callbacks=options;if(canvasUnavailable){options.onError('Visual world unavailable.');return null;}return world;}};
   window.SHSound={create:()=>sound};
   const localStorage={getItem(key){if(storageUnavailable)throw Error('Storage unavailable');return storage.get(key)||null;},setItem(key,value){if(storageUnavailable)throw Error('Storage unavailable');storage.set(key,value);}};
-  const context=vm.createContext({document,window,localStorage,navigator:{},location:{hash},console});
+  const context=vm.createContext({document,window,localStorage,navigator:{},location:{hash,search},console,URLSearchParams,Date:class extends Date{static now(){return now;}},setTimeout(fn,ms){const id=++timerId;timers.set(id,{fn,at:now+ms});return id;},clearTimeout(id){timers.delete(id);}});
   vm.runInContext(read('js/presence-story.js'),context);
+  if(demo)vm.runInContext(read('js/presence-demo.js'),context);
   if(mutateData)mutateData(window.SHPresenceStory);
   vm.runInContext(read('js/presence.js'),context);
   const element=id=>{const node=document.getElementById(id);assert.ok(node,'Expected #'+id);return node;};
@@ -220,7 +222,8 @@ function fixture({storage=new Map(), canvasUnavailable=false, storageUnavailable
   function interactObject(id,viaWorld=false){if(viaWorld){world.focusTarget(id);world.interact();}else{click('objects-open');const tale=window.SHPresenceStory.tales.find(t=>t.id===JSON.parse(storage.get(SAVE)).current),p=tale.props.find(p=>p.id===id),flags=JSON.parse(storage.get(SAVE)).tales[tale.id]?.flags||{},label=p.states?.[flags[id]]?.label||p.label;const target=buttons(element('panel-body')).find(b=>b.textContent.startsWith(label));assert.ok(target,'Object button '+id);click(target);}return readInteraction();}
   function chooseAction(index=0){const choices=buttons(element('interaction-actions'));assert.ok(choices[index]);click(choices[index]);return readInteraction();}
   function continueResponse(){const choices=buttons(element('interaction-actions'));assert.equal(choices.length,1);click(choices[0]);finishCinema();}
-  return {document,window,world,sound,storage,element,click,clickLabel,begin,choose,finishCinema,readInteraction,interactObject,chooseAction,continueResponse,data:window.SHPresenceStory,saved:()=>JSON.parse(storage.get(SAVE)),screen:()=>element('experience').dataset.screen};
+  function advance(ms){const end=now+ms;for(let n=0;n<1000;n++){const first=[...timers].sort((a,b)=>a[1].at-b[1].at)[0];if(!first||first[1].at>end)break;now=first[1].at;timers.delete(first[0]);first[1].fn();}now=end;}
+  return {document,window,world,sound,storage,timers,advance,element,click,clickLabel,begin,choose,finishCinema,readInteraction,interactObject,chooseAction,continueResponse,data:window.SHPresenceStory,saved:()=>JSON.parse(storage.get(SAVE)),screen:()=>element('experience').dataset.screen};
 }
 
 test('the six authored tales complete through object controls without a timed action',()=>{
@@ -322,4 +325,35 @@ test('support can be opened directly without starting or saving a story',()=>{
 test('invalid save content cannot restore an unknown branch, prop state or finished stage as unfinished',()=>{
   const storage=new Map([[SAVE,JSON.stringify({version:1,current:'first',tales:{first:{step:999,flags:{recipe:'invented',secret:'hidden'},seen:true,complete:false,pending:{step:999,action:90}},other:{step:0}}})]]);
   const f=fixture({storage});f.begin();const entry=f.saved().tales.first;assert.equal(entry.step,f.data.tales[0].steps.length);assert.equal(entry.complete,true);assert.equal(entry.pending,undefined);assert.deepEqual(entry.flags,{});
+});
+test('a demo link asks before autoplay and does not create story progress',()=>{
+  const f=fixture({demo:true,search:'?demo=1'});assert.equal(f.element('panel-title').textContent,'A guided product tour');assert.equal(f.timers.size,0);assert.equal(f.storage.has(SAVE),false);
+  f.clickLabel('Start the demo tour');assert.equal(f.element('demo-tour').hidden,false);f.advance(7000);assert.equal(f.world.walked,'recipe');f.advance(7000);assert.equal(f.world.state.recipe,'marked');assert.equal(f.storage.has(SAVE),false);f.click('demo-exit');assert.equal(f.screen(),'title');assert.equal(f.element('demo-tour').hidden,true);assert.equal(f.timers.size,0);
+});
+test('demo choices cannot overwrite a real pending choice and exit restores its response',()=>{
+  const f=fixture({demo:true});f.begin();f.interactObject('recipe');f.chooseAction(1);const before=f.storage.get(SAVE),response=f.element('interaction-text').textContent;
+  f.click('demo-open');f.clickLabel('Start the demo tour');f.advance(300000);assert.equal(f.element('demo-status').textContent,'Tour complete');assert.equal(f.storage.get(SAVE),before);assert.doesNotMatch(f.element('tale-label').textContent,/Tale V$/);
+  f.click('demo-exit');assert.equal(f.storage.get(SAVE),before);assert.equal(f.element('interaction-text').textContent,response);assert.equal(f.element('interaction-actions').querySelector('button').disabled,false);f.continueResponse();assert.equal(f.saved().tales.first.step,1);
+});
+test('demo pauses while menus or the page are hidden, and explanation controls are reversible',()=>{
+  const f=fixture({demo:true});f.click('demo-open');f.clickLabel('Start the demo tour');f.advance(7000);f.click('settings-open');const title=f.element('demo-title').textContent;f.advance(60000);assert.equal(f.element('demo-title').textContent,title);f.click('panel-close');f.document.hidden=true;f.document.dispatch('visibilitychange');f.advance(60000);assert.equal(f.world.state.recipe,undefined);f.document.hidden=false;f.document.dispatch('visibilitychange');f.advance(7000);assert.equal(f.world.state.recipe,'marked');
+  f.click('demo-callouts');assert.equal(f.element('demo-description').hidden,true);f.click('demo-callouts');assert.equal(f.element('demo-description').hidden,false);f.click('demo-open');assert.equal(f.element('demo-tour').hidden,true);
+});
+test('mouse capture is requested by a player gesture and releases for panels',()=>{
+  const f=fixture();f.begin();const canvas=f.element('presence-canvas');let requested=0,released=0;canvas.requestPointerLock=()=>{requested++;f.document.pointerLockElement=canvas;f.document.dispatch('pointerlockchange');};f.document.exitPointerLock=()=>{released++;f.document.pointerLockElement=null;f.document.dispatch('pointerlockchange');};
+  assert.equal(requested,0);f.click('focus-walk');assert.equal(requested,1);f.document.dispatch('mousemove',{movementX:10,movementY:-4});assert.equal(f.world.looked.x,.025);assert.equal(f.world.looked.y,-.01);f.click('settings-open');assert.equal(released,1);assert.equal(f.element('focus-walk').textContent,'Mouse look');
+});
+test('window focus loss blocks the demo clock and resumes its remaining reading time',()=>{
+  const f=fixture({demo:true});f.click('demo-open');f.clickLabel('Start the demo tour');f.advance(7000);f.advance(2000);
+  f.window.dispatch('blur');assert.equal(f.world.paused,true);assert.equal(f.sound.paused,true);assert.equal(f.element('demo-status').textContent,'Tour waiting');f.advance(60000);assert.equal(f.world.state.recipe,undefined);
+  f.window.dispatch('focus');f.advance(4999);assert.equal(f.world.state.recipe,undefined);f.advance(1);assert.equal(f.world.state.recipe,'marked');f.click('demo-exit');assert.equal(f.timers.size,0);
+});
+test('mouse capture failure exposes a visible alternative as well as a live announcement',()=>{
+  const f=fixture();f.begin();f.click('focus-walk');assert.match(f.element('look-help').textContent,/drag the scene or use Q \/ E/);assert.equal(f.element('live').textContent,f.element('look-help').textContent);
+});
+test('exiting a demo after changing text size restores a valid readable story page',()=>{
+  const text=Array.from({length:30},(_,i)=>'word'+i).join(' '),storage=new Map([[PREFS,JSON.stringify({text:'large'})]]);
+  const f=fixture({demo:true,storage,mutateData:data=>{data.tales[0].steps[0].thought=text;}});f.begin();f.interactObject('recipe');assert.equal(f.element('interaction-text').textContent,'word26 word27 word28 word29');
+  f.click('demo-open');f.clickLabel('Start the demo tour');f.click('settings-open');const select=f.element('panel-body').querySelectorAll('select').find(el=>el.name==='text');select.value='normal';select.dispatch('change');f.click('panel-close');f.click('demo-exit');
+  assert.equal(f.element('interaction-text').textContent,text);assert.equal(f.element('interaction-actions').querySelectorAll('button').length,2);assert.equal(JSON.parse(storage.get(PREFS)).text,'normal');
 });

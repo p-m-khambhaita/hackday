@@ -25,6 +25,7 @@
   }
   let tale = tales.find(t => t.id === saved.current) || tales[0], screen = 'title', interaction = false, target = null, started = false, griefConsent = false;
   let cinema = null, captionPages = [], captionPage = 0, panelState = null, panelStack = [], panelLauncher = null, journalPage = 0;
+  let demo = null, demoSession = null, demoPerforming = false, interactionView = null, demoHighlight = null, demoExplanation = true, windowBlurred = false;
   const sound = window.SHSound?.create();
   const world = window.SHPresenceWorld?.create({canvas,onTarget:value => { target = value; renderTarget(); },onInteract:interact,onError:message => { prefs.objects = true; announce(message); }}) || null;
   if (!world) prefs.objects = true;
@@ -35,11 +36,13 @@
   function announce(text) { $('live').textContent = text; }
   function entry(t = tale) { return saved.tales[t.id] ||= {step:0,flags:{},complete:false,seen:false}; }
   function step() { return tale.steps[Math.min(entry().step,tale.steps.length - 1)]; }
-  function write() { try { localStorage.setItem(SAVE,JSON.stringify(saved)); $('save-status').textContent = 'Saved on this device'; } catch (_) { $('save-status').textContent = 'Saving unavailable'; $('save-status').classList.add('storage-warning'); announce('Your browser cannot save progress. You can still play and choose any tale from the map.'); } }
+  function write() { if(demoSession){$('save-status').textContent='Demo · your progress is unchanged';return;} try { localStorage.setItem(SAVE,JSON.stringify(saved)); $('save-status').textContent = 'Saved on this device'; } catch (_) { $('save-status').textContent = 'Saving unavailable'; $('save-status').classList.add('storage-warning'); announce('Your browser cannot save progress. You can still play and choose any tale from the map.'); } }
   function savePrefs() { try { localStorage.setItem(PREFS,JSON.stringify(prefs)); } catch (_) { /* The current session remains usable. */ } }
   function applyPrefs() { document.documentElement.dataset.motion = prefs.motion; document.documentElement.dataset.text = prefs.text; document.documentElement.dataset.contrast = String(prefs.contrast); world?.setReducedMotion(prefs.motion === 'reduced'); sound?.setMono(prefs.mono); savePrefs(); }
-  function syncPause() { const paused = screen !== 'play' || panel.open || interaction || document.hidden; world?.setPaused(paused); sound?.setPaused(paused); document.body.classList.toggle('paused',panel.open || document.hidden); }
-  function showScreen(name) { screen = name; app.dataset.screen = name; canvas.tabIndex = name === 'play' ? 0 : -1; canvas.setAttribute('aria-hidden',String(name !== 'play')); for (const id of ['title','map','cinema','play']) $(id + '-screen').hidden = id !== name; interaction = false; app.dataset.interacting = 'false'; $('interaction').hidden = true; syncPause(); }
+  function releaseMouse() { if(document.pointerLockElement===canvas)document.exitPointerLock?.(); }
+  function mouseUnavailable() { const text='Mouse capture unavailable here · drag the scene or use Q / E to look';$('look-help').textContent=text;announce(text); }
+  function syncPause() { const blocked=panel.open || document.hidden || windowBlurred;const paused = screen !== 'play' || blocked || interaction || demo?.isPaused(); if(paused)releaseMouse();world?.setPaused(!!paused); sound?.setPaused(!!paused); document.body.classList.toggle('paused',blocked || !!demo?.isPaused());demo?.setBlocked(blocked); }
+  function showScreen(name) { screen = name; app.dataset.screen = name; canvas.tabIndex = name === 'play' ? 0 : -1; canvas.setAttribute('aria-hidden',String(name !== 'play')); for (const id of ['title','map','cinema','play']) $(id + '-screen').hidden = id !== name; interaction = false; interactionView=null; app.dataset.interacting = 'false'; $('interaction').hidden = true; syncPause(); }
   function chapterAct(t) { const act = data.acts.find(a => a.id === t.act || a.number === t.act) || data.acts[t.act - 1]; return typeof act === 'string' ? act : act?.title || ('Act ' + t.act); }
   function actLabel(t) { return 'Act ' + ['I','II','III'][t.act-1] + ' · ' + chapterAct(t); }
   function artPath(art) { return 'assets/cinematic/' + (['garden','book','kitchen','cafe','greenhouse'].includes(art) ? art : 'book') + '.png'; }
@@ -55,6 +58,7 @@
     $('playing-as').textContent = 'You are ' + tale.person + ' · ' + tale.place; $('voice-label').textContent = tale.person + ' · inner voice';
     $('objective').textContent = entry().complete ? 'Stay a moment, or choose another tale from the map.' : s.goal;
     $('step-count').textContent = entry().complete ? '✓' : (entry().step + 1) + ' / ' + tale.steps.length;
+    const destination = resolvedProps().find(p=>p.id===s.target);$('guide').textContent=entry().complete?'Choose another tale':'Go to '+(destination?.label || 'the next object');
     setCaption(entry().complete ? tale.ending.reflection : s.thought); refreshWorld(); renderTarget();
   }
   function enterPlay() { showScreen('play'); started = true; loadWorld(); renderStep(); $('scene-heading').focus(); announce('You are ' + tale.person + '. ' + tale.title + '. ' + $('objective').textContent); if (entry().pending) showPendingChoice(); else if (prefs.objects) openObjects(); }
@@ -80,14 +84,15 @@
     const art = document.querySelector('.cinema-art'); art.style.backgroundImage = 'url("' + artPath(frame.art) + '")';
     art.style.animationName = 'none'; void art.offsetWidth; art.style.animationName = '';
     $('cinema-count').textContent = (cinema.index+1) + ' / ' + cinema.frames.length;
-    $('cinema-previous').disabled = cinema.index === 0 && cinema.page === 0;
+    $('cinema-previous').disabled = !!demoSession || cinema.index === 0 && cinema.page === 0;
+    $('cinema-continue').disabled=!!demoSession;$('cinema-skip').disabled=!!demoSession;
     $('cinema-continue').textContent = cinema.page < pages.length-1 ? 'Read on' : cinema.index === cinema.frames.length-1 ? (cinema.kind === 'ending' ? 'Return to the map' : 'Enter the scene') : 'Continue';
     $('cinema-skip').textContent = cinema.kind === 'opening' ? 'Skip opening' : 'Continue to the scene';
     $('cinema-heading').focus(); announce(frame.title + '. ' + pages[cinema.page]);
   }
   function finishCinema() { const after = cinema?.after; if (cinema?.kind === 'opening') { entry().seen = true; write(); } cinema = null; if (after) after(); }
   function advanceCinema() { const pages = chunks(cinema.frames[cinema.index].text,46); if (cinema.page < pages.length-1) cinema.page++; else if (cinema.index < cinema.frames.length-1) { cinema.index++;cinema.page=0; } else { finishCinema(); return; } renderCinema(); }
-  function showMap() { closePanel(true); showScreen('map'); renderMap(); $('map-heading').focus(); announce('Story map. Six tales across three acts.'); }
+  function showMap() { if(demoSession&&!demoPerforming)demo?.stop(); closePanel(true); showScreen('map'); renderMap(); $('map-heading').focus(); announce('Story map. Six tales across three acts.'); }
   function renderMap() {
     const container = $('map-tales'); container.replaceChildren();
     for (let n=1;n<=3;n++) {
@@ -109,6 +114,7 @@
     showInteraction(prop?.label || s.goal,action.response,[{label:action.continueLabel || 'Continue',run:() => advanceStep(action,s)}]);
   }
   function interact(id) {
+    if(demoSession&&!demoPerforming)return;
     if (screen !== 'play' || interaction || panel.open || document.hidden) return;
     if (entry().pending) { showPendingChoice(); return; }
     const prop = resolvedProps().find(p => p.id === id); if (!prop) return;
@@ -123,14 +129,16 @@
     }})));
   }
   function showInteraction(title,text,actions,page = 0) {
+    const pages = chunks(text,prefs.text === 'large' ? 26 : 38);page=Math.max(0,Math.min(page,pages.length-1));
+    interactionView={title,text,actions,page};
     interaction = true; app.dataset.interacting = 'true'; $('interaction').hidden = false; syncPause(); renderTarget();
-    const pages = chunks(text,prefs.text === 'large' ? 26 : 38); $('interaction-title').textContent = title; $('interaction-text').textContent = pages[page];
+    $('interaction-title').textContent = title; $('interaction-text').textContent = pages[page];
     const holder = $('interaction-actions'); holder.replaceChildren();
     if (page < pages.length-1) holder.append(button('Read on',() => showInteraction(title,text,actions,page+1),'primary'));
-    else actions.forEach((a,i) => holder.append(button(a.label,a.run,i === 0 ? 'primary' : '')));
+    else actions.forEach((a,i) => {const b=button(a.label,a.run,i === 0 ? 'primary' : '');b.disabled=!!demoSession;holder.append(b);});
     $('interaction-title').focus(); announce(title + '. ' + pages[page]);
   }
-  function finishInteraction() { interaction = false; app.dataset.interacting = 'false'; $('interaction').hidden = true; syncPause(); renderTarget(); $('scene-heading').focus(); }
+  function finishInteraction() { interaction = false; interactionView=null; app.dataset.interacting = 'false'; $('interaction').hidden = true; syncPause(); renderTarget(); $('scene-heading').focus(); }
   function advanceStep(action,previous) {
     if (!entry().pending || entry().pending.step !== entry().step) return;
     const next = action.next ? tale.steps.findIndex(s => s.id === action.next) : entry().step + 1;
@@ -146,8 +154,8 @@
     playCinema([{title:tale.ending.title,text:tale.ending.text,art:tale.ending.art || tale.opening.at(-1).art},{title:'What stays with you?',text:tale.ending.reflection,art:'book'}],showMap,'ending');
   }
   function openObjects() { openPanel('objects'); }
-  function leaveToTitle() { write(); started = false; griefConsent = false; closePanel(true); showScreen('title'); $('start').textContent = 'Continue your story ↗'; $('title-heading').focus(); }
-  function guide() { if (entry().complete) { showMap(); return; } if (!world) { openObjects();return; } world.focusTarget(step().target); canvas.focus(); announce(step().goal + '. You are beside the next object. Press Space to interact.'); }
+  function leaveToTitle() { if(demoSession)demo?.stop();write(); started = false; griefConsent = false; closePanel(true); showScreen('title'); $('start').textContent = 'Continue your story ↗'; $('title-heading').focus(); }
+  function guide() { if(demoSession){demo?.pause();return;}if (entry().complete) { showMap(); return; } if (!world) { openObjects();return; } world.focusTarget(step().target); canvas.focus(); announce(step().goal + ' You are beside the next object. Use Space or A to interact.'); }
   function openPanel(type,payload = {},nested = false) {
     if (panel.open && nested && panelState) panelStack.push(panelState);
     else if (!panel.open) { panelLauncher = document.activeElement; panelStack = []; }
@@ -165,7 +173,12 @@
     const title = value => { $('panel-title').textContent = value; };
     const para = value => body.append(el('p',value));
     const action = (label,fn,primary = false) => actions.append(button(label,fn,primary?'primary':''));
-    if (type === 'preview') {
+    if (type === 'demo') {
+      title('A guided product tour');$('panel-kicker').textContent='Demo mode · eight highlights';
+      para('Watch selected scenes with automatic walking, story choices and explanatory callouts. The tour skips ahead to show key moments and leaves out death and grief.');
+      para('Pause to read, skip to the next highlight, hide the explanations, or exit at any time. Reduced motion uses immediate camera cuts. Your saved story is kept separate and restored when you exit.');
+      action('Start the demo tour',()=>{closePanel(true);demo?.start();},true);action('Return',()=>closePanel());
+    } else if (type === 'preview') {
       const t = payload.tale; title(t.title); $('panel-kicker').textContent = actLabel(t) + ' · Tale ' + t.number;
       para(t.role); para(t.summary); para(t.time + ' · ' + t.place);
       if (saved.tales[t.id]?.complete) action('Play this tale again',() => chooseTale(t.id,true),true);
@@ -221,25 +234,79 @@
   listen($('panel-note'),'click',()=>{if(panelState?.type !== 'note')openPanel('note',{},true);});listen($('panel-plan'),'click',()=>{if(panelState?.type !== 'plan')openPanel('plan',{},true);});
   listen($('panel-close'),'click',()=>closePanel());listen(panel,'cancel',event=>{event.preventDefault();closePanel();});listen(panel,'close',syncPause);
   listen($('cinema-continue'),'click',advanceCinema);listen($('cinema-skip'),'click',finishCinema);listen($('cinema-previous'),'click',()=>{if(cinema.page>0)cinema.page--;else if(cinema.index>0){cinema.index--;cinema.page=0;}renderCinema();});
-  listen($('objects-open'),'click',openObjects);listen($('guide'),'click',guide);listen($('focus-walk'),'click',()=>canvas.focus());
+  listen($('objects-open'),'click',openObjects);listen($('guide'),'click',guide);listen($('focus-walk'),'click',async()=>{canvas.focus();if(demoSession)return;if(document.pointerLockElement===canvas){releaseMouse();return;}try{if(canvas.requestPointerLock)await canvas.requestPointerLock();else mouseUnavailable();}catch(_){mouseUnavailable();}});
   listen($('interact'),'click',()=>world?.interact());listen($('touch-a'),'click',()=>world?.interact());listen($('touch-b'),'click',showMap);
   listen($('line-more'),'click',()=>{captionPage++;renderCaption();$('thought').focus();});
   const keys = {w:'forward',ArrowUp:'forward',s:'back',ArrowDown:'back',a:'left',ArrowLeft:'left',d:'right',ArrowRight:'right',q:'turnLeft',e:'turnRight'};
-  listen(canvas,'keydown',event=>{if(screen!=='play'||interaction||panel.open)return;const key=event.key.length===1?event.key.toLowerCase():event.key;if(keys[key]){event.preventDefault();world?.input(keys[key],true);}else if(event.code==='Space'){event.preventDefault();if(!event.repeat)world?.interact();}});
+  listen(canvas,'keydown',event=>{if(screen!=='play'||interaction||panel.open||demoSession)return;const key=event.key.length===1?event.key.toLowerCase():event.key;if(keys[key]){event.preventDefault();world?.input(keys[key],true);}else if(event.code==='Space'){event.preventDefault();if(!event.repeat)world?.interact();}});
   listen(canvas,'keyup',event=>{const key=event.key.length===1?event.key.toLowerCase():event.key;if(keys[key]){event.preventDefault();world?.input(keys[key],false);}});
-  const release = () => Object.values(keys).forEach(k=>world?.input(k,false));listen(canvas,'blur',release);listen(window,'blur',release);
+  const release = () => Object.values(keys).forEach(k=>world?.input(k,false));listen(canvas,'blur',release);listen(window,'blur',()=>{release();windowBlurred=true;syncPause();});listen(window,'focus',()=>{windowBlurred=false;syncPause();});
+  listen(document,'mousemove',event=>{if(document.pointerLockElement===canvas&&screen==='play'&&!interaction&&!panel.open&&!demoSession)world?.look({x:(event.movementX||0)*.0025,y:(event.movementY||0)*.0025});});
+  listen(document,'pointerlockchange',()=>{$('focus-walk').textContent=document.pointerLockElement===canvas?'Release mouse · Esc':'Mouse look';if(document.pointerLockElement===canvas){$('look-help').textContent='W A S D / arrows move · mouse looks · Space interacts · Esc releases mouse';announce('Mouse captured. Move the mouse to look. Escape releases it.');}});
+  listen(document,'pointerlockerror',mouseUnavailable);
   listen(document,'keydown',event=>{if(event.key==='Escape'&&!panel.open){event.preventDefault();openPanel('pause');}});
   document.querySelectorAll('[data-move]').forEach(control=>{
     const action=control.dataset.move;let held=false;
-    listen(control,'pointerdown',event=>{if(screen!=='play'||interaction||panel.open)return;event.preventDefault();held=true;control.setPointerCapture?.(event.pointerId);world?.step(action);world?.input(action,true);});
+    listen(control,'pointerdown',event=>{if(screen!=='play'||interaction||panel.open||demoSession)return;event.preventDefault();held=true;control.setPointerCapture?.(event.pointerId);world?.step(action);world?.input(action,true);});
     const stop=()=>{held=false;world?.input(action,false);};listen(control,'pointerup',stop);listen(control,'pointercancel',stop);listen(control,'lostpointercapture',stop);
-    listen(control,'click',event=>{if(event.detail===0&&!held)world?.step(action);});
+    listen(control,'click',event=>{if(event.detail===0&&!held&&!demoSession)world?.step(action);});
   });
   listen($('fullscreen'),'click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(app.requestFullscreen)await app.requestFullscreen();else announce('Your browser does not offer full screen. The game already fills this viewport.');}catch(_){announce('Full screen is unavailable here. The game still fills the viewport.');}});
   listen(document,'fullscreenchange',()=>{$('fullscreen').setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Enter full screen');});
   listen(document,'visibilitychange',syncPause);
-  listen(window,'pagehide',event=>{release();if(event.persisted){world?.setPaused(true);sound?.setPaused(true);document.body.classList.add('paused');return;}world?.destroy();sound?.destroy();removers.splice(0).forEach(remove=>remove());});
+  listen(window,'pagehide',event=>{release();releaseMouse();if(event.persisted){demo?.setBlocked(true);world?.setPaused(true);sound?.setPaused(true);document.body.classList.add('paused');return;}demo?.destroy();world?.destroy();sound?.destroy();removers.splice(0).forEach(remove=>remove());});
   listen(window,'pageshow',event=>{if(event.persisted)syncPause();});
+  function renderDemo(state) {
+    $('demo-tour').hidden=!state.active;document.body.classList.toggle('demo-active',state.active);$('demo-open').setAttribute('aria-pressed',String(state.active));$('demo-open').textContent=state.active?'Demo on':'Demo';
+    if(demoHighlight){demoHighlight.classList.remove('demo-highlight');demoHighlight.removeAttribute('aria-describedby');demoHighlight=null;}
+    if(!state.active)return;
+    const item=state.highlight;$('demo-count').textContent='Product demo · '+(state.index+1)+' / '+state.total;
+    $('demo-title').textContent=state.phase==='complete'?'Your progress is still yours.':item.title;
+    $('demo-description').textContent=state.phase==='complete'?'The tour is complete. Replay it, or exit to return to the scene you left. None of these demonstration choices have been saved.':item.text;
+    $('demo-status').textContent=state.phase==='complete'?'Tour complete':state.blocked?'Tour waiting':state.paused?'Tour paused':state.phase==='arriving'?'Moving to the next moment':'Demo playing';
+    $('demo-pause').textContent=state.phase==='complete'?'Replay tour':state.paused?'Resume tour':'Pause tour';$('demo-next').disabled=state.phase==='complete';
+    $('demo-description').hidden=!demoExplanation;$('demo-callouts').textContent=demoExplanation?'Hide explanation':'Show explanation';$('demo-callouts').setAttribute('aria-expanded',String(demoExplanation));
+    if(demoExplanation&&item.anchor){demoHighlight=document.querySelector(item.anchor);if(demoHighlight){demoHighlight.classList.add('demo-highlight');demoHighlight.setAttribute('aria-describedby','demo-description');}}
+  }
+  demo = window.SHPresenceDemo?.create({
+    start(){
+      releaseMouse();demoSession={saved:JSON.parse(JSON.stringify(saved)),taleId:tale.id,screen,cinema:cinema?{...cinema}:null,started,griefConsent,pose:world?.getPose?.(),captionPage,interaction:interaction?interactionView:null,status:$('save-status').textContent};
+      saved.tales={};saved.current='first';griefConsent=false;$('save-status').textContent='Demo · your progress is unchanged';
+    },
+    prepare(item){
+      closePanel(true);demoPerforming=true;
+      if(item.kind==='map'){showMap();demoPerforming=false;return;}
+      tale=tales.find(t=>t.id===item.tale);saved.current=tale.id;started=true;
+      if(item.kind==='opening'){playCinema([tale.opening[0]],()=>{},'demo');demoPerforming=false;return;}
+      const index=tale.steps.findIndex(s=>s.id===item.step),flags={};
+      for(const s of tale.steps.slice(0,index))Object.assign(flags,s.actions[0].effects || {});
+      saved.tales[tale.id]={step:index,flags,complete:false,seen:true};showScreen('play');loadWorld();renderStep();
+      if(demo?.isPaused())world?.focusTarget(step().target);
+      demoPerforming=false;
+    },
+    arrive(item,done){
+      if(item.kind!=='task'){done();return;}
+      const arrived=()=>{demoPerforming=true;interact(step().target);demoPerforming=false;done();};
+      if(!world){arrived();return;}
+      if(prefs.motion==='reduced'||!world.walkTo){world.focusTarget(step().target);arrived();}
+      else if(!world.walkTo(step().target,arrived)){world.focusTarget(step().target);arrived();}
+    },
+    choose(item){const s=step(),action=s.actions[item.action || 0];Object.assign(entry().flags,action.effects || {});entry().pending={step:entry().step,action:item.action || 0};refreshWorld();showPendingChoice();},
+    advanceReading(){if(!interactionView)return false;const pages=chunks(interactionView.text,prefs.text==='large'?26:38);if(interactionView.page>=pages.length-1)return false;const v=interactionView;showInteraction(v.title,v.text,v.actions,v.page+1);return true;},
+    cancelMove(){world?.cancelWalk?.();},
+    onPause:syncPause,onState:renderDemo,
+    restore(){
+      const before=demoSession;if(!before)return;closePanel(true);saved.current=before.saved.current;saved.tales=before.saved.tales;tale=tales.find(t=>t.id===before.taleId);started=before.started;griefConsent=before.griefConsent;cinema=before.cinema;demoSession=null;
+      showScreen(before.screen);
+      if(before.screen==='play'){world?.setScene({room:tale.room,props:tale.props,spawn:before.pose});sound?.setRoom(tale.room);renderStep();captionPage=Math.min(before.captionPage,captionPages.length-1);renderCaption();if(before.interaction){const v=before.interaction;showInteraction(v.title,v.text,v.actions,v.page);}else $('scene-heading').focus();}
+      else if(before.screen==='cinema'&&cinema)renderCinema();else if(before.screen==='map')renderMap();
+      $('save-status').textContent=before.status;syncPause();$('demo-open').focus();
+    }
+  }) || null;
+  listen($('demo-open'),'click',()=>{if(demo?.isActive())demo.stop();else openPanel('demo');});
+  listen($('demo-pause'),'click',()=>{if(demo?.isPaused())demo.resume();else demo?.pause();});
+  listen($('demo-next'),'click',()=>demo?.next());listen($('demo-exit'),'click',()=>demo?.stop());
+  listen($('demo-callouts'),'click',()=>{demoExplanation=!demoExplanation;if(demo)renderDemo(demo.getState());});
   applyPrefs(); if (prefs.audio!=='off') {
     // Either input can resume saved sound, once; both listeners share cleanup.
     let resumed = false; const resume=()=>{if(resumed)return;resumed=true;document.removeEventListener('pointerdown',resume);document.removeEventListener('keydown',resume);sound?.setMode(prefs.audio);syncPause();};
@@ -248,5 +315,6 @@
   if (saved.tales[saved.current]?.seen) $('start').textContent='Continue your story ↗';
   syncPause();$('title-heading').focus();
   if(location.hash==='#plan')openPanel('plan');
+  else if(demo&&new URLSearchParams(location.search || '').get('demo')==='1')openPanel('demo');
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

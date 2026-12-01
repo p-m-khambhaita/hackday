@@ -2,11 +2,12 @@
 
 Still Here is a full-screen collection of six small playable stories. You act as the person living through a particular day: Nell in her kitchen and sitting room, Sam at the café, Imani in her greenhouse, and a separately optional perspective on grief. Quiet days, infrequent visits and ordinary choices connect the tales.
 
-You do not need to be familiar with games. There is no score, timer or perfect response. Each tale names who you are, where you are and what you want before you begin.
+You do not need to be familiar with games. Ordinary play has no score, timer or perfect response. Each tale names who you are, where you are and what you want before you begin. A separately started demo tour can present selected moments automatically.
 
 ## Contents
 
 - [Start and choose a tale](#start-and-choose-a-tale)
+- [Watch the guided demo](#watch-the-guided-demo)
 - [Move and interact](#move-and-interact)
 - [Find the next action](#find-the-next-action)
 - [The six tales](#the-six-tales)
@@ -24,6 +25,16 @@ An opening introduces the character, time, place and task. Advance when ready. S
 
 The whole collection's 45–60 minute duration is a design target, not a measured play time. A single tale is a complete small visit; you do not have to finish the collection in one sitting.
 
+## Watch the guided demo
+
+Choose **Demo** in the experience, or use [Watch the guided demo](../?demo=1) from the product guide. The link opens an explanation first. Choose **Start the demo tour** when you are ready for the camera and example choices to advance automatically.
+
+The eight highlights show Nell's opening and recipe, a postponed visit, her request about a later visit, Sam's complete caption, Imani's changed route, Sam's garden invitation, and the map. The tour jumps between those moments; it is not a complete playthrough. It always leaves out death-and-grief gameplay.
+
+Use **Pause tour** whenever you want more time, then **Resume tour**. **Next highlight** moves on, **Hide explanation / Show explanation** controls the product commentary, and **Exit demo** returns to where you were. At the end, you can choose **Replay tour** or exit. Reading is held for seven seconds before an example action, nine seconds on its first response page, and seven seconds on additional pages. You can pause any of these intervals.
+
+Your story progress is unchanged. The demo uses temporary choices and restores the tale, task and response you left. Settings remain available; reduced motion uses camera cuts instead of walking. Opening a panel or hiding the tab suspends the tour. In ordinary play, you still choose when every line and action advances.
+
 ## Move and interact
 
 ### Laptop and desktop
@@ -32,8 +43,9 @@ The whole collection's 45–60 minute duration is a design target, not a measure
 |---|---|
 | **W A S D** or **arrow keys** | Move through the scene while the play surface has focus. |
 | **Q / E** | Turn left or right. |
+| **Mouse look** | Capture the mouse after selecting this button; move it to look left/right and up/down. Escape releases it. If unavailable, drag the scene or use Q / E. |
 | **Space** | Interact with the nearby target. |
-| **Escape** | Pause while playing. In a panel, use the visible close/return control or Escape where offered. |
+| **Escape** | Release a captured mouse; otherwise pause while playing. In a panel, use the visible close/return control or Escape where offered. |
 | **Tab / Shift+Tab** | Move between the interface's controls. Tab can leave the walking surface. |
 | **Enter / Space on a button** | Activate the focused button. |
 | **Full screen** | Request native browser fullscreen where supported. The game already fills its browser viewport without it. |
@@ -54,9 +66,9 @@ Choose **Objects** to use the semantic object route. Select a named object to in
 
 ## Find the next action
 
-Read the current goal and the short first-person thought. These say what the character is trying to do now.
+Read the current goal and the short first-person thought. Each tale follows small, guided tasks: you are not expected to search an open world for hidden clues. A floor trail leads towards the current target, and a diamond beacon frames it.
 
-**Guide me** takes you to a safe view of the relevant object. It does not choose an action or complete the task. You can then interact, or use **Objects** to select the target directly. Labels and written information support the visual cue; colour is not the only hint.
+**Go to [object]** names the next useful object and takes you directly to a safe view of it. It does not choose an action or complete the task. You can then interact, or use **Objects** to select the target directly. The written goal and named button provide the same guidance without reading the trail or relying on colour. Reduced motion retains the static trail and beacon.
 
 Interacting may show a short observation, a choice, or the consequence of an earlier action. Choose the labelled action that fits how you want to continue. A result can change an object, a plan or the character's next thought. Advance longer captions with their visible control instead of scrolling the game.
 
@@ -75,7 +87,7 @@ Each story is a particular fictional experience. These are not complete simulati
 
 ## Cinematics and captions
 
-Act and tale openings use original artwork, short text and deliberate framing. They do not advance the story on a timer. Continue when you have finished reading, go back where offered or skip to play. Settings, content notes and the plan remain reachable.
+Act and tale openings use original artwork, short text and deliberate framing. In ordinary play they do not advance the story on a timer. Continue when you have finished reading, go back where offered or skip to play. Settings, content notes and the plan remain reachable. The optional demo tour has its own pausable presentation timing.
 
 Meaningful events have text. In Sam's tale, full player captions are separate from the words or details Sam caught. You never need audio to discover an essential clue. The camera and ambience do not change the accuracy of captions.
 
@@ -114,9 +126,11 @@ First-person scenes have no forced sensory-distortion effect on the access inter
 | Situation | What to try |
 |---|---|
 | I do not know who I am. | Read the character and tale label. I–II are Nell, III is Sam, IV is Imani, V is Nell's adult child and VI is Sam. The opening also states this. |
-| I do not know what to do next. | Read the current goal, then choose **Guide me**. It finds the target without doing the action. |
-| There is no nearby target. | Move closer and turn toward a labelled object, use **Guide me**, or select it through **Objects**. |
+| I do not know what to do next. | Read the current goal and follow the floor trail, or choose **Go to [object]**. It finds the named target without doing the action. |
+| There is no nearby target. | Move closer and turn toward a labelled object, use **Go to [object]**, or select it through **Objects**. |
 | Movement keys do nothing. | Focus the play surface first. Close a panel and check that play is not paused. Tab moves back to interface controls. |
+| My mouse is captured. | Press Escape to release it, or use the release control. Mouse look is optional; dragging, Q / E and Objects remain alternatives. |
+| The demo is moving faster than I want. | Choose **Pause tour**. Resume when ready, use **Next highlight**, or **Exit demo** to return to your own progress. |
 | I cannot hear anything. | Sound is off until selected. Open **Settings** if you want ambience; every task still works silently. |
 | My save seems missing. | Check that you opened the same address in the same browser. Old companion saves are separate; storage may also have been cleared or restricted. Choose a tale from the map to continue without recreating earlier progress. |
 | The page does not scroll. | That is the play layout. Use the deck's advance controls, **Map**, **Objects**, **Notebook** or the relevant panel. The product guide remains a normal document. |

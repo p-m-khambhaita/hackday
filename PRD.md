@@ -101,7 +101,9 @@ Meaningful alternatives can change an arrangement, information, a request, pace 
 
 ### Finding interactions
 
-The active goal and a concise first-person thought remain in the HUD/control deck. The current target receives a visible cue with a readable label and state. Provide an explicit hint and a way to focus or reach the relevant object. **Objects** provides the semantic object route with the same actions and consequences. **Guide me** moves to a safe view of the active target without completing it. A player must never need to discover an invisible hotspot or distinguish a tiny decorative detail.
+Each tale follows an authored sequence of small tasks. The active goal names what to do now; a concise first-person thought gives it context. A floor trail follows a collision-safe route, and a diamond beacon frames the next useful object. These are guided scenes, not open-world scavenger hunts. Incidental inspection is optional.
+
+The HUD's **Go to [object]** button names the destination and places the player at a safe view without choosing an action. **Objects** provides the equivalent named-button route with the same actions and consequences. Written labels, the goal and the object list preserve the guidance without colour, precise aiming or interpretation of the floor trail. The trail is static under reduced motion and updates with the task and environment.
 
 No score grades empathy, memory, hearing, independence, loneliness or grief. Tale progress may be recorded. A stopped task or skipped tale must not become a moral failure.
 
@@ -128,7 +130,7 @@ Map, help, settings, content notes and support are deliberate overlays. Use read
 Provide equivalent spatial and semantic routes to every essential action. The object list is not a shortened story; it calls the same action handler and shares the same saved state.
 
 - Keyboard movement and turning apply only while the play surface has focus. Tab leaves it. Do not intercept typing, browser commands or ordinary screen-reader navigation.
-- Desktop: WASD or arrow keys move, Q/E turn, Space interacts with the nearby target, and Escape pauses while playing. Show these bindings beside the play surface. All overlays and choices use native controls with visible focus.
+- Desktop: WASD or arrow keys move, Q/E turn, Space interacts with the nearby target, and Escape pauses while playing. **Mouse look** requests pointer capture only after the player activates it; moving the mouse then looks horizontally and vertically, with bounded pitch. Escape releases capture. Dragging or Q/E remains available when capture is unavailable or declined. All overlays and choices use native controls with visible focus.
 - Touch supports a dedicated direction pad, turn controls, **A — Interact** and **B — Map**. Tap-to-step must work without a simultaneous hold or gesture.
 - Do not require pointer lock, dragging, precision aiming, timed presses, chords, hearing, colour discrimination or camera movement to progress.
 - Prefer at least 44 × 44 CSS-pixel targets for game controls.
@@ -146,13 +148,23 @@ Target WCAG 2.2 AA across complete routes. Settings, unit tests and an alternate
 
 Each act and tale needs deliberate framing: a held image, place and time, named perspective, short text and transition into the task. Three manually advanced opening frames establish the scene. In-tale cinematic beats can mark an interruption, elapsed time or a changed meaning. Every meaningful event must have text; a visual description makes the artwork's role clear.
 
-Provide continue, previous where applicable, skip and pause controls. Nothing advances the story automatically. Skipping retains essential identity and objective. Replay must not overwrite saved task progress or bypass grief consent.
+Provide continue, previous where applicable, skip and pause controls. Ordinary play never advances the story automatically. Skipping retains essential identity and objective. Replay must not overwrite saved task progress or bypass grief consent. The separately started product demo is the only timed presentation mode.
 
 Art is original: procedural first-person rooms for play, with five generated illustrations for cinematic atmosphere. Material, light, spatial relationships and restrained motion create depth. Cinematic chapter pacing can be inspired by games such as Ghost of Tsushima without copying its footage, music, characters, dialogue, typography or branding. The existing assets' prompts and provenance are in [art direction](docs/art-direction.md).
 
 Sound is opt-in. Calm and more detailed ambience are separate choices; no mode is required for the story. Music, ambience and effects should remain adjustable, with mono support. No full spoken performance is promised. Any future voice or signed material needs an appropriate performer, accurate transcript/captions and review. No uncomfortable tone or sudden loud effect by default.
 
 Remotion is optional when a rendered sequence adds value; it is not a dependency of static gameplay. Player-paced in-engine cinematics are the current delivery approach.
+
+### Guided product demo
+
+Provide a prominent **Watch the guided demo** link in the product guide and a **Demo** control in the experience. The `?demo=1` link opens a preview; the visitor must choose **Start the demo tour** before movement or automatic choices begin.
+
+The tour presents eight authored highlights: Nell's opening, the recipe cue, the postponed visit, her request about a later visit, Sam's complete player caption, Imani's moved pots, Sam's specific garden invitation, and the story map. It skips between selected moments rather than pretending to be a complete playthrough. Death-and-grief gameplay is always omitted.
+
+The camera follows collision-safe walking routes and the tour selects a disclosed example action. It holds the choice for seven seconds, the first response page for nine seconds, and further reading pages for seven seconds. **Pause tour / Resume tour**, **Next highlight**, **Hide explanation / Show explanation**, and **Exit demo** remain available. The ending offers **Replay tour**. These are presentation timings, not a reading or gameplay requirement; pausing must preserve time remaining. Reduced motion replaces walking with immediate camera cuts. Normal play remains untimed.
+
+Demo choices operate on a temporary story snapshot. They must not write or overwrite the player's progress; exiting restores the prior tale, task, response and presentation context. Comfort settings still work and remain the player's preferences. Panels, hidden tabs and browser back/forward-cache suspension stop tour timers and movement without a catch-up burst. Demonstrating an experience does not establish its emotional effect or accessibility.
 
 ## 9. Portrayal and evidence
 
@@ -198,13 +210,14 @@ Before release, verify:
 1. **Playable structure:** every tale opens from the map, names its perspective, has reachable actions and exits, records consequences and reaches an ending without an unintended loop.
 2. **Spatial/semantic parity:** every essential action works through movement and the object route, with identical story state.
 3. **Viewport:** desktop and 375px phone play fit without page scroll; controls remain reachable at supported text settings and orientations. Reading overlays never clip essential information.
-4. **Input and lifecycle:** keyboard-only complete route, touch step/hold controls, visible focus, pause, backgrounding, focus loss and cleanup.
+4. **Input and lifecycle:** keyboard-only complete route, touch step/hold controls, optional mouse capture/release and fallback, directed target/trail agreement, visible focus, pause, backgrounding, focus loss and cleanup.
 5. **Safety routes:** content note and plan from every scene; grief consent on entry/resume; decline and exit leave a coherent route.
-6. **Cinematics:** no forced advance, complete text, skip/replay, reduced motion and correct return to gameplay.
+6. **Cinematics:** no forced advance in ordinary play, complete text, skip/replay, reduced motion and correct return to gameplay.
 7. **Persistence/offline:** save/resume, invalid/absent storage, reset, old-save separation, local cached assets and external-link behaviour.
 8. **Presentation:** no console errors, no unresolved assets, coherent artwork, legible HUD/captions, meaningful print output where offered.
 9. **Human review:** disabled and bereaved contributors, older players, assistive technologies, physical devices and listening assessment.
 10. **Formative evaluation:** clarity of identity and goal, understanding of loneliness without stereotypes, agency, useful learning and unwanted effects such as pity or false certainty.
+11. **Guided demo:** explicit start, eight highlights, no grief gameplay, real route movement, pause/resume/next/exit/replay, explanation toggle, hidden-tab/modal/back-forward-cache suspension, and exact restoration of the original saved progress and pending response.
 
 Record completed checks and remaining limitations in CONTEXT.md. Do not substitute automated tests for human review.
 

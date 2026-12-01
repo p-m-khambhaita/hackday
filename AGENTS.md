@@ -10,8 +10,6 @@ Instructions for any coding agent (Claude, Codex, etc.) or human working in this
 
 ## In progress
 
-- Codex: guided demo tour follow-up (index.html, js/presence.js, js/presence-demo.js, js/presence-world.js, css/presence.css, product.html, docs/, PRD.md, README.md, CONTEXT.md, tests/, sw.js).
-
 <!-- e.g. - Codex: adding Parkinson's room (js/app.js act1 section, index.html #act1) -->
 
 ## Hard rules
@@ -45,7 +43,7 @@ Instructions for any coding agent (Claude, Codex, etc.) or human working in this
 - `js/world.js`: canvas rooms, collision and movement. Respect pause/reduced motion; own and clean up animation callbacks/listeners.
 - `js/story.js`: fictional dialogue and journal data. Every branch must have an exit; grief stays opt-in and unscored.
 - `js/soundscape.js`: opt-in generated sound. No audio-only information. Stop/clean up sources when paused, hidden or off.
-- `css/game.css` and `index.html`: current UI. Legacy `js/app.js`, `js/fx.js`, `js/audio.js`, `css/style.css` and `vr.html` are retained references, not the active game.
+- `css/game.css` and `book.html`: retained prototype UI. Legacy `js/app.js`, `js/fx.js`, `js/audio.js`, `css/style.css` and `vr.html` are retained references, not the active game.
 - Add story content as data, not inline in logic. Timers must have an owner and cleanup; room-local timers must not survive room changes.
 
 ## Testing checklist before pushing

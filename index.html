@@ -12,6 +12,7 @@
 <script src="js/presence-story.js" defer></script>
 <script src="js/presence-world.js" defer></script>
 <script src="js/soundscape.js" defer></script>
+<script src="js/presence-demo.js" defer></script>
 <script src="js/presence.js" defer></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
     <button id="home" class="wordmark" aria-label="Still Here title">Still Here<span>The quiet between visits</span></button>
     <nav aria-label="Game menus">
       <button id="map-open" title="Choose a tale">Map</button>
+      <button id="demo-open" aria-pressed="false" title="A guided product demonstration">Demo</button>
       <button id="journal-open" title="Your discoveries and support">Notebook</button>
       <button id="settings-open" aria-label="Settings">Settings</button>
       <button id="pause-open" aria-label="Pause game">Pause</button>
@@ -61,7 +63,7 @@
     <div class="control-deck">
       <div class="story-line"><p id="voice-label" class="eyebrow"></p><p id="thought" tabindex="-1"></p><button id="line-more" class="text-button" hidden>Read on →</button></div>
       <div id="interaction" hidden><h2 id="interaction-title" tabindex="-1"></h2><p id="interaction-text"></p><div id="interaction-actions"></div></div>
-      <div class="desktop-controls"><button id="focus-walk">Walk &amp; look</button><span>W A S D / arrows <b>move</b> · Q E <b>turn</b> · Space <b>interact</b></span><button id="interact">Interact</button></div>
+      <div class="desktop-controls"><button id="focus-walk" title="Capture the mouse to look around; Escape releases it" aria-describedby="look-help">Mouse look</button><span id="look-help">W A S D / arrows <b>move</b> · mouse / Q E <b>look</b> · Space <b>interact</b></span><button id="interact">Interact</button></div>
       <div class="phone-controls" aria-label="Touch game controls">
         <div class="dpad" role="group" aria-label="Move"><button data-move="forward" aria-label="Move forward">▲</button><button data-move="left" aria-label="Step left">◀</button><span aria-hidden="true">✧</span><button data-move="right" aria-label="Step right">▶</button><button data-move="back" aria-label="Move back">▼</button></div>
         <div class="turn-pad"><button data-move="turnLeft" aria-label="Turn left">↶</button><span>look</span><button data-move="turnRight" aria-label="Turn right">↷</button></div>
@@ -71,6 +73,10 @@
   </section>
 
   <footer class="safety-bar"><button id="note-open">Content note</button><span id="save-status">Saves on this device</span><button id="plan-open">Skip to the plan</button><a href="product.html">Story &amp; player guide</a></footer>
+  <aside id="demo-tour" hidden aria-label="Guided product demo">
+    <div id="demo-callout" class="demo-callout" role="note"><p class="eyebrow" id="demo-count"></p><h2 id="demo-title"></h2><p id="demo-description"></p><button id="demo-callouts" class="text-button" aria-expanded="true">Hide explanation</button></div>
+    <div class="demo-toolbar"><span id="demo-status" role="status">Demo playing</span><button id="demo-pause">Pause tour</button><button id="demo-next">Next highlight</button><button id="demo-exit">Exit demo</button></div>
+  </aside>
 </main>
 <dialog id="panel" aria-labelledby="panel-title">
   <header><div><p id="panel-kicker" class="eyebrow"></p><h2 id="panel-title" tabindex="-1"></h2></div><button id="panel-close" aria-label="Close panel">×</button></header>
