@@ -40,6 +40,7 @@
     <div class="title-actions"><button id="start" class="primary">Begin Nell’s story <span aria-hidden="true">↗</span></button><button id="title-map">Explore the story map</button></div>
     <p class="content-summary">Memory difficulties, hearing loss, blindness and loneliness.<br>Death and grief are a separate, optional tale. No timed tests.</p>
     <button id="title-settings" class="text-button">Set up your controls &amp; comfort</button>
+    <a class="text-button" href="demo.html">Presenting this? Open the presentation</a>
   </section>
 
   <section id="map-screen" class="screen map-screen" hidden aria-labelledby="map-heading">
@@ -62,8 +63,8 @@
     <div id="target-prompt" class="target-prompt" hidden><span id="target-label"></span><span class="desktop-hint">Space · interact</span></div>
     <div class="control-deck">
       <div class="story-line"><p id="voice-label" class="eyebrow"></p><p id="thought" tabindex="-1"></p><button id="line-more" class="text-button" hidden>Read on →</button></div>
-      <div id="interaction" hidden><h2 id="interaction-title" tabindex="-1"></h2><p id="interaction-text"></p><div id="interaction-actions"></div></div>
-      <div class="desktop-controls"><button id="focus-walk" title="Capture the mouse to look around; Escape releases it" aria-describedby="look-help">Mouse look</button><span id="look-help">W A S D / arrows <b>move</b> · mouse / Q E <b>look</b> · Space <b>interact</b></span><button id="interact">Interact</button></div>
+      <div id="interaction" hidden><h2 id="interaction-title" tabindex="-1"></h2><p id="interaction-text"></p><div id="interaction-actions"></div><p id="interaction-keys" class="keys-hint"></p></div>
+      <div class="desktop-controls"><button id="focus-walk" title="Capture the mouse to look around; Escape releases it" aria-describedby="look-help">Mouse look</button><span id="look-help">W A S D / arrows <b>move</b> · click the scene to lock the mouse and <b>look</b> · click or Space <b>interact</b></span><button id="interact">Interact</button></div>
       <div class="phone-controls" aria-label="Touch game controls">
         <div class="dpad" role="group" aria-label="Move"><button data-move="forward" aria-label="Move forward">▲</button><button data-move="left" aria-label="Step left">◀</button><span aria-hidden="true">✧</span><button data-move="right" aria-label="Step right">▶</button><button data-move="back" aria-label="Move back">▼</button></div>
         <div class="turn-pad"><button data-move="turnLeft" aria-label="Turn left">↶</button><span>look</span><button data-move="turnRight" aria-label="Turn right">↷</button></div>

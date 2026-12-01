@@ -19,7 +19,7 @@
     const h = /^#[0-9a-f]{6}$/i.test(hex) ? hex : '#8d9d7c';
     return '#' + [1,3,5].map(i => clamp(parseInt(h.slice(i,i+2),16) + amount,0,255).toString(16).padStart(2,'0')).join('');
   }
-  function create({ canvas, onTarget, onMove, onInteract, onError } = {}) {
+  function create({ canvas, onTarget, onMove, onInteract, onEmptyClick, onError } = {}) {
     let ctx;
     try { ctx = canvas?.getContext('2d', { alpha:false }); } catch (_) { /* Use the semantic route. */ }
     if (!ctx) { if (onError) onError('The visual world is unavailable. The object controls still work.'); return null; }
@@ -455,7 +455,7 @@
     function actionName(action){return aliases[action]||action;}
     listen(canvas,'pointerdown',event=>{if(paused||event.button>0||document.pointerLockElement===canvas)return;cancelWalk();pointer={x:event.clientX,y:event.clientY,moved:false};canvas.focus?.({preventScroll:true});});
     listen(canvas,'pointermove',event=>{if(!pointer||paused||reduced||document.pointerLockElement===canvas)return;const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;if(Math.hypot(dx,dy)>2){focusId=null;pointer.moved=true;pose.yaw-=dx*.004;cameraPitch=clamp(cameraPitch+dy*.004,-.65,.9);pointer.x=event.clientX;pointer.y=event.clientY;render();if(onMove)onMove({...pose,pitch:cameraPitch});}});
-    listen(canvas,'pointerup',event=>{if(!pointer)return;const click=!pointer.moved;pointer=null;if(!click)return;const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;const target=projected.filter(t=>Math.abs(t.p.x-x)<46&&Math.abs(t.p.y-y)<55).sort((a,b)=>Math.hypot(a.p.x-x,a.p.y-y)-Math.hypot(b.p.x-x,b.p.y-y))[0];if(target)activate(target.prop.id);});
+    listen(canvas,'pointerup',event=>{if(!pointer)return;const click=!pointer.moved;pointer=null;if(!click)return;const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;const target=projected.filter(t=>Math.abs(t.p.x-x)<46&&Math.abs(t.p.y-y)<55).sort((a,b)=>Math.hypot(a.p.x-x,a.p.y-y)-Math.hypot(b.p.x-x,b.p.y-y))[0];if(target)activate(target.prop.id);else if(onEmptyClick)onEmptyClick();});
     listen(canvas,'pointercancel',()=>{pointer=null;});listen(canvas,'pointerleave',()=>{pointer=null;});
     listen(window,'blur',stop);listen(document,'visibilitychange',()=>{if(document.hidden)stop();else if(!paused)render();});
     let observer;

@@ -24,6 +24,8 @@ The player directly inhabits each tale’s named character: Nell on two differen
 | js/presence-world.js | SHPresenceWorld: six first-person room environments, projected geometry, lighting/shadows, camera movement/collision, object targeting and state |
 | js/presence.js | Director: map, consent, scenes, interaction, captions, cinematics, focus, access, saves, notebook and support |
 | js/presence-demo.js | Eight curated highlights, an owned demonstration clock, pause/block/restore hooks; no storage or DOM mutation |
+| demo.html, css/demo.css, js/demo.js | Presentation deck: five sections, tour framed at its public address, editable presenter slides, script panel (with pop-out) and in-page docs reader |
+| docs/demo-script.md | Single source for the three speaker-script options; parsed by the deck |
 | js/soundscape.js | SHSound: opt-in calm/detailed ambience and generated music; pause/background cleanup |
 | assets/cinematic/ | Five original generated illustrations; provenance in docs/art-direction.md |
 | product.html, css/product.css, js/product.js | Searchable, printable product design, story and player guide |
@@ -47,7 +49,7 @@ The map never locks tales. Grief requires its own warning before entry or resume
 
 Desktop uses the viewport for the room, with menus above and a concise caption/action deck below. The main page never scrolls. On phone, the top half is the world and the lower half holds captions/choices and directional, look and A/B controls. Long story lines are paginated. Reading panels may scroll when enlarged text or a short viewport requires it, so content is never deliberately clipped to preserve a visual rule.
 
-Focus the scene to use WASD/arrows for movement, Q/E or dragging to look, Space to interact. Mouse look requests pointer capture only on an explicit click; Escape releases it. Menus, interactions and leaving play also release capture. An unavailable-capture message exposes the drag/Q/E fallback. Tab leaves movement controls. Escape opens pause. Phone controls support held movement or a single step, with no required simultaneous button press. Objects is the equivalent complete story route; Go to [object] supplies a safe viewpoint. Full screen uses the browser API only after a user gesture; the normal layout already fills the viewport.
+Focus the scene to use WASD/arrows for movement, Q/E or dragging to look, Space to interact. Mouse look requests pointer capture only on an explicit click: a plain click on empty scene (via the world’s onEmptyClick) or the Mouse look button, with no hold or drag needed. While captured, a left click interacts with the target; Escape releases it. In choices, 1–9 pick the numbered option and arrows move between options (document keydown handler in presence.js, skipped inside form fields). Menus, interactions and leaving play also release capture. An unavailable-capture message exposes the drag/Q/E fallback. Tab leaves movement controls. Escape opens pause. Phone controls support held movement or a single step, with no required simultaneous button press. Objects is the equivalent complete story route; Go to [object] supplies a safe viewpoint. Full screen uses the browser API only after a user gesture; the normal layout already fills the viewport.
 
 Settings include text size, high contrast, reduced motion, mono, sound off/calm/detailed and object controls after each step. Motion initially respects the OS preference. All dialogue and meaningful information are text; audio is decorative and opt-in. Pause, menus, interaction and backgrounding stop movement/audio. Support and content notes remain reachable from play, cinematics, map and panels.
 
@@ -57,7 +59,7 @@ Settings include text size, high contrast, reduced motion, mono, sound off/calm/
 - Current preferences: stillhere.presence.access.v1. No typed private reflections or personal data are collected.
 - The prior prototype’s stillhere.sunday.v1 and stillhere.access.v1 remain untouched; progression differs and is not silently converted.
 - Local storage failures keep the game playable and show a warning.
-- Cache stillhere-presence-v7 includes both current runtime and retained prototype, five artwork files and product documentation. Only explicit same-project shell URLs are intercepted; the exact ?demo=1 navigation uses the canonical page cache. External support sites require network.
+- Cache stillhere-presence-v8 includes both current runtime and retained prototype, five artwork files and product documentation. Only explicit same-project shell URLs are intercepted; the exact ?demo=1 navigation uses the canonical page cache. External support sites require network.
 - Add new runtime/assets to SHELL and bump CACHE for each release.
 
 ## Guided demonstration

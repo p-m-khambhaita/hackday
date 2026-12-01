@@ -223,7 +223,7 @@ function fixture({storage=new Map(), canvasUnavailable=false, storageUnavailable
   function chooseAction(index=0){const choices=buttons(element('interaction-actions'));assert.ok(choices[index]);click(choices[index]);return readInteraction();}
   function continueResponse(){const choices=buttons(element('interaction-actions'));assert.equal(choices.length,1);click(choices[0]);finishCinema();}
   function advance(ms){const end=now+ms;for(let n=0;n<1000;n++){const first=[...timers].sort((a,b)=>a[1].at-b[1].at)[0];if(!first||first[1].at>end)break;now=first[1].at;timers.delete(first[0]);first[1].fn();}now=end;}
-  return {document,window,world,sound,storage,timers,advance,element,click,clickLabel,begin,choose,finishCinema,readInteraction,interactObject,chooseAction,continueResponse,data:window.SHPresenceStory,saved:()=>JSON.parse(storage.get(SAVE)),screen:()=>element('experience').dataset.screen};
+  return {emptyClick:()=>callbacks.onEmptyClick(),document,window,world,sound,storage,timers,advance,element,click,clickLabel,begin,choose,finishCinema,readInteraction,interactObject,chooseAction,continueResponse,data:window.SHPresenceStory,saved:()=>JSON.parse(storage.get(SAVE)),screen:()=>element('experience').dataset.screen};
 }
 
 test('the six authored tales complete through object controls without a timed action',()=>{
@@ -356,4 +356,23 @@ test('exiting a demo after changing text size restores a valid readable story pa
   const f=fixture({demo:true,storage,mutateData:data=>{data.tales[0].steps[0].thought=text;}});f.begin();f.interactObject('recipe');assert.equal(f.element('interaction-text').textContent,'word26 word27 word28 word29');
   f.click('demo-open');f.clickLabel('Start the demo tour');f.click('settings-open');const select=f.element('panel-body').querySelectorAll('select').find(el=>el.name==='text');select.value='normal';select.dispatch('change');f.click('panel-close');f.click('demo-exit');
   assert.equal(f.element('interaction-text').textContent,text);assert.equal(f.element('interaction-actions').querySelectorAll('button').length,2);assert.equal(JSON.parse(storage.get(PREFS)).text,'normal');
+});
+
+test('clicking empty space locks the mouse, and a click then interacts with the centred target',()=>{
+  const f=fixture();f.begin();const canvas=f.element('presence-canvas');let requested=0;canvas.requestPointerLock=()=>{requested++;f.document.pointerLockElement=canvas;f.document.dispatch('pointerlockchange');};
+  f.world.interactions=0;f.world.interact=()=>{f.world.interactions++;};
+  f.emptyClick();assert.equal(requested,1);f.emptyClick();assert.equal(requested,1,'Already locked');
+  canvas.dispatch('mousedown',{button:0});assert.equal(f.world.interactions,1,'A locked left click interacts');
+  canvas.dispatch('mousedown',{button:2});assert.equal(f.world.interactions,1,'Other buttons do nothing');
+  f.click('settings-open');f.document.pointerLockElement=null;canvas.dispatch('mousedown',{button:0});assert.equal(f.world.interactions,1,'Never interacts behind a panel or without a lock');
+});
+test('story choices can be picked with number keys and moved between with arrows',()=>{
+  const f=fixture();f.begin();const s=f.data.tales[0].steps[0];f.interactObject(s.target,true);
+  const choices=f.element('interaction-actions').children;assert.ok(choices.length>=2);assert.equal(choices[0].dataset.key,'1');assert.equal(choices[1].getAttribute('aria-keyshortcuts'),'2');
+  assert.match(f.element('interaction-keys').textContent,/Press 1–\d/);
+  f.document.activeElement=null;f.document.dispatch('keydown',{key:'ArrowDown'});assert.equal(f.document.activeElement,choices[0],'First arrow press lands on the first choice');
+  f.document.dispatch('keydown',{key:'ArrowDown'});assert.equal(f.document.activeElement,choices[1]);
+  f.document.dispatch('keydown',{key:'ArrowUp'});f.document.dispatch('keydown',{key:'ArrowUp'});assert.equal(f.document.activeElement,choices[choices.length-1],'Arrows wrap');
+  f.document.dispatch('keydown',{key:'2'});assert.equal(f.saved().tales.first.pending.action,1,'Number 2 chooses the second option and saves it');
+  assert.equal(f.element('interaction-keys').textContent,'','Continue has no numbered hint');
 });

@@ -22,14 +22,14 @@ function context(checkGeometry=true,trackStyles=false) {
 }
 function fixture({noCanvas=false,resizeObserver=true,checkGeometry=true,trackStyles=false}={}) {
   let dimensions={width:1200,height:750,left:0,top:0},next=0;
-  const frames=new Map(),ctx=context(checkGeometry,trackStyles),targets=[],moves=[],interactions=[],errors=[],observers=[];
+  const frames=new Map(),ctx=context(checkGeometry,trackStyles),targets=[],moves=[],interactions=[],errors=[],observers=[],empties=[];
   const canvas={...events(),width:0,height:0,getContext:()=>noCanvas?null:ctx,getBoundingClientRect:()=>dimensions,focus(){this.focused=true;}};
   const window={...events(),devicePixelRatio:3},document={...events(),hidden:false};
   const sandbox={window,document,requestAnimationFrame(fn){const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame(id){frames.delete(id);}};
   if(resizeObserver)sandbox.ResizeObserver=class{constructor(callback){this.callback=callback;observers.push(this);}observe(){}disconnect(){this.disconnected=true;}};
   vm.runInNewContext(script,sandbox,{filename:'presence-world.js'});
-  const world=window.SHPresenceWorld.create({canvas,onTarget:t=>targets.push(t),onMove:p=>moves.push(p),onInteract:id=>interactions.push(id),onError:e=>errors.push(e)});
-  return {world,canvas,ctx,window,document,targets,moves,interactions,errors,frames,observers,
+  const world=window.SHPresenceWorld.create({canvas,onTarget:t=>targets.push(t),onMove:p=>moves.push(p),onInteract:id=>interactions.push(id),onEmptyClick:()=>empties.push(1),onError:e=>errors.push(e)});
+  return {world,canvas,ctx,window,document,empties,targets,moves,interactions,errors,frames,observers,
     tick(time){const callbacks=[...frames.values()];frames.clear();callbacks.forEach(fn=>fn(time));},
     resize(w,h){dimensions={...dimensions,width:w,height:h};if(observers.length)observers.forEach(o=>o.callback());else window.dispatch('resize');},
     hidden(value){document.hidden=value;document.dispatch('visibilitychange');}
@@ -246,4 +246,14 @@ test('the next objective gets a static collision-route trail and distinctive bea
   f.ctx.fillStyles.clear();f.world.setReducedMotion(true);
   assert.ok(f.ctx.fillStyles.has('rgba(249,220,150,.78)'),'Reduced motion preserves route meaning');assert.equal(f.frames.size,0);
   f.ctx.fillStyles.clear();f.world.setState({target:'missing'});assert.ok(!f.ctx.fillStyles.has('rgba(249,220,150,.78)'),'A stale target cannot leave a misleading route');
+});
+
+test('a plain click on empty space asks the controller to lock the mouse, but a drag or a locked click does not',()=>{
+  const f=fixture({checkGeometry:false});f.world.setScene({room:'garden',props});f.world.setPaused(false);
+  f.canvas.dispatch('pointerdown',{button:0,clientX:5,clientY:5});f.canvas.dispatch('pointerup',{clientX:5,clientY:5});
+  assert.equal(f.empties.length,1,'A click without dragging is an explicit request to capture the mouse');
+  f.canvas.dispatch('pointerdown',{button:0,clientX:200,clientY:200});f.canvas.dispatch('pointermove',{clientX:230,clientY:230});f.canvas.dispatch('pointerup',{clientX:230,clientY:230});
+  assert.equal(f.empties.length,1,'Dragging to look is not a lock request');
+  f.document.pointerLockElement=f.canvas;f.canvas.dispatch('pointerdown',{button:0,clientX:5,clientY:5});f.canvas.dispatch('pointerup',{clientX:5,clientY:5});
+  assert.equal(f.empties.length,1,'While locked, clicks belong to the controller');
 });

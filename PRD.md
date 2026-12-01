@@ -21,8 +21,9 @@ This is a playable review edition, not a validated intervention. The [current-st
 11. [Saves, privacy and delivery](#11-saves-privacy-and-delivery)
 12. [Success and release criteria](#12-success-and-release-criteria)
 13. [Scope and next decisions](#13-scope-and-next-decisions)
+14. [Presenting the product](#14-presenting-the-product)
 
-Companions: [product and player guide](product.html), [story bible — marked spoilers](docs/story.md), [intended journeys](docs/journeys.md), [player help](docs/player-guide.md), [design specification](docs/product-design.md), [research](docs/research.md), [art provenance](docs/art-direction.md).
+Companions: [product and player guide](product.html), [story bible — marked spoilers](docs/story.md), [intended journeys](docs/journeys.md), [player help](docs/player-guide.md), [design specification](docs/product-design.md), [research](docs/research.md), [art provenance](docs/art-direction.md), [presentation deck](demo.html) and [presentation script](docs/demo-script.md).
 
 ## 1. Purpose and audience
 
@@ -31,6 +32,22 @@ Help the general public notice experiences and barriers they may overlook, under
 Accessibility is both the subject and a product requirement. Disabled people must be able to play the experience that represents them. The primary audience includes adults with little direct understanding of the portrayed situations; disabled people, older people, carers and bereaved people are players and contributors, not merely subjects.
 
 The intended feeling is: **“I had not noticed how much that ordinary moment could involve. I want to listen, make room and value the time we have.”** Avoid gratitude built on comparing a non-disabled life with a supposedly worse disabled life. No character exists to frighten the player into appreciating their own circumstances.
+
+### The problem
+
+People are told facts about dementia, hearing loss, sight loss and loneliness. Facts rarely show what an ordinary day asks of someone living with them, or the small change that makes it easier: a recipe step clipped in place, a time written down, pots put back where someone keeps them. Empathy exercises often fail the other way. They simulate a condition, which is inaccurate and can claim too much, or they invite pity.
+
+Still Here puts the player in a particular person's day, with a task, a choice and a consequence, and treats that person's autonomy as the point.
+
+| Player | Need | How the product answers it |
+|---|---|---|
+| Adult with little direct experience | Notice a barrier and a useful response without being lectured | First-person tales with a task, a changed object and a plain response; no score or lesson screen |
+| Disabled or older player | Play a story about people like them without being excluded or distorted | Complete text routes, no access-interface distortion, characters with preferences and contributions |
+| Carer or family member | Recognise ordinary moments and what helps | Specific moments (a clipped recipe, a postponed visit, a written time) and a practical takeaway |
+| Bereaved player | Choose whether to engage with loss | Separate optional tale, own warning, leave at any time, public support links |
+| Presenter or reviewer | Understand and show the product quickly | Guided tour, searchable guide and a presentation deck (section 14) |
+
+**Non-goals.** It is not a diagnosis, treatment, training certificate or accessibility audit. It does not simulate conditions, score empathy, time the player or require a feeling. It is not a complete portrayal of any condition, and it collects no personal data.
 
 Initial language is UK English. Support links clearly belong to named UK organisations. Assume no gaming experience, no headphones, no fast reading, no precise aim and no personal disclosure.
 
@@ -130,7 +147,8 @@ Map, help, settings, content notes and support are deliberate overlays. Use read
 Provide equivalent spatial and semantic routes to every essential action. The object list is not a shortened story; it calls the same action handler and shares the same saved state.
 
 - Keyboard movement and turning apply only while the play surface has focus. Tab leaves it. Do not intercept typing, browser commands or ordinary screen-reader navigation.
-- Desktop: WASD or arrow keys move, Q/E turn, Space interacts with the nearby target, and Escape pauses while playing. **Mouse look** requests pointer capture only after the player activates it; moving the mouse then looks horizontally and vertically, with bounded pitch. Escape releases capture. Dragging or Q/E remains available when capture is unavailable or declined. All overlays and choices use native controls with visible focus.
+- Desktop: WASD or arrow keys move, Q/E turn, Space interacts with the nearby target, and Escape pauses while playing. **Mouse look**: a plain click on the scene, or the Mouse look button, requests pointer capture. No click-and-hold is needed. While captured, moving the mouse looks horizontally and vertically (bounded pitch), and a left click interacts with the targeted object. Escape releases capture; panels, interactions and leaving play release it automatically. Holding and dragging, and Q/E, remain available when capture is unavailable or declined. All overlays and choices use native controls with visible focus.
+- **Choosing by keyboard.** In story choices, `1`–`9` picks the numbered option, ↑ ↓ ← → move between options and Enter or Space activates the focused one. Each option shows its number and the choice screen says so. The same arrows move between options in the map and panels (not inside form fields). Every option stays a native button.
 - Touch supports a dedicated direction pad, turn controls, **A — Interact** and **B — Map**. Tap-to-step must work without a simultaneous hold or gesture.
 - Do not require pointer lock, dragging, precision aiming, timed presses, chords, hearing, colour discrimination or camera movement to progress.
 - Prefer at least 44 × 44 CSS-pixel targets for game controls.
@@ -219,6 +237,8 @@ Before release, verify:
 10. **Formative evaluation:** clarity of identity and goal, understanding of loneliness without stereotypes, agency, useful learning and unwanted effects such as pity or false certainty.
 11. **Guided demo:** explicit start, eight highlights, no grief gameplay, real route movement, pause/resume/next/exit/replay, explanation toggle, hidden-tab/modal/back-forward-cache suspension, and exact restoration of the original saved progress and pending response.
 
+12. **Presentation deck:** five sections in order, the live product framed at its public address with the tour runnable from the deck, three timed script options that follow the slides and the tour, editable presenter slides, keyboard navigation, an offline-cached in-page document reader, and no invented claims about the presenter's own contribution.
+
 Record completed checks and remaining limitations in CONTEXT.md. Do not substitute automated tests for human review.
 
 ## 13. Scope and next decisions
@@ -228,3 +248,25 @@ This edition prioritises six authored tales, first-person procedural spaces, a m
 Further conditions, voice performance, sign-language content, localisation, gamepad support and richer animation need separate goals and review. Add them when they improve a specific experience rather than multiplying condition filters.
 
 Before expanding, test whether a small tale feels like doing something in a life, whether its quiet moments are understood, and whether the player retains the character's individuality. Revise the story and interaction together.
+
+## 14. Presenting the product
+
+`demo.html` is a keyboard-navigable presentation deck for showing Still Here to an audience. It complements the in-game guided tour; it does not replace it.
+
+**Structure.** A cover and five sections, always in this order:
+
+1. **Who it's for and the problem it solves.** The problem and player table above, plus the hypothesis that afterwards someone can name a barrier, what the character wanted and a useful response. It is stated as a hypothesis, not a result.
+2. **The live product.** The running game in a frame beneath its public address (`https://p-m-khambhaita.github.io/hackday/`), with *Open at its address*, *Start the tour* and *Restart*. The presenter's click on **Start the tour** is the explicit choice the in-game demo requires. A live caption names the highlight now on screen.
+3. **What I did myself.** The presenter's own contribution, written by the presenter. The slide ships with an honest draft (direction, rules, review and testing, and AI coding agents for the build) and a marked place to add their own work.
+4. **One thing I learned.** Draft: explaining is not understanding; the tales began to land when the player became the person with a task and a consequential choice.
+5. **The next improvement.** Draft: a lived-experience review of the six tales with disabled and bereaved contributors, then assistive-technology and physical-device testing, then a small player study.
+
+Slides 3 to 5 are editable in place and saved only in the presenter's browser; **Reset my edits** restores the drafts. The deck must never state a personal contribution, finding or result the presenter has not confirmed.
+
+**Navigation.** ← → or the buttons move between sections; `0`–`5` jump; `S` opens the script, `D` the documents and `F` full screen. Shortcuts never fire inside editable text or form fields. Slides are text; transitions are fades and slides that stop under reduced motion.
+
+**Speaker script.** `docs/demo-script.md` is the single source. The deck loads it into a side panel with three options (60 seconds, 2 minutes, 3 minutes) that follow the current slide. On the live slide, cues matching the eight tour highlights light up as the tour reaches them. **Pop out** opens the script in its own window, kept in step through a same-browser channel, so it can sit on a second screen. Script lines about the presenter are flagged `[edit]` for confirmation.
+
+**Documents.** A reader lists the PRD, current state, player guide, story bible (spoiler-marked), journeys, design specification, research, QA record, art direction, presentation script, README and working rules, rendered from the same Markdown files and cached for offline use. Product guide and the game open in new tabs.
+
+**Constraints.** No audio, no timers on the audience, no data collected, and nothing from the presentation is written to the player's game save. The tour inside the frame still omits grief gameplay.

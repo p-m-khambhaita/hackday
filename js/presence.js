@@ -27,7 +27,7 @@
   let cinema = null, captionPages = [], captionPage = 0, panelState = null, panelStack = [], panelLauncher = null, journalPage = 0;
   let demo = null, demoSession = null, demoPerforming = false, interactionView = null, demoHighlight = null, demoExplanation = true, windowBlurred = false;
   const sound = window.SHSound?.create();
-  const world = window.SHPresenceWorld?.create({canvas,onTarget:value => { target = value; renderTarget(); },onInteract:interact,onError:message => { prefs.objects = true; announce(message); }}) || null;
+  const world = window.SHPresenceWorld?.create({canvas,onTarget:value => { target = value; renderTarget(); },onInteract:interact,onEmptyClick:lockMouse,onError:message => { prefs.objects = true; announce(message); }}) || null;
   if (!world) prefs.objects = true;
   const removers = [];
   function listen(el,type,fn,opts) { el.addEventListener(type,fn,opts); removers.push(() => el.removeEventListener(type,fn,opts)); }
@@ -40,6 +40,7 @@
   function savePrefs() { try { localStorage.setItem(PREFS,JSON.stringify(prefs)); } catch (_) { /* The current session remains usable. */ } }
   function applyPrefs() { document.documentElement.dataset.motion = prefs.motion; document.documentElement.dataset.text = prefs.text; document.documentElement.dataset.contrast = String(prefs.contrast); world?.setReducedMotion(prefs.motion === 'reduced'); sound?.setMono(prefs.mono); savePrefs(); }
   function releaseMouse() { if(document.pointerLockElement===canvas)document.exitPointerLock?.(); }
+  async function lockMouse() { if(demoSession||screen!=='play'||interaction||panel.open||document.pointerLockElement===canvas)return; try{ if(canvas.requestPointerLock)await canvas.requestPointerLock(); else mouseUnavailable(); }catch(_){ mouseUnavailable(); } }
   function mouseUnavailable() { const text='Mouse capture unavailable here · drag the scene or use Q / E to look';$('look-help').textContent=text;announce(text); }
   function syncPause() { const blocked=panel.open || document.hidden || windowBlurred;const paused = screen !== 'play' || blocked || interaction || demo?.isPaused(); if(paused)releaseMouse();world?.setPaused(!!paused); sound?.setPaused(!!paused); document.body.classList.toggle('paused',blocked || !!demo?.isPaused());demo?.setBlocked(blocked); }
   function showScreen(name) { screen = name; app.dataset.screen = name; canvas.tabIndex = name === 'play' ? 0 : -1; canvas.setAttribute('aria-hidden',String(name !== 'play')); for (const id of ['title','map','cinema','play']) $(id + '-screen').hidden = id !== name; interaction = false; interactionView=null; app.dataset.interacting = 'false'; $('interaction').hidden = true; syncPause(); }
@@ -135,7 +136,8 @@
     $('interaction-title').textContent = title; $('interaction-text').textContent = pages[page];
     const holder = $('interaction-actions'); holder.replaceChildren();
     if (page < pages.length-1) holder.append(button('Read on',() => showInteraction(title,text,actions,page+1),'primary'));
-    else actions.forEach((a,i) => {const b=button(a.label,a.run,i === 0 ? 'primary' : '');b.disabled=!!demoSession;holder.append(b);});
+    else actions.forEach((a,i) => {const b=button(a.label,a.run,i === 0 ? 'primary' : '');b.disabled=!!demoSession;if(i<9){b.dataset.key=String(i+1);b.setAttribute('aria-keyshortcuts',String(i+1));}holder.append(b);});
+    $('interaction-keys').textContent = page < pages.length-1 || actions.length < 2 || demoSession ? '' : 'Press 1–' + Math.min(actions.length,9) + ', or use ↑ ↓ then Enter.';
     $('interaction-title').focus(); announce(title + '. ' + pages[page]);
   }
   function finishInteraction() { interaction = false; interactionView=null; app.dataset.interacting = 'false'; $('interaction').hidden = true; syncPause(); renderTarget(); $('scene-heading').focus(); }
@@ -234,7 +236,7 @@
   listen($('panel-note'),'click',()=>{if(panelState?.type !== 'note')openPanel('note',{},true);});listen($('panel-plan'),'click',()=>{if(panelState?.type !== 'plan')openPanel('plan',{},true);});
   listen($('panel-close'),'click',()=>closePanel());listen(panel,'cancel',event=>{event.preventDefault();closePanel();});listen(panel,'close',syncPause);
   listen($('cinema-continue'),'click',advanceCinema);listen($('cinema-skip'),'click',finishCinema);listen($('cinema-previous'),'click',()=>{if(cinema.page>0)cinema.page--;else if(cinema.index>0){cinema.index--;cinema.page=0;}renderCinema();});
-  listen($('objects-open'),'click',openObjects);listen($('guide'),'click',guide);listen($('focus-walk'),'click',async()=>{canvas.focus();if(demoSession)return;if(document.pointerLockElement===canvas){releaseMouse();return;}try{if(canvas.requestPointerLock)await canvas.requestPointerLock();else mouseUnavailable();}catch(_){mouseUnavailable();}});
+  listen($('objects-open'),'click',openObjects);listen($('guide'),'click',guide);listen($('focus-walk'),'click',async()=>{canvas.focus();if(demoSession)return;if(document.pointerLockElement===canvas){releaseMouse();return;}lockMouse();});
   listen($('interact'),'click',()=>world?.interact());listen($('touch-a'),'click',()=>world?.interact());listen($('touch-b'),'click',showMap);
   listen($('line-more'),'click',()=>{captionPage++;renderCaption();$('thought').focus();});
   const keys = {w:'forward',ArrowUp:'forward',s:'back',ArrowDown:'back',a:'left',ArrowLeft:'left',d:'right',ArrowRight:'right',q:'turnLeft',e:'turnRight'};
@@ -242,8 +244,21 @@
   listen(canvas,'keyup',event=>{const key=event.key.length===1?event.key.toLowerCase():event.key;if(keys[key]){event.preventDefault();world?.input(keys[key],false);}});
   const release = () => Object.values(keys).forEach(k=>world?.input(k,false));listen(canvas,'blur',release);listen(window,'blur',()=>{release();windowBlurred=true;syncPause();});listen(window,'focus',()=>{windowBlurred=false;syncPause();});
   listen(document,'mousemove',event=>{if(document.pointerLockElement===canvas&&screen==='play'&&!interaction&&!panel.open&&!demoSession)world?.look({x:(event.movementX||0)*.0025,y:(event.movementY||0)*.0025});});
-  listen(document,'pointerlockchange',()=>{$('focus-walk').textContent=document.pointerLockElement===canvas?'Release mouse · Esc':'Mouse look';if(document.pointerLockElement===canvas){$('look-help').textContent='W A S D / arrows move · mouse looks · Space interacts · Esc releases mouse';announce('Mouse captured. Move the mouse to look. Escape releases it.');}});
+  const lookHelpDefault=$('look-help').innerHTML;
+  listen(document,'pointerlockchange',()=>{if(document.pointerLockElement!==canvas)$('look-help').innerHTML=lookHelpDefault;$('focus-walk').textContent=document.pointerLockElement===canvas?'Release mouse · Esc':'Mouse look';if(document.pointerLockElement===canvas){$('look-help').textContent='W A S D / arrows move · mouse looks · click or Space interacts · Esc releases mouse';announce('Mouse captured. Move the mouse to look. Escape releases it.');}});
+  listen(canvas,'mousedown',event=>{if(event.button===0&&document.pointerLockElement===canvas&&screen==='play'&&!interaction&&!panel.open&&!demoSession){event.preventDefault();world?.interact();}});
   listen(document,'pointerlockerror',mouseUnavailable);
+  // Choices: 1-9 pick, arrows move between options, Enter/Space activate the focused option.
+  function choiceRoot() { if(interaction)return $('interaction-actions'); if(panel.open)return panel; if(screen==='map')return $('map-screen'); if(screen==='cinema')return $('cinema-screen'); return null; }
+  listen(document,'keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.defaultPrevented||demoSession&&!panel.open)return;
+    const root=choiceRoot(); if(!root)return;
+    const field=document.activeElement&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName); if(field)return;
+    const options=[...root.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden); if(!options.length)return;
+    const at=options.indexOf(document.activeElement), key=event.key;
+    if(/^[1-9]$/.test(key)&&root===$('interaction-actions')){const pick=options[Number(key)-1];if(pick){event.preventDefault();pick.focus();pick.click();}}
+    else if(key==='ArrowDown'||key==='ArrowRight'||key==='ArrowUp'||key==='ArrowLeft'){event.preventDefault();const step=key==='ArrowDown'||key==='ArrowRight'?1:-1;options[(at<0?(step>0?0:options.length-1):(at+step+options.length)%options.length)].focus();}
+  });
   listen(document,'keydown',event=>{if(event.key==='Escape'&&!panel.open){event.preventDefault();openPanel('pause');}});
   document.querySelectorAll('[data-move]').forEach(control=>{
     const action=control.dataset.move;let held=false;

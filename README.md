@@ -2,7 +2,7 @@
 
 Six small first-person stories about memory, loneliness, access and the ordinary things that connect us.
 
-[Play Still Here](https://p-m-khambhaita.github.io/hackday/) · [Watch the guided demo](https://p-m-khambhaita.github.io/hackday/?demo=1) · [Story, player guide and product design](https://p-m-khambhaita.github.io/hackday/product.html)
+[Play Still Here](https://p-m-khambhaita.github.io/hackday/) · [Watch the guided demo](https://p-m-khambhaita.github.io/hackday/?demo=1) · [Presentation deck](https://p-m-khambhaita.github.io/hackday/demo.html) · [Story, player guide and product design](https://p-m-khambhaita.github.io/hackday/product.html)
 
 Play as Nell, Sam, Imani, or Nell’s adult child. Walk through a familiar room, handle a small task and make choices that change the objects around you. These are particular fictional lives: quiet days and infrequent visits matter as much as the moments when someone is there.
 
@@ -12,7 +12,7 @@ Play as Nell, Sam, Imani, or Nell’s adult child. Walk through a familiar room,
 - A map of six unlocked tales in three acts. Every tale identifies its character, place and time. Death and grief require separate consent.
 - Cinematic act/tale openings, mid-scene beats and endings with original artwork, manual pacing, captions, previous/skip controls and reduced motion.
 - Small playable tasks with choices, interruptions and visible consequences. No reflex tests, memory quizzes, forced sensory filters or empathy score.
-- WASD/arrows to move, **Mouse look** to capture the pointer, Q/E or dragging to look and Space to interact while the scene has focus. Escape releases the mouse. Phone directional controls, turn buttons, A to interact and B for the map.
+- WASD/arrows to move, click the scene (no holding) or **Mouse look** to lock the mouse, then move it to look and click or press Space to interact; Q/E or dragging also look. Escape releases the mouse. In choices, press 1–9 or use the arrow keys and Enter. Phone directional controls, turn buttons, A to interact and B for the map.
 - Directed tasks with a floor trail, objective beacon and **Go to [object]** shortcut. Equivalent **Objects** controls preserve every story action, with help, contrast/text/motion settings and opt-in sound.
 - An optional eight-highlight **Demo** tour with automatic walking and story choices, explanatory callouts, pause/resume, next, replay and exit. It skips grief and leaves saved story progress unchanged. Reduced motion uses camera cuts.
 - Local progress, a notebook, a printable plan and public support links. No account, telemetry, private reflections or backend.

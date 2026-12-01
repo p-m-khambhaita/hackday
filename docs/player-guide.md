@@ -43,7 +43,8 @@ Your story progress is unchanged. The demo uses temporary choices and restores t
 |---|---|
 | **W A S D** or **arrow keys** | Move through the scene while the play surface has focus. |
 | **Q / E** | Turn left or right. |
-| **Mouse look** | Capture the mouse after selecting this button; move it to look left/right and up/down. Escape releases it. If unavailable, drag the scene or use Q / E. |
+| **Mouse look** | Click once on the scene, or select this button, to lock the mouse. You do not need to hold a button. Move it to look left/right and up/down; click or press Space to interact. Escape releases it. If unavailable, drag the scene or use Q / E. |
+| **Choosing** | In a choice, press 1–9 for that numbered option, or use the arrow keys to move between options and Enter to choose. |
 | **Space** | Interact with the nearby target. |
 | **Escape** | Release a captured mouse; otherwise pause while playing. In a panel, use the visible close/return control or Escape where offered. |
 | **Tab / Shift+Tab** | Move between the interface's controls. Tab can leave the walking surface. |
