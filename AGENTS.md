@@ -30,15 +30,18 @@ Instructions for any coding agent (Claude, Codex, etc.) or human working in this
 
 - Everything works by keyboard; visible focus.
 - Respect `prefers-reduced-motion` and the in-app motion setting (`html[data-motion="reduced"]`): no particles, no falling, fades only.
-- Simulation effects respect `html[data-sim]`: `full`, `gentle` (slower, fewer), `off` (show `.sim-note` descriptions instead).
+- Milestone A has no disability-distortion effects (`html[data-sim="off"]`). Any future optional effects must preserve a complete descriptive route and never distort access UI.
 - Text sizes, high contrast and wide spacing must not break layouts. Test at 375px width.
 - Moving focus on scene change goes to the scene's heading. Announce changes via the `#live` region.
 
 ## How the code is organised
 
-- `js/app.js`: `go(sceneId)` switches scenes. Each act has an `enter`/`leave` in `SCENES`. Timers must be registered with `later()` / `every()` so they're cleared on scene change.
-- `js/fx.js`: effects. Check `FX.motionOK()` and `FX.simLevel()` before running anything moving.
-- Add new content as data near the top of the relevant act section, not inline in logic.
+- `js/game.js`: shared state, `go(room)`, story interpreter, dialogs, settings, saves and journal. Walking and semantic buttons call the same `interact(id)` path. Never store a preview location over the first Sunday's save.
+- `js/world.js`: canvas rooms, collision and movement. Respect pause/reduced motion; own and clean up animation callbacks/listeners.
+- `js/story.js`: fictional dialogue and journal data. Every branch must have an exit; grief stays opt-in and unscored.
+- `js/soundscape.js`: opt-in generated sound. No audio-only information. Stop/clean up sources when paused, hidden or off.
+- `css/game.css` and `index.html`: current UI. Legacy `js/app.js`, `js/fx.js`, `js/audio.js`, `css/style.css` and `vr.html` are retained references, not the active game.
+- Add story content as data, not inline in logic. Timers must have an owner and cleanup; room-local timers must not survive room changes.
 
 ## Testing checklist before pushing
 
@@ -48,3 +51,4 @@ Instructions for any coding agent (Claude, Codex, etc.) or human working in this
 - [ ] Phone width (375px), no horizontal scroll
 - [ ] Plan prints cleanly (print preview)
 - [ ] No console errors
+- [ ] `node --test tests/*.test.cjs`

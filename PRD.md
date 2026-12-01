@@ -2,7 +2,7 @@
 
 *An explorable story about making room for each other, noticing ordinary joys, and living with loss.*
 
-Status: **Research-informed proposal, 1 December 2026.** This replaces v1 as the proposed direction. The running site remains the v1 prototype; the world, chapters and systems below are not implemented. Character names, duration targets and the 2D approach are recommendations to validate.
+Status: **Milestone A implemented as a playable prototype, 1 December 2026.** The running site now has a 2D three-room Sunday, walking/touch and semantic room navigation, a complete hearing-access conversation and later transfer opportunity, local saves, opt-in sound, a journal/printable plan and a separate optional grief glimpse. The full chapters below remain the product direction, not shipped scope. Duration targets, character portrayals and outcomes still require player and lived-experience review; this is not a claim of accessibility conformance or therapeutic benefit.
 
 ## 1. Purpose
 
@@ -162,7 +162,7 @@ The wills, powers of attorney and digital legacy checklist becomes optional refe
 | Practical resources | Remove universal account-closing countdown and collapse as the central bereavement mechanic. |
 | Optional experimentation | Defer the separate VR room in favour of one coherent accessible game. |
 
-The existing build remains a prototype reference. Do not describe planned features as shipped or claim medical fidelity for current effects.
+The earlier v1 files remain as unlinked prototype references; Milestone A is now the entry-page runtime. Do not describe later planned chapters as shipped or claim medical fidelity.
 
 ## 11. Delivery and constraints
 
@@ -212,4 +212,4 @@ Before public release:
 4. Which scenes and duration work in testing, and which should be optional?
 5. What reviewer availability, budget and production capacity can support the full release?
 
-The next implementation task is Milestone A. Its results should refine the larger game before additional conditions or expensive cutscenes.
+Next: test Milestone A with players and paid lived-experience contributors. Use its results to refine the larger game before additional conditions or expensive cutscenes. See CONTEXT.md for the implemented file map and remaining validation.
