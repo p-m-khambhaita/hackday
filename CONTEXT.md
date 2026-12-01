@@ -4,7 +4,7 @@ Living status doc. **Update this whenever you finish a slice of work.** Read `PR
 
 ## What this is
 
-A static, story-driven website about dementia, caring and preparing for death. Hack day project, 1 Dec 2026. Everything is fictional.
+A static, story-driven website about dementia, caring and preparing for death. Hack day project, 1 Dec 2026. Everything is fictional. This describes the running **v1 prototype**; the proposed v2 direction below is not implemented.
 
 - Live: https://p-m-khambhaita.github.io/hackday/
 - Repo: https://github.com/p-m-khambhaita/hackday
@@ -21,7 +21,8 @@ A static, story-driven website about dementia, caring and preparing for death. H
 | `js/audio.js` | Generated ambient sound (Web Audio, no files). Off by default. |
 | `vr.html` | Optional VR memory room (A-Frame) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA (offline + install) |
-| `PRD.md` | Product requirements v1 |
+| `PRD.md` | Proposed v2: accessible exploration game about inclusion, everyday connection and grief |
+| `docs/research.md` | Sources, limitations, design implications and an optional independent research prompt |
 
 ## Scene order
 
@@ -45,6 +46,7 @@ A static, story-driven website about dementia, caring and preparing for death. H
 ## Status
 
 - [x] PRD v1
+- [x] Research-informed PRD v2 proposal (world and chapters not yet implemented)
 - [x] Core scenes, Acts I–III, plan
 - [x] Accessibility settings + content note
 - [x] PWA + icons
@@ -57,3 +59,13 @@ A static, story-driven website about dementia, caring and preparing for death. H
 
 - Ticks on the plan are saved on this device only.
 - Speech/VR features depend on browser support; everything has a non-VR path.
+
+## Proposed v2 direction — 1 December 2026
+
+- Primary goal: accessibility awareness and practical empathy for the general public, with appreciation of everyday connection and gentle grief support.
+- PRD v2 proposes a 2D house/neighbourhood visited over several Sundays, laptop movement controls, Game Boy-style phone controls, and an equivalent semantic room interface sharing the same state.
+- Complete-release target: 45–60 minutes plus optional exploration, with saved chapters and a shorter route. Includes hearing, sight, memory and grief chapters; timings and fictional supporting characters need validation.
+- Research found mixed simulation outcomes. Do not equate distress or reported empathy with benefit. Build character agency, environmental adjustments and opportunities to practise supportive behaviour into each chapter.
+- Existing code, content, assets and service-worker cache are unchanged. The current countdown, collapse effects and kindness scoring are v1 behaviour, not the v2 design.
+- Next implementation slice: Milestone A in PRD.md — a 10–15 minute playable proof with connected spaces, both navigation modes, a complete hearing-access scene and an optional grief-scene sample for review.
+- No lived-experience reviewers have been recruited and no efficacy or full accessibility validation has been completed. See docs/research.md for evidence and limits.
