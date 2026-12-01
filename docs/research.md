@@ -51,7 +51,31 @@ Product inference: pair a bounded barrier illustration with existing competence,
 
 The next evidence should come from a playable scene and direct review. Add a larger comparative study only if the project later needs effectiveness claims; the formative pilot in the PRD is insufficient for such claims.
 
-## Optional independent Perplexity prompt
+## Review of the supplied Perplexity briefing
+
+The user supplied an independent briefing on 1 December 2026. Its main direction is useful, but several categorical conclusions exceed the evidence. The checks below cover claims that change our design; the entire bibliography has not been verified. The original attachment remains outside the repository.
+
+### Findings checked and adopted
+
+- [Kolek et al. (2023), narrative games and attitude change](https://doi.org/10.1016/j.cedpsych.2023.102225): the [open paper](https://publications.cuni.cz/bitstream/handle/20.500.14178/2341/Meta_analysis.pdf?sequence=1) reports a small overall effect (g = 0.25), high heterogeneity (I² = 93%) and high risk of bias for more than half the studies. This supports testing narrative gameplay; it cannot predict this game's effectiveness or establish sustained behaviour change. Do not translate its moderator analysis into a recipe for guaranteed impact.
+- [Eum and Doh (2023)](https://pubmed.ncbi.nlm.nih.gov/37588246/): diaries and interviews with 12 bereaved adults aged 20–31 playing two games identified varied meaning-making experiences. This adds qualitative support for offering memories and player choice. It does not establish a treatment effect, an ideal ritual, or benefit for every bereaved player.
+- [RNID's It Does Matter campaign](https://rnid.org.uk/2025/09/it-does-matter-public-support-needed-to-drive-deaf-awareness/): RNID reports dismissive responses when people ask for something to be repeated. Use that concrete interaction in the prototype, followed by a repair opportunity and the character's own contribution. No statistic is needed in the fictional dialogue.
+
+### Claims to qualify or decline
+
+- “Simulations are the best-evidenced way to fail” overstates [Ma and Mak](https://doi.org/10.1371/journal.pone.0269357), whose conclusions are mixed. The paper's exploratory duration, facilitator and debriefing moderators did not show significant between-subgroup differences. A subgroup result does not establish that a particular duration causes harm or that longer sessions solve it.
+- The claim that environmental gameplay avoids nearly every simulation harm is a design hypothesis. Paternalism, forced dependency and inaccessible play remain possible even when players fix a barrier.
+- A short game involving fictional people is not equivalent to equal-status contact with disabled people. Contributors should shape the experience before a finished script is presented for approval.
+- Do not introduce scored grief-language quizzes, generic lip-reading puzzles or assumed sign-language fluency. Preserve individual preference, room for repair and reviewed portrayal. These are our design decisions rather than experimentally established effects of a mechanic.
+- Do not implement suggested tracking of external signups. Any later study needs a defined, consented data plan, and engagement with a link is not evidence of behaviour toward another person.
+
+The NFB page in the briefing could not be opened directly in this pass (HTTP 403). It remains a follow-up source rather than a newly verified basis for a product claim. Additional studies, survey statistics and helpline numbers in the briefing were not adopted without checking; final support content still requires current official verification.
+
+### Resulting product revisions
+
+The PRD now specifies a complete hearing-access scene without sensory filters, a later unprompted transfer opportunity, and an optional comparison with effects only after the baseline works. It also strengthens contributor involvement, supported skill practice, and the distinction between a formative pilot and a later comparative study. These refinements keep the emotional world and grief chapter while giving the prototype a clearer question to answer.
+
+## Original independent Perplexity prompt
 
 Research how an accessible browser game can improve attitudes toward disabled people, teach supportive behaviour, and sensitively explore grief. The proposed game has fictional neighbours, repeated shared activities, optional perspective scenes involving memory, hearing and sight, environmental adjustments, and a later grief chapter. Desktop uses keyboard controls; mobile uses a directional pad; equivalent semantic navigation preserves all choices.
 

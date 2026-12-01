@@ -69,3 +69,4 @@ A static, story-driven website about dementia, caring and preparing for death. H
 - Existing code, content, assets and service-worker cache are unchanged. The current countdown, collapse effects and kindness scoring are v1 behaviour, not the v2 design.
 - Next implementation slice: Milestone A in PRD.md — a 10–15 minute playable proof with connected spaces, both navigation modes, a complete hearing-access scene and an optional grief-scene sample for review.
 - No lived-experience reviewers have been recruited and no efficacy or full accessibility validation has been completed. See docs/research.md for evidence and limits.
+- Incorporated the user's Perplexity briefing after checking decision-relevant sources: added a concrete hearing scene without filters, a later transfer opportunity, earlier contributor involvement and an optional comparative-study design. The research notes record overclaims and unverified material; implementation scope remains Milestone A.

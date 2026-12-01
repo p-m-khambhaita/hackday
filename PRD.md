@@ -36,6 +36,8 @@ Use bounded perspective scenes, character accounts clearly presented as fiction,
 
 The gameplay below is a design inference. Evidence, limitations and further questions are in [docs/research.md](docs/research.md).
 
+Additional evidence reviewed from the supplied Perplexity briefing: a narrative-game meta-analysis found a small average attitude effect with substantial variation and study-quality concerns; a qualitative study of 12 bereaved adults found experiences of meaning-making through games. These support experimentation, not a promise of lasting behavioural change or grief treatment. [Kolek et al.](https://doi.org/10.1016/j.cedpsych.2023.102225); [Eum and Doh](https://pubmed.ncbi.nlm.nih.gov/37588246/).
+
 ## 4. Game concept: several Sundays
 
 Explore Nell's home, shared garden, a short street and a neighbourhood café across several Sundays. The opening invitation is simple: **help get everyone together for Sunday tea**.
@@ -98,6 +100,16 @@ Identify each scene's scope, offer an immediate exit and preserve controls, capt
 | Grief | Revisit changed spaces, choose company or quiet, handle a remembered object and offer practical support. | No stages to complete, closure trophy, compulsory ritual or penalty for declining. Offer reflection and signposting, not treatment. [Cruse](https://www.cruse.org.uk/understanding-grief/managing-grief/how-support-someone-who-grieving/) |
 
 Future chapters may address mobility, chronic pain, fatigue, communication or sensory processing. Each needs a distinct learning goal, individual character, credible sources and appropriate review. Do not promise every condition in one release.
+
+### First playable scene: everyone gets the joke
+
+Prototype the hearing chapter first as a conversation and environment scene that works with no sensory filtering. Sam misses a joke during preparations and asks for it again. The player can repeat it while facing him, ask what would help, suggest moving away from competing noise, or dismiss the request. Sam expresses his own preference; a dismissive response leads to a repair opportunity without a score or forced humiliation. The scene is informed by RNID's account of people being told “it doesn't matter” when they ask for repetition. [RNID campaign](https://rnid.org.uk/2025/09/it-does-matter-public-support-needed-to-drive-deaf-awareness/).
+
+Once included, Sam contributes his own terrible joke and helps with the gathering. Later, a different conversation gives the player an unprompted chance to use what they learned. Test whether they recognise that opportunity without highlighting a correct button.
+
+Only prototype an optional sensory-effects variant after the baseline works. Compare what each teaches about barriers, capability and helpful behaviour; greater intensity alone does not justify the effect. Keep accurate captions, character preference and the same choices in both variants.
+
+In the sight chapter, let Imani introduce a familiar strategy and give the player supported opportunities to practise it; help should not always flow from player to character. Avoid turning lip-reading or sign language into invented decoding puzzles. Any signed material requires a competent language contributor and review, and must match the particular character's preferences.
 
 ## 7. Controls and access
 
@@ -168,6 +180,8 @@ Budget, capacity, asset production and reviewer availability are unknown. Milest
 
 Plan paid lived-experience input where feasible at outline and playable-scene stages. Seek more than one perspective for each experience. Do not imply organisational endorsement. Record misleading claims, forced dependency, infantilisation, missing ordinary life and unresolved concerns. Reviewers and research participants have not yet been recruited.
 
+Invite contributors to shape the character's goal, strategies, humour and choices before scripting, as well as review the result. Fictional characters do not replace contact or collaboration with real people. Agree acknowledgement separately and keep the repository's fictional-content rule: do not copy personal stories or identifiers into the game.
+
 Run a formative pilot with roughly 8–12 target-audience players plus a separate set of relevant disabled and bereaved reviewers. This tests usability and interpretation, not efficacy. Offer content choice and withdrawal; do not require disclosure. Agree the research process before collecting data.
 
 | Question | Test | Decision rule |
@@ -178,6 +192,8 @@ Run a formative pilot with roughly 8–12 target-audience players plus a separat
 | Does anything carry into daily life? | Separately consented follow-up around one week later on chosen actions and obstacles. | Report intention separately from action; small-sample self-report cannot establish causality. |
 | Does grief content support choice? | Review language and access to quiet, company, skip and support. | Remove pressure toward disclosure, a prescribed emotion or closure. |
 | Is independent play possible? | Complete equivalent routes on keyboard, touch and screen reader, with access settings. | Resolve known blocking access defects on required routes. |
+
+If later making effectiveness claims, design a separate, adequately sized comparison with an informational version covering the same material and similar engagement time, baseline/immediate measures and a 4–6 week follow-up. Predefine outcomes, assess relevant validated measures and their permitted use, and report dropout and negative outcomes. This is a proposed research design, not a scheduled study or a prerequisite for an honestly labelled prototype. Do not silently add tracking: a resource click or signup is neither verified supportive behaviour nor permission to collect third-party account data.
 
 Before public release:
 
