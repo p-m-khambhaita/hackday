@@ -1,62 +1,68 @@
 # CONTEXT — Still Here
 
-Living status doc. Update this when finishing a slice of work. Read [PRD.md](PRD.md) for the product direction and [AGENTS.md](AGENTS.md) for working rules.
+Read [PRD.md](PRD.md) for purpose and [AGENTS.md](AGENTS.md) for working rules.
 
 ## Current implementation — 1 December 2026
 
-**Milestone A: the first playable Sunday.** The entry page now runs a 2D exploration game about inclusion, ordinary connection and grief. All people and events are fictional. The complete multi-Sunday game in the PRD is still planned.
+**The quiet between visits** replaces the scrolling companion-led experience as the primary game. It is a fullscreen first-person anthology with a map, six small playable tales, three acts and an emphasis on older people’s loneliness and infrequent contact. Every character and event is fictional.
 
 - Live: https://p-m-khambhaita.github.io/hackday/
+- Design/story/player guide: https://p-m-khambhaita.github.io/hackday/product.html
 - Repository: https://github.com/p-m-khambhaita/hackday
-- Hosting: GitHub Pages from `main` / root, relative paths, no build step or backend.
-- Runtime: plain JavaScript, canvas, semantic HTML and generated Web Audio; no runtime CDN dependency or external assets required by the game shell.
+- Hosting: GitHub Pages, main/root; static, relative paths, no build step.
+- Plain JavaScript, Canvas 2D with projected 3D geometry, semantic HTML and procedural Web Audio. No runtime CDN, accounts, secrets or telemetry.
 
-Explore the kitchen, garden and sitting room. Nell, Sam and Imani have interests, preferences and contributions. Prepare cake, mugs and flowers, include Sam in a missed joke, share tea, then apply the communication learning when making the next invitation. Optional discoveries add to the journal. A separately confirmed later-Sunday preview explores Nell’s death without requiring a particular grief response.
-
-No sensory-distortion effects, empathy score, punishment or timed story choices are used. `html[data-sim]` stays `off`. The story illustrates particular situations and adjustments; it does not reproduce a whole condition.
+The player directly inhabits each tale’s named character: Nell on two different days, Sam in the café, Imani in the greenhouse, Nell’s adult child in separately optional grief, and Sam again in the final tale. A task and an inner-voice line orient each step. Interacting changes an object or information, gives a response and advances on the player’s choice. Solitude does not vanish as a reward for completion. Read the story bible for the current titles, timeline and spoiler boundaries.
 
 ## File map
 
-| Path | Responsibility |
+| File | Responsibility |
 |---|---|
-| `index.html` | Game shell, walking/room views, dialogue and settings dialogs, journal, content notes and support links |
-| `css/game.css` | Responsive presentation, touch layout, text/contrast/spacing/motion settings and print styles |
-| `js/world.js` | Original canvas artwork, three room definitions, objects, collision, movement and interaction targets; exposes `SHWorld` |
-| `js/story.js` | Plain dialogue data, branches, effects and predefined journal entries; exposes `SHStory` |
-| `js/game.js` | Shared game state, progression, semantic room controls, dialogue rendering, focus, settings, saves, journal/print and service-worker registration |
-| `js/soundscape.js` | Opt-in generated sound, room ambience, calm/immersive/custom modes, mix controls, mono and pause lifecycle; exposes `SHSound` |
-| `sw.js`, `manifest.webmanifest`, `icons/` | Current game-shell cache and install metadata |
-| `tests/*.test.cjs` | Zero-dependency Node checks for world navigation, story graph/progression, game integration, saves, audio lifecycle and offline shell |
-| `PRD.md`, `docs/research.md` | Product goals, future scope, sources, evidence limits and evaluation plan |
+| index.html | Current fullscreen shell, map, cinematic stage, world HUD, phone control deck and shared panels |
+| css/presence.css | Viewport layout, 50/50 phone stage, cinematic framing, map, captions, settings and print |
+| js/presence-story.js | Acts, six authored first-person tales, props/states, steps/actions, cinematic beats and endings |
+| js/presence-world.js | SHPresenceWorld: six first-person room environments, projected geometry, lighting/shadows, camera movement/collision, object targeting and state |
+| js/presence.js | Director: map, consent, scenes, interaction, captions, cinematics, focus, access, saves, notebook and support |
+| js/soundscape.js | SHSound: opt-in calm/detailed ambience and generated music; pause/background cleanup |
+| assets/cinematic/ | Five original generated illustrations; provenance in docs/art-direction.md |
+| product.html, css/product.css, js/product.js | Searchable, printable product design, story and player guide |
+| docs/ | PRD companion documentation, evidence and artwork records |
+| sw.js, manifest, icons | Offline shell and install metadata |
+| tests/*.test.cjs | Current and retained prototype regression checks |
 
-The earlier `js/app.js`, `js/fx.js`, `js/audio.js`, `css/style.css` and `vr.html` are retained as reference files. `index.html` does not load them and the current service worker does not cache them. Their old scoring, collapse effects and countdown are not current gameplay.
+The earlier Sunday-book prototype is retained at **book.html**. It uses js/game.js, js/world.js, js/story.js, js/campaign.js, js/perspective.js and css/game.css, experience.css, immersive.css, perspective.css. Its tests now read book.html. It has independent saves and remains cached as a retained local reference. It is not the current player route.
 
-## Interaction and progression
+Older js/app.js, js/fx.js, js/audio.js, css/style.css and vr.html remain unlinked and uncached. Do not apply their countdown, scoring or collapse mechanics to the current game.
 
-Walking and semantic room view call the same interaction handler and use the same story state. Room view lists people and objects as buttons; direct room navigation is available in both views. Switching modes preserves progress.
+## Current architecture
 
-WASD/arrows move while walking controls have focus; E interacts. Letter/number movement and interaction bindings can be remapped, and Tab leaves the walking surface. Touch supports held movement or individual steps, larger buttons and left/right layouts. Settings include text size, high contrast, spacing and reduced motion, with the system motion preference used initially.
+SHPresenceStory is data. Each tale has a role, room, props, opening frames, ordered steps with target/action/effects/response, optional cinematic beats and an ending. Props can define state-specific labels/descriptions and visibility conditions. Keep authored prose in this file.
 
-Four flags gate tea: `cake`, `mugs`, `flowers`, `samIncluded`. The gathering sets `teaReady`; Sam then offers the later invitation conversation, which sets `transferDone`. Introduction flags do not substitute for completing a scene. Optional objects and choices add predefined journal entries. Grief preview entry is explicit and returns the player to the first Sunday; opposite mug/company choices replace one another.
+SHPresenceWorld owns rendering and movement. The controller owns keyboard input; the renderer owns canvas pointer interaction. Walking, touch and Objects all reach the same controller interact(id). Guide me moves to a safe nearby viewpoint and aims at the next object; it never solves a step. setState updates props and target without resetting the camera. No idle render loop or story timer advances the plot.
 
-Sound starts only after a user action. Off, calm, immersive and custom modes share independently adjustable music, ambience and interaction effects, plus mono. There is no spoken dialogue or audio-only clue. Dialogs, explicit pause and backgrounding pause the world and sound.
+The map never locks tales. Grief requires its own warning before entry or resumed entry; leaving is always possible. Named roles appear before control begins and stay in the HUD. Cinematic text advances manually; skipping reaches the same playable task. No sensory-distortion filters, blackout maze, scores, timed answers or therapeutic claims.
 
-## Storage, printing and offline use
+## Interface and access
 
-- `stillhere.sunday.v1`: versioned progress, room/position, recognised story flags and one predefined takeaway selection.
-- `stillhere.access.v1`: access, control and audio preferences.
-- Storage is local to this browser. Storage failure leaves the session playable with an explanatory status. Confirmed reset clears progress and keeps settings; clearing browser data may remove both.
-- Journal printing creates a text plan with discoveries, the selected takeaway and support links. Sharing uses the public game URL, not saved choices.
-- The service worker caches the current shell and icons after a successful online visit. It removes older `stillhere-` caches on activation. Public support sites need a connection. Add runtime assets to `SHELL` and bump `CACHE` for runtime releases.
+Desktop uses the viewport for the room, with menus above and a concise caption/action deck below. The main page never scrolls. On phone, the top half is the world and the lower half holds captions/choices and directional, look and A/B controls. Long story lines are paginated. Reading panels may scroll when enlarged text or a short viewport requires it, so content is never deliberately clipped to preserve a visual rule.
 
-## Verification and remaining work
+Focus the scene to use WASD/arrows for movement, Q/E for turning, Space to interact. Tab leaves movement controls. Escape opens pause. Phone controls support held movement or a single step, with no required simultaneous button press. Objects is the equivalent complete story route; Guide me supplies a target rather than requiring precision navigation. Full screen uses the browser API only after a user gesture; the normal layout already fills the viewport.
 
-Run `node --test tests/*.test.cjs`. Tests check navigation/collision, story schemas and routes, repair/skip choices, and sound opt-in/pause/cleanup behaviour. Serve locally with `python3 -m http.server 8123`; no build or dependency installation is required.
+Settings include text size, high contrast, reduced motion, mono, sound off/calm/detailed and object controls after each step. Motion initially respects the OS preference. All dialogue and meaningful information are text; audio is decorative and opt-in. Pause, menus, interaction and backgrounding stop movement/audio. Support and content notes remain reachable from play, cinematics, map and panels.
 
-Browser checks completed: ordinary Sunday through tea and the later invitation; repair after a dismissed conversation; switching walking/room views; keyboard interaction and direct plan access from dialogue; opt-in grief and restoring the original room after reload; mobile pause; 375px layout with extra-large text, spacing, high contrast, reduced motion and large touch buttons; offline reload and a further interaction; opt-in audio controls with no JavaScript errors during the online run. Print-media rendering was checked; the in-app browser does not support native print preview, so pagination remains to be verified in another browser. Audio quality has not been evaluated by listening.
+## Saves and offline
 
-A fresh complete first-Sunday route through preparations, Sam’s conversation, tea, the next invitation and the plan was also completed using Tab, Shift+Tab and Enter only. All 44 automated tests pass. These checks do not establish WCAG conformance or assistive-technology usability. VoiceOver/NVDA testing, physical-device checks, disabled and bereaved contributor review, and player evaluation remain outstanding. Do not claim measured empathy or grief benefits.
+- Current save key: stillhere.presence.v1. Schema version 1 stores current tale and per-tale step, recognised action flags, completion and opening-seen state. Controller validates saved IDs, indices and effects against authored data.
+- Current preferences: stillhere.presence.access.v1. No typed private reflections or personal data are collected.
+- The prior prototype’s stillhere.sunday.v1 and stillhere.access.v1 remain untouched; progression differs and is not silently converted.
+- Local storage failures keep the game playable and show a warning.
+- Cache stillhere-presence-v6 includes both current runtime and retained prototype, five artwork files and product documentation. Only explicit same-project shell URLs are intercepted. External support sites require network.
+- Add new runtime/assets to SHELL and bump CACHE for each release.
 
-Milestone A’s 10–15 minute and the complete release’s 45–60 minute durations are planning targets, not tested play times. Full café, sight and memory chapters, the complete grief journey, additional conditions and expanded narration remain planned. Imani’s garden interaction introduces agency and a familiar strategy; it is not the complete proposed sight chapter.
+## Verification and review
 
-The next product decision should use this playable slice to assess navigation, attachment to the characters, the communication/repair loop and transfer to a later conversation. See the PRD for reviewer involvement and release criteria.
+The guided demo tour requested after this edition is the next work item. It is not yet exposed in the game or product guide; collision-safe automatic walking is being prepared for it.
+
+Run node --test tests/*.test.cjs and serve with python3 -m http.server 8123. Tests cover authored graphs, renderer state/collision/input/cleanup, controller progression and consent, equivalent interactions, saved state, audio, product links and cache scope. The retained prototype’s tests remain separate regression evidence.
+
+Final browser verification is recorded in docs/qa.md when available. Automated checks do not establish accessibility conformance or emotional impact. Outstanding: full VoiceOver/NVDA routes, physical-device touch/performance, browser zoom, native print pagination, sound listening review, disabled/bereaved contributor review and player evaluation. This is a procedural first-person 3D scene renderer with illustrated cinematic stills, not a motion-captured film or commercial-scale 3D production.

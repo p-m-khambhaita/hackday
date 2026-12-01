@@ -7,7 +7,10 @@
   const ROOMS = {
     kitchen: { chord: [130.81, 164.81, 196], colour: 360, air: 0.035 },
     garden: { chord: [146.83, 196, 246.94], colour: 580, air: 0.085 },
-    sitting: { chord: [110, 146.83, 196], colour: 250, air: 0.028 }
+    sitting: { chord: [110, 146.83, 196], colour: 250, air: 0.028 },
+    street: { chord: [123.47, 164.81, 220], colour: 470, air: 0.06 },
+    cafe: { chord: [130.81, 174.61, 220], colour: 410, air: 0.05 },
+    greenhouse: { chord: [146.83, 185, 246.94], colour: 620, air: 0.07 }
   };
   const PROFILES = {
     calm: { music: 0.65, ambience: 0.35, effects: 0.6 },
@@ -217,7 +220,7 @@
     }
 
     function roomDetail() {
-      if (room === 'garden') {
+      if (['garden', 'greenhouse', 'street'].includes(room)) {
         bird();
         return;
       }

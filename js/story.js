@@ -7,13 +7,13 @@
       speaker: 'Nell',
       title: 'You made it',
       body: [
-        '“Come in. You can tell me about the journey in a minute. First: does that cake look deliberately rustic, or have I invented a new geological feature?” Nell moves a tea towel off a chair for you.',
-        'She has invited Sam and Imani over for Sunday tea. The cake needs finishing, the mugs need setting out, and Imani is choosing something from the garden for the table.',
-        '“No hurry. The point is having everyone here.”'
+        'Nell is your mum. You have come to her house for Sunday tea; your daughter Ruby is away on a school trip. Usually you arrive carrying something, answer a message in the hallway, and leave promising to stay longer next time. Today Nell has asked you to come early.',
+        'On the worktop is an empty notebook. On its cover, in Nell’s handwriting: Our Sundays. “Ruby asked how to make the cake. Then she asked why Sam always brings biscuits. I thought we could make her a book. Not a family history. The little things you only know because you were there.”',
+        'Sam and Imani, Nell’s neighbours and friends, are coming. Help finish the cake, put out mugs, bring in flowers and make sure Sam is part of the conversation. Then everyone can sit down. “We can start the book together,” Nell says. “There’s no deadline.”'
       ],
       choices: [
         { text: 'Ask about the cake', next: 'nell_memory', effects: ['metNell'] },
-        { text: 'Ask how Ruby is', next: 'nell_ruby', effects: ['metNell'] },
+        { text: 'Ask about Ruby’s drawing', next: 'nell_ruby', effects: ['metNell'] },
         { text: 'Get to know the house', close: true, effects: ['metNell'] }
       ]
     },
@@ -21,8 +21,8 @@
       speaker: 'Nell',
       title: 'A recipe with amendments',
       body: [
-        '“Orange cake. The recipe says lemon, but the recipe wasn’t the one who went shopping.” Nell smiles. “Ruby calls it Sunday cake. Apparently a cake made on Tuesday is an administrative error.”',
-        'A card beside the tin has several crossed-out measurements. “I used to make my pupils show their working. I suppose I should keep mine.”'
+        '“Orange cake. The recipe says lemon, but you liked orange when you were small, so I changed it.” Nell turns the card over. On the back is a floury thumbprint and a note you have never noticed: Let them do the icing.',
+        '“You used to take ages,” she says. “I’d be thinking about the washing-up. Then you’d look up to see whether I was watching. So I watched.” She puts the card beside the new notebook. “Ruby can have the measurements. We should put that part in too.”'
       ],
       choices: [
         { text: 'Offer to finish the cake together', next: 'cake_intro' },
@@ -34,8 +34,8 @@
       speaker: 'Nell',
       title: 'The chief cake inspector',
       body: [
-        '“Ruby sent a drawing. It’s either me in the garden or a very distinguished sunflower. I’ve decided it’s both.”',
-        'Nell shows you the little note on the back: Save me the corner piece. “A round cake,” she says. “I admire her ambition.”'
+        'Nell shows you a drawing from your daughter: the house, three large flowers, and a tiny person at the gate. “She’s drawn you arriving. Apparently you always have your coat on, even indoors.” There is no accusation in it; Nell is enjoying the drawing.',
+        'On the back, Ruby has written: Save me the corner piece. “A round cake,” Nell says. “I admire her ambition.” She opens the notebook to its first blank page. “Let’s put things in here she can do with us, not just things she can read about.”'
       ],
       choices: [
         { text: 'Help with Sunday tea', close: true },
@@ -58,8 +58,9 @@
       speaker: 'Nell',
       title: 'Sunday cake',
       body: [
-        'The orange cake has cooled. Nell has already made the icing. All that remains is to spread it and carry the cake to the table.',
-        '“I can do the icing, or you can. One of us ought to supervise, though. It sounds more impressive.”'
+        'The orange cake has cooled. Nell has made the icing; you recognise the chipped mixing bowl from your childhood. The recipe card now lies beside the open Sunday book.',
+        'Nell reaches towards the bowl, then stops. “I was going to—” Her hand stays in the air. You nearly finish the sentence for her. “Give me a second,” she says, and turns the recipe card so she can follow her place. “The icing. I wanted the plate turned round.”',
+        'She slides the plate between you. “I can do the icing, or you can. Ask me, don’t hover.” You have noticed a moment of uncertainty, not discovered an explanation for it. The next choice is still hers to share.'
       ],
       choices: [
         { text: 'Spread the icing while Nell supervises', next: 'cake_help' },
@@ -83,8 +84,8 @@
       speaker: 'Nell',
       title: 'Ready to share',
       body: [
-        'You turn the plate between you, spreading the icing right to the edges. Nell nudges a little more towards one bare patch.',
-        '“There. A geological feature with snow.” Together, you put the cake on the table. She leaves the spatula beside the bowl. “The supervisor gets that.”'
+        'You turn the plate between you. Nell nudges a little icing towards one bare patch. “There. I knew what I wanted to do,” she says. “It just went out of reach for a moment.” You keep your hand on the plate until she asks you to turn it again.',
+        'In the Sunday book, you copy the recipe’s margin note: Let them do the icing. Nell adds: Stay and watch. Together, you carry the cake to the table. She leaves the spatula beside the bowl for you.'
       ],
       choices: [
         { text: 'Set the cake on the table', close: true, effects: ['cake'] }
@@ -106,8 +107,8 @@
       speaker: 'Nell',
       title: 'The blue mug',
       body: [
-        'The cupboard contains a mismatched collection: blue glaze, yellow stripes, one enormous cup with a tiny painted bird.',
-        '“The blue one for me, please. It fits my hand. The others can choose their own when they sit down.”'
+        'The cupboard contains a mismatched collection: blue glaze, yellow stripes, one enormous cup with a tiny painted bird. You have opened this cupboard hundreds of times, usually while talking about something else.',
+        '“The blue one for me, please. It fits my hand.” Nell notices you turn it over. “Nothing valuable. Just mine.” The others can choose their cups when they sit down. You make a small note for Ruby: Ask people which one they like.'
       ],
       choices: [
         { text: 'Set Nell’s blue mug by the window', next: 'mugs_choice' },
@@ -118,8 +119,8 @@
       speaker: 'Nell',
       title: 'Not to scale',
       body: [
-        '“Sam painted the bird. He says it’s a robin. I say it’s a potato with professional aspirations.”',
-        'She turns the cup so you can see the signature underneath. “Don’t tell him I like it. We’ve a reputation for disagreeing to maintain.”'
+        '“Sam painted the bird. He says it’s a robin. I say it’s a potato with professional aspirations.” She turns the cup so you can see his initials underneath.',
+        '“He gave it to me the winter I stopped teaching. I thought retirement would feel like a holiday. Mostly it was very quiet. He knocked every Thursday to ask whether the bird had improved.” Nell puts it next to her blue mug. “That was his way of checking in.”'
       ],
       choices: [
         { text: 'Put out a choice of mugs', next: 'mugs_choice' },
@@ -331,8 +332,8 @@
       speaker: 'The sitting room',
       title: 'The almost perfect photograph',
       body: [
-        'A photograph on the shelf shows Nell, Imani and Sam beside a spectacularly uneven cake. Nell is laughing. Sam appears to be explaining something. Imani is already holding a slice.',
-        'On the back, Nell has written: It tasted fine.'
+        'A photograph on the shelf shows Nell, Imani and Sam beside a spectacularly uneven cake. Nell is laughing. Sam appears to be explaining something. Imani is already holding a slice. You took this picture on your phone, then nearly forgot to send it.',
+        'Nell printed it. On the back she wrote: It tasted fine. There is room for a copy in Ruby’s Sunday book. Not a perfect occasion: just one you were all in.'
       ],
       choices: [
         { text: 'Read the note tucked behind the frame', next: 'photo_story' },
@@ -354,8 +355,8 @@
       speaker: 'The sitting room',
       title: 'A well-loved record',
       body: [
-        'A record sleeve leans against the bookshelf. Its corners are worn soft. Nell has written Kitchen dancing on a paper label.',
-        'Inside is a short note about why she kept it.'
+        'A record sleeve leans against the bookshelf. Its corners are worn soft. Nell has written Kitchen dancing on a paper label. You remember asking her to stop when your friends came round. Now Ruby asks you the same thing.',
+        'Inside is a note Nell wants copied into the Sunday book. She has not chosen a grand achievement. She has chosen an evening.'
       ],
       choices: [
         { text: 'Read Nell’s note', next: 'record_story' },
@@ -366,8 +367,8 @@
       speaker: 'Nell’s note',
       title: 'Two left feet are still feet',
       body: [
-        '“I bought this because someone said they couldn’t dance. Neither could I. We made quite an evening of proving it.”',
-        'A second line, added later: “Ruby says my dancing hasn’t improved. But she joins in.”'
+        '“You were upset about something at school. I couldn’t fix it. We put a record on while the tea cooked. You said neither of us could dance. We spent twenty minutes proving it.”',
+        'A second line, added later: “Ruby joins in now. Tell her she doesn’t have to earn a good evening by having a good day.” You had remembered the dancing. You had forgotten the day around it.'
       ],
       choices: [
         { text: 'Put the sleeve back carefully', close: true, effects: ['recordFound'] }
@@ -487,9 +488,9 @@
       speaker: 'Nell',
       title: 'A place at the table',
       body: [
-        'Nell takes the window seat with her blue mug. Imani places the vase a little to one side so everyone has room. Sam opens his biscuit tin and describes its contents with unnecessary ceremony.',
-        'You pass the cake. Conversation moves around the table, with room to repeat something or finish a thought. Not every sentence is important. Being part of it is.',
-        '“There,” Nell says. “That’s what I wanted.”'
+        'Nell takes the window seat with her blue mug. Imani places the vase to one side. Sam opens his biscuit tin. You put the Sunday book in the space between the plates, where everyone can reach it.',
+        'Nell reads the recipe note aloud. Sam insists the book needs a joke; Imani says it needs a way to keep mint from taking over the garden. You write down what each person chooses. They are not subjects you are collecting. They are making this with you.',
+        'For a while, nothing needs documenting. You pass the cake, wait for a thought to finish, repeat a sentence when someone misses it. Nell catches your eye. “Leave a few pages blank,” she says. “We’re not finished having Sundays.”'
       ],
       choices: [
         { text: 'Sit down for Sunday tea', close: true, effects: ['teaReady'] }
@@ -499,8 +500,8 @@
       speaker: 'Sam',
       title: 'Next time',
       body: [
-        'After tea, people drift into the sitting room. From the doorway, Nell suggests meeting again next Sunday. Imani begins describing what she could bring while Nell adds a time.',
-        'Sam is putting the biscuit tin away. “What did we decide?”'
+        'After tea, Nell invites everyone back to her house next Sunday at three. “Bring another idea for Ruby’s book.” Imani begins talking about something she could bring from the garden while Nell adds the meeting time.',
+        'Sam is putting the biscuit tin away. “What did we decide?” You recognise the shape of this moment, but nobody tells you which response to choose.'
       ],
       choices: [
         { text: 'Face Sam and go over the plan together', next: 'transfer_repeat' },
@@ -512,7 +513,7 @@
       speaker: 'Sam',
       title: 'Part of the plan',
       body: [
-        'You turn towards Sam and ask everyone to take a moment. Nell repeats the invitation: next Sunday, at three.',
+        'You turn towards Sam and ask everyone to take a moment. Nell repeats the invitation: her house next Sunday, at three.',
         '“Three works for me,” Sam says. “I can bring something. I’d have been disappointed to miss the chance to make another cake.”'
       ],
       choices: [
@@ -524,7 +525,7 @@
       speaker: 'Sam',
       title: 'An invitation you can keep',
       body: [
-        '“Say it again now, please. And a written reminder would be useful.” Nell finds a card, repeats the plan and writes: Sunday, three o’clock. Cake welcome.',
+        '“Say it again now, please. And a written reminder would be useful.” Nell finds a card, repeats the plan and writes: Next Sunday, three o’clock, Nell’s house. Bring an idea for Ruby’s book.',
         '“There,” Sam says. “Now I can contribute to the planning as well as turn up.”'
       ],
       choices: [
@@ -558,8 +559,8 @@
       speaker: 'Imani',
       title: 'Something to look forward to',
       body: [
-        '“I’ll bring something from the garden,” Imani says. “Possibly a vegetable. Everyone needs a little suspense.”',
-        'Sam considers a savoury cake. Nell begins a diplomatic objection. You have barely finished one Sunday, and the next already has a shape.'
+        '“I’ll bring a cutting for Ruby,” Imani says. Sam puts the invitation where he can find it. Nell adds a small square in the margin of the recipe, a place she can mark next time she uses it.',
+        'You put on your coat only when it is time to go. There will be other Sundays before the next tale: meals, drawings, plans kept and changed. You leave the book with Nell, open to an unfinished page.'
       ],
       choices: [
         { text: 'Keep the invitation for next Sunday', close: true, effects: ['transferDone'] }
@@ -569,7 +570,7 @@
       speaker: 'Sam',
       title: 'Same time, next Sunday',
       body: [
-        '“Next Sunday, three o’clock. Cake welcome.” Sam checks the invitation. “An admirably concise document.”',
+        '“Next Sunday, three o’clock, Nell’s house.” Sam checks the invitation. “I’m choosing my contribution to the book carefully. Nell has threatened editorial control.”',
         'He puts on his coat. “It’s been a good afternoon.”'
       ],
       choices: [
@@ -697,24 +698,24 @@
   };
 
   const journal = {
-    metNell: { title: 'Nell', text: 'Retired teacher, cake experimenter, Ruby’s grandmother. Likes the window seat, her blue mug and having everyone round.' },
+    metNell: { title: 'Nell', text: 'Your mum and Ruby’s grandmother. Retired teacher, cake experimenter and co-author of the Sunday book. Likes the window seat, her blue mug and having everyone round.' },
     metImani: { title: 'Imani', text: 'Gardener with firm opinions about mint and spare beans. She knows her garden and chooses how she would like help.' },
     metSam: { title: 'Sam', text: 'Painter of a disputed robin, biscuit provider and enthusiastic teller of terrible jokes. He wants to contribute to the conversation.' },
-    cake: { title: 'Something made together', text: 'You and Nell finished her orange cake. Sharing a task can leave room for both people’s choices and contributions.' },
+    cake: { title: 'The recipe’s margin', text: 'You and Nell finished the cake and copied her margin note into Ruby’s book: Let them do the icing. Nell added: Stay and watch.' },
     mugs: { title: 'A familiar preference', text: 'Nell’s blue mug fits her hand. You put it by the window and left a choice of mugs for everyone else.' },
     flowers: { title: 'Ask before helping', text: 'Imani chose the stems and you helped with the vase. Her familiar layout works best when things stay where she expects and changes are agreed.' },
     quiet: { title: 'Space for conversation', text: 'You reduced competing noise in the story. Ask what helps the people present; a quieter place should still include them in the group.' },
     samIncluded: { title: 'Everyone gets the joke', text: 'Sam asked for repetition. Facing him and taking turns helped him today. Preferences vary: ask, listen and check instead of assuming.' },
     benchRest: { title: 'A moment outside', text: 'You sat in the garden without needing to finish anything. An ordinary afternoon can have room for a pause.' },
     photoFound: { title: 'It tasted fine', text: 'An uneven cake, a disputed explanation and Imani already holding a slice. The photograph keeps a shared afternoon, imperfections included.' },
-    recordFound: { title: 'Kitchen dancing', text: 'Nell kept a record because it reminded her of dancing badly with someone. Ruby still joins in.' },
-    teaReady: { title: 'A place at the table', text: 'Cake, flowers, familiar mugs and room to join in. Everyone brought something to this Sunday.' },
+    recordFound: { title: 'Kitchen dancing', text: 'Nell’s note recalled staying with you on a difficult evening, not fixing it. Ruby joins in now. A meaningful object does not need to produce a particular response.' },
+    teaReady: { title: 'A place at the table', text: 'Cake, flowers, familiar mugs and room to join in. Everyone chose something to add to Ruby’s Sunday book; there are still blank pages.' },
     transferDone: { title: 'Include people in the planning', text: 'The next invitation was shared while everyone could respond. Making time to go over the details let Sam contribute to the plan.' },
-    griefMugOut: { title: 'The mug on the table', text: 'In the later glimpse, you chose to put Nell’s mug out. A remembered object can have a place today without deciding what happens tomorrow.' },
-    griefMugAway: { title: 'The mug in the cupboard', text: 'In the later glimpse, you chose to leave Nell’s mug on its shelf. Keeping it there is also a valid choice.' },
-    griefCompany: { title: 'A little company', text: 'You chose some company in the later glimpse. Support can be a shared memory, an ordinary conversation or simply sitting together.' },
-    griefQuiet: { title: 'A little quiet', text: 'You chose some space in the later glimpse. You can ask for quiet and change your mind when you want company.' },
-    griefComplete: { title: 'Room for your own response', text: 'The later glimpse offered choices, not stages or a score. Support is available in the plan whenever you want it.' }
+    griefMugOut: { title: 'The mug on the table', text: 'You chose to put Nell’s mug out. A remembered object can have a place today without deciding what happens tomorrow.' },
+    griefMugAway: { title: 'The mug in the cupboard', text: 'You chose to leave Nell’s mug on its shelf. Keeping it there is also a valid choice.' },
+    griefCompany: { title: 'A little company', text: 'You chose some company. Support can be a shared memory, an ordinary conversation or simply sitting together.' },
+    griefQuiet: { title: 'A little quiet', text: 'You chose some space. You can ask for quiet and change your mind when you want company.' },
+    griefComplete: { title: 'Room for your own response', text: 'The grief tale offered choices, not stages or a score. You could leave immediately. Support is available in the plan whenever you want it.' }
   };
 
   window.SHStory = { nodes, journal };

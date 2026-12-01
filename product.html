@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18282b">
+  <meta name="description" content="The player guide and product design documentation for Still Here: its story, intended journeys, accessibility requirements and release limitations.">
+  <title>Inside Still Here — player and product guide</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/product.css">
+  <script src="js/product.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="site-header">
+    <a class="wordmark" href="./"><span class="brand-symbol" aria-hidden="true">s<span>h</span></span><span>Still Here<small>The quiet between visits</small></span></a>
+    <nav aria-label="Site"><a href="./">Play the story <span aria-hidden="true">↗</span></a><a href="PRD.md">Read the PRD</a></nav>
+  </header>
+  <div class="document-layout">
+    <aside class="sidebar">
+      <details class="contents" open>
+        <summary>Contents <span aria-hidden="true">+</span></summary>
+        <nav aria-label="Guide contents">
+          <p class="nav-group">For players</p>
+          <a href="#player-guide"><span>01</span> Start here</a>
+          <a href="#routes"><span>02</span> Choose your journey</a>
+          <a href="#help"><span>03</span> Controls and help</a>
+          <p class="nav-group">For the product team</p>
+          <a href="#promise"><span>04</span> Product promise</a>
+          <a href="#tales"><span>05</span> Acts and tales</a>
+          <a href="#story"><span>06</span> Story bible</a>
+          <a href="#access"><span>07</span> Accessibility</a>
+          <a href="#interaction"><span>08</span> Interaction model</a>
+          <a href="#direction"><span>09</span> Art and sound</a>
+          <a href="#privacy"><span>10</span> State and privacy</a>
+          <a href="#evidence"><span>11</span> Evidence and ethics</a>
+          <a href="#verification"><span>12</span> Release review</a>
+          <a href="#documents"><span>13</span> Source documents</a>
+        </nav>
+      </details>
+      <form class="search" role="search">
+        <label for="guide-search">Find in this guide</label>
+        <div class="search-field"><input id="guide-search" type="search" placeholder="Try “save” or “grief”" autocomplete="off"><button type="button" id="search-clear" aria-label="Clear search" hidden>×</button></div>
+        <p id="search-status" role="status" aria-live="polite"></p>
+        <ul id="search-results" aria-label="Matching sections" hidden></ul>
+      </form>
+      <p class="sidebar-note">Living documentation<br>Fictional people. Real design responsibilities.</p>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <header class="document-hero">
+        <p class="eyebrow">Player guide / Product design</p>
+        <h1>Inside<br><em>Still Here.</em></h1>
+        <p class="hero-deck">The quiet between visits. Six small stories you play from the inside.</p>
+        <div class="hero-links"><a class="button light" href="#player-guide">Find your way into the experience <span aria-hidden="true">↓</span></a><a href="#promise">Explore the design <span aria-hidden="true">↘</span></a></div>
+        <div class="document-meta"><span>Six tales, three acts</span><span>Full-screen play, no account</span><span>Design and review edition</span></div>
+      </header>
+
+      <section id="player-guide" class="chapter" aria-labelledby="guide-heading" data-search="start player beginner first person Nell Ruby loneliness quiet full screen task">
+        <div class="section-label"><span>01</span> Player guide</div>
+        <h2 id="guide-heading">Enter a day, not a lesson.</h2>
+        <p class="lead">A cake is cooling. Two cups are out. A message says the visit will have to wait. You are Nell, in your own kitchen, deciding what happens next.</p>
+        <p>Still Here is a full-screen collection of small playable stories. You move, look, inspect and act on objects. Your choices change a task, a room or a plan. Later tales place you with Sam at the café and Imani in her greenhouse. Each opening tells you exactly who you are.</p>
+        <figure class="story-plate"><img src="assets/cinematic/kitchen.png" width="1672" height="941" alt="A lived-in kitchen with a blue mug, recipe, cake ingredients and a small radio on a wooden table. Rain-softened window light reaches the quiet room." loading="lazy"><figcaption>The first tale begins with Nell's intention and a familiar room. A postponed visit changes the afternoon; it does not take away her say in it.</figcaption></figure>
+        <div class="guide-grid">
+          <article><span class="small-label">Your first task</span><h3>Find your place.</h3><p>Begin Nell’s story, read the opening and look for the recipe. Use the world controls, choose Objects, or let Guide me place you beside the next useful object.</p></article>
+          <article><span class="small-label">Your point of view</span><h3>One person, one day.</h3><p>You play Nell, Sam or Imani for a tale. A separately optional grief story uses Nell’s adult-child perspective. The role never changes without being named.</p></article>
+          <article><span class="small-label">Your permission</span><h3>Take your time.</h3><p>No score, timed test or required feeling. Pause, leave a tale, change the way you play or go straight to support.</p></article>
+        </div>
+        <div class="note"><strong>Before you enter</strong><p>Fictional stories of memory difficulties, dementia, hearing loss, blindness and older people's loneliness. Death and grief belong to a separately warned, optional tale. These are particular experiences, not complete simulations of a condition or a form of treatment.</p></div>
+        <a class="text-link" href="./">Enter Still Here <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="routes" class="chapter" aria-labelledby="routes-heading" data-search="journey map select story tale short full skip grief support objects resume">
+        <div class="section-label"><span>02</span> Intended journeys</div>
+        <h2 id="routes-heading">Choose a place to begin.</h2>
+        <p class="lead">The map is the contents. Six tales sit within three acts; none is locked behind a score or a “correct” response.</p>
+        <div class="route-list">
+          <article><div class="route-number">A</div><div><h3>Follow the collection</h3><p>Begin with Nell's first Sunday. Continue through her later afternoon, Sam's café and Imani's greenhouse. Decide separately whether to enter grief, then visit Sam in the garden.</p><p class="route-path">Title → Nell's kitchen → Later sitting room → Café → Greenhouse → Optional grief → Garden</p><small>The 45–60 minute collection length is a design target, not a measured play time.</small></div></article>
+          <article><div class="route-number">B</div><div><h3>Play one small tale</h3><p>Choose Explore the story map or Map. Select a tale, read who you are and what you want, then Enter this tale. A saved tale offers Continue this tale; a completed one offers Play this tale again.</p><p class="route-path">Map → Tale preview → Opening or resume → Small playable story → Map</p><small>A single tale can be enough for today. Leaving is not failure.</small></div></article>
+          <article><div class="route-number">C</div><div><h3>Play without steering</h3><p>Choose Objects and select a named object. It offers the same actions and consequences as walking. In Settings, Use object controls after each step keeps this route close at hand.</p><p class="route-path">Named goal → Objects → Action → Described change → Next step</p><small>The object route is the complete story, not an abbreviated summary.</small></div></article>
+          <article><div class="route-number">D</div><div><h3>Find support directly</h3><p>Choose Skip to the plan from the title, a scene or a panel. Read general information and links to public organisations without completing a tale or sharing a personal experience.</p><p class="route-path">Any scene → Skip to the plan → Read, print, follow a public link or return</p><small>External support websites require a connection.</small></div></article>
+        </div>
+      </section>
+
+      <section id="help" class="chapter" aria-labelledby="help-heading" data-search="controls help keyboard WASD arrows Q E Space phone touch map objects guide me fullscreen captions save pause">
+        <div class="section-label"><span>03</span> Controls and help</div>
+        <h2 id="help-heading">A room to explore. A clear next step.</h2>
+        <p>The play page fills its viewport and does not scroll. Desktop uses a first-person scene with a small interface. Phone places the scene above a dedicated control deck. The separate guide you are reading scrolls like an ordinary document.</p>
+        <div class="table-wrap"><table><caption>Current controls</caption><thead><tr><th scope="col">Action</th><th scope="col">How to do it</th></tr></thead><tbody>
+          <tr><th scope="row">Move and look</th><td>Focus the scene with Walk &amp; look. W A S D or arrow keys move; Q and E turn. Tab leaves walking controls.</td></tr>
+          <tr><th scope="row">Interact</th><td>Space acts on the nearby target while the scene has focus. You can also use Interact or click a nearby marked object. A target label says what is ahead.</td></tr>
+          <tr><th scope="row">Phone controls</th><td>Use the lower direction pad and curved turn arrows. A — Interact acts on the target; B — Map opens story selection. Tap-to-step does not require simultaneous holds.</td></tr>
+          <tr><th scope="row">Find the next object</th><td>Read the current goal, then choose Guide me. It moves to a safe view of the object without choosing the action. Objects offers an equivalent named button route.</td></tr>
+          <tr><th scope="row">Read captions</th><td>Use Read on when a thought or response has another page. Captions do not expire. Full player captions remain separate from what a character caught.</td></tr>
+          <tr><th scope="row">Pause or leave</th><td>Escape or Pause stops play. Carry on returns. Save and leave returns to the title; Continue your story resumes saved progress. Map lets you choose another tale.</td></tr>
+          <tr><th scope="row">Use the whole display</th><td>Enter full screen requests native browser fullscreen. It is optional; the game already fills its browser viewport. Exit full screen restores the browser view.</td></tr>
+          <tr><th scope="row">Change comfort</th><td>Settings offers text size, reduced motion, high contrast, sound, mono and the object-route preference. Reading panels may scroll internally when enlarged text needs room.</td></tr>
+          <tr><th scope="row">Read reflections</th><td>Notebook adds an authored reflection when a tale is finished. Previous page and Next page browse it. There is no private writing field or empathy score.</td></tr>
+        </tbody></table></div>
+        <div class="help-disclosures">
+          <details class="explainer"><summary>There is no nearby target.</summary><p>Move closer and turn toward the object, choose Guide me, or use Objects. You never need to hunt an invisible hotspot or steer precisely to finish the story.</p></details>
+          <details class="explainer"><summary>I do not know who I am.</summary><p>The scene label names the person. Tales I and II are Nell; III is Sam; IV is Imani; the optional V is Nell’s adult child; VI returns to Sam. The opening also states the role, place and time.</p></details>
+          <details class="explainer"><summary>I cannot hear anything.</summary><p>Sound is off until you choose it. Settings offers Calm or Detailed ambience, plus mono. There is no spoken performance or audio-only clue; silent play is complete.</p></details>
+          <details class="explainer"><summary>My save seems missing.</summary><p>Use the same address in the same browser. Storage can be cleared or restricted. The earlier Sunday-book companion has a separate save. You can select any tale from the map without rebuilding earlier progress.</p></details>
+          <details class="explainer"><summary>Why does the game not scroll?</summary><p>The scene and control deck are the play surface. Use caption advance, Map, Objects, Notebook and the panels. Essential text must remain reachable; accessibility reading panels can scroll internally at larger text sizes.</p></details>
+          <details class="explainer"><summary>I want to leave the grief tale.</summary><p>Use Map, Pause or Skip to the plan. You can leave at any point without completing an object sequence. The warning is shown again before a resumed visit, and the final tale works without this material.</p></details>
+        </div>
+      </section>
+
+      <section id="promise" class="chapter" aria-labelledby="promise-heading" data-search="purpose audience impact loneliness older generation empathy connection autonomy fullscreen">
+        <div class="section-label"><span>04</span> Product promise</div>
+        <h2 id="promise-heading">Notice the days between visits.</h2>
+        <p class="lead">The aim is to make an ordinary moment matter: the effort in returning to a recipe, the exclusion in a missed change of plan, the value of an arrangement someone knows.</p>
+        <div class="principles">
+          <article><span>01 / Inhabit a task</span><h3>Let the player do something.</h3><p>Walk, inspect, arrange, choose, request and continue. Text supports a playable situation rather than replacing it with a long account.</p></article>
+          <article><span>02 / Retain a say</span><h3>Difficulty does not erase agency.</h3><p>A useful cue, a smaller task, a clear request or a stopping point can be chosen by the character. No helper takes over the whole day.</p></article>
+          <article><span>03 / Make quiet specific</span><h3>Loneliness has a context.</h3><p>A postponed visit and an unanswered message can matter without proving abandonment. Imani's chosen solitude is different from unwanted waiting.</p></article>
+          <article><span>04 / Leave room for life</span><h3>No instant cure.</h3><p>A connection can begin with an offer someone can answer. A crowd does not appear on cue, and one kind gesture does not settle loneliness or grief.</p></article>
+        </div>
+        <p class="design-intent">“There is more in this ordinary moment than I noticed. I want to listen, make room and value our time.”</p>
+        <p>Appreciation should grow through attention and particular relationships. Disabled lives are not cautionary examples designed to make non-disabled players feel fortunate.</p>
+      </section>
+
+      <section id="tales" class="chapter" aria-labelledby="tales-heading" data-search="acts tales map story order Nell Sam Imani kitchen sitting cafe greenhouse garden">
+        <div class="section-label"><span>05</span> Acts and tales</div>
+        <h2 id="tales-heading">Six small stories. Three movements.</h2>
+        <p>Each tale has a named perspective, three opening frames, eight or nine small object tasks with choices, and an ending. The map makes the structure visible without locking any story.</p>
+        <div class="act-heading"><span>Act I</span><h3>The quiet hours</h3><p>Nell's home. Two afternoons, six months apart.</p></div>
+        <ol class="tale-list">
+          <li><div><span class="small-label">Tale I · Nell · First Sunday · Kitchen</span><h4>An extra place</h4><p>Finish the icing, read a postponed-visit message, find your place again and leave a page for Ruby. The afternoon remains yours.</p></div><p class="tale-purpose">Skill, interruption and waiting</p></li>
+          <li><div><span class="small-label">Tale II · Nell · Six months later · Sitting room</span><h4>The afternoon between calls</h4><p>Work on Ruby's pages after diagnosis. Use cues, say what would help at the next visit and choose when to rest.</p></div><p class="tale-purpose">Support without losing ownership</p></li>
+        </ol>
+        <div class="act-heading"><span>Act II</span><h3>The distance between us</h3><p>A café and a greenhouse. A place is more than being present.</p></div>
+        <ol class="tale-list" start="3">
+          <li><div><span class="small-label">Tale III · Sam · Following week · Café</span><h4>Across the table</h4><p>The sketching group changed its time. Get the full information, choose a useful place, make a drawing and ask for an invitation you can use.</p></div><p class="tale-purpose">Participation and contribution</p></li>
+          <li><div><span class="small-label">Tale IV · Imani · Same week · Greenhouse</span><h4>Where I left it</h4><p>Navigate a familiar place, respond to moved tools, restore a predictable arrangement and plant something you choose.</p></div><p class="tale-purpose">Knowledge and autonomy</p></li>
+        </ol>
+        <div class="act-heading"><span>Act III</span><h3>What stays</h3><p>An optional story of loss, and room for another ordinary day.</p></div>
+        <ol class="tale-list" start="5">
+          <li><div><span class="small-label">Tale V · Nell's adult child · Separately optional · Kitchen</span><h4>The cup in the cupboard</h4><p>A clearly warned later return explores loss through ordinary objects, quiet or company. Leave whenever you choose.</p></div><p class="tale-purpose">Permission without a ritual</p></li>
+          <li><div><span class="small-label">Tale VI · Sam · Another ordinary afternoon · Garden</span><h4>A place for next week</h4><p>Prepare a place and a specific, low-pressure invitation. Allow an honest answer and something worthwhile today.</p></div><p class="tale-purpose">A possibility, not a cure</p></li>
+        </ol>
+      </section>
+
+      <section id="story" class="chapter" aria-labelledby="story-heading" data-search="story bible character family Ruby Nell Sam Imani loneliness chronology premise spoilers">
+        <div class="section-label"><span>06</span> Story bible</div>
+        <h2 id="story-heading">A life continues off screen.</h2>
+        <p class="lead">Nell is a retired teacher and a baker with opinions. Sam draws and tells bad jokes. Imani knows her greenhouse and chooses what she grows. None is only the condition the tale explores.</p>
+        <p>Ruby is Nell's granddaughter. Nell's adult child is Ruby's parent and becomes the player's role only in the optional grief tale. The first two tales are Nell's own perspective; the game does not keep the player outside her life as a constant visitor or helper.</p>
+        <div class="two-column"><div><h3>The recurring objects</h3><p>A recipe clip, two cups, a page for Ruby, a sketch and a familiar tool arrangement change meaning through use. The Sunday book begins as an ordinary project, not a memorial.</p></div><div><h3>The absent crowd</h3><p>Visits are infrequent. A call may go to voicemail. Family can care without being there every day. Loneliness is not resolved by assembling everyone for a final scene; chosen solitude can also be a pleasure.</p></div></div>
+        <details class="spoiler"><summary>Spoilers: full story and ending</summary><div>
+          <p>Nell's first tale begins with a familiar task and a hoped-for visit. A postponement interrupts her afternoon. She returns to the recipe, chooses a useful cue, makes tea for herself and leaves Ruby a page. Nobody arrives before the tea is finished. The story allows disappointment and an ordinary pleasure to coexist.</p>
+          <p>Six months later, diagnosis has named some changes without defining every day. Nell organises pages, expresses what she wants from a future visit and chooses a stopping point. A voicemail is a request, not an instant solution.</p>
+          <p>Sam arrives after a sketching group has met because its changed time was not available clearly. He seeks the complete information and makes something of his own visit. Imani's greenhouse contains an arrangement changed by a well-meaning person; she restores useful predictability and asks that future changes be agreed.</p>
+          <p>The optional fifth tale is a later visit after Nell's death, with no stated cause. The player is her adult child. A cup can be taken out or left in its cupboard; a page can be read or left alone. Neither action measures love. The player can leave at any point.</p>
+          <p>The final tale returns to Sam in the garden and makes no death-specific disclosure. He prepares an accessible place and a clear invitation. There is no reply yet. He can stay because he wants to or go home without waiting beside the phone. The collection ends with a possible next meeting, not a claim that anybody is now fixed.</p>
+        </div></details>
+        <p><a href="docs/story.md">Read the full story bible</a> for timeline, role boundaries, writing rules and review questions.</p>
+      </section>
+
+      <section id="access" class="chapter" aria-labelledby="access-heading" data-search="accessibility reduced motion keyboard captions objects high contrast text controls blind hearing dementia">
+        <div class="section-label"><span>07</span> Accessibility</div>
+        <h2 id="access-heading">The player keeps access and control.</h2>
+        <p class="lead">A game about barriers must not create an inaccessible interface and call that the experience.</p>
+        <ul class="checklist">
+          <li>Objects offers the same actions and consequences as walking; camera movement, sight and precise aim are not prerequisites.</li>
+          <li>Keyboard controls apply only to the focused scene; Tab leaves it. Native controls and visible focus support every panel and choice.</li>
+          <li>Full player captions remain accurate, including when a character misses part of a spoken exchange.</li>
+          <li>Reduced motion removes ambient movement. No forced blur, shake, flashing, black-screen maze or disappearing access controls.</li>
+          <li>Large text, contrast, mono and object-route preferences are available. Reading content must remain reachable at enlarged settings.</li>
+          <li>Pause, panels and backgrounding stop movement and generated audio. No catch-up movement or missed timed event.</li>
+          <li>Content note, map/leave, settings and Skip to the plan remain available through play and cinematic framing.</li>
+          <li>Grief asks separately on entry and resume. Declining leaves a complete final tale without loss spoilers.</li>
+        </ul>
+        <p>WCAG 2.2 AA is a target. Settings, automated checks and a semantic alternative do not establish conformance. Complete-route assistive-technology and disabled-player testing remain required.</p>
+      </section>
+
+      <section id="interaction" class="chapter" aria-labelledby="interaction-heading" data-search="interaction tasks states choice consequences first person object action movement cinematic">
+        <div class="section-label"><span>08</span> Interaction model</div>
+        <h2 id="interaction-heading">Do, notice, decide.</h2>
+        <ol class="interaction-flow"><li><strong>Orient</strong><span>Know the person, place and immediate intention.</span></li><li><strong>Find</strong><span>Walk to a named object, use Guide me or select Objects.</span></li><li><strong>Act</strong><span>Choose a concrete action in the room.</span></li><li><strong>Notice</strong><span>Read the response and see a state or arrangement change.</span></li><li><strong>Continue</strong><span>Decide the next step at your own pace.</span></li><li><strong>Leave room</strong><span>Reach a small ending without resolving a whole life.</span></li></ol>
+        <p>Tasks are authored as data. An interruption follows an action, not a hidden countdown. The same object can matter differently when revisited. A choice can change a cue, arrangement, request or stopping point without branching the entire plot.</p>
+        <div class="two-column"><div><h3>Specific consequences</h3><p>Clip the recipe, lower the radio, put an envelope where you can find it, request a written time, restore the agreed tool arrangement or write an invitation someone can answer. Changed descriptions remain available without relying on the image.</p></div><div><h3>Equivalent routes</h3><p>Walking and Objects call the same interaction path. Guide me places the camera safely but never chooses for the player. Non-current objects offer inspection rather than pretending every click advances the task.</p></div></div>
+        <details class="explainer"><summary>Why is there no score?</summary><p>A score would imply that care, independence or grief has one correct performance. Progress is recorded; a person's worth, empathy and emotion are not. Stopping, asking, choosing quiet or leaving a tale can be valid.</p></details>
+      </section>
+
+      <section id="direction" class="chapter" aria-labelledby="direction-heading" data-search="fullscreen visual art graphics depth 3D firstperson cinematic cutscenes sound phone deck">
+        <div class="section-label"><span>09</span> Art and sound direction</div>
+        <h2 id="direction-heading">The scene fills the frame.</h2>
+        <p class="lead">Procedural first-person rooms provide movement and spatial depth. Original painted stills give the act and tale openings a held, cinematic composition.</p>
+        <div class="direction-palette" aria-label="Visual palette"><div class="swatch ink"><span>Ink<br>Structure</span></div><div class="swatch paper"><span>Paper<br>Reading</span></div><div class="swatch moss"><span>Moss<br>Living world</span></div><div class="swatch brass"><span>Brass<br>Emphasis</span></div><div class="swatch clay"><span>Clay<br>Human warmth</span></div></div>
+        <div class="two-column"><div><h3>Whole viewport</h3><p>Desktop gives the scene the full browser viewport, with a restrained HUD and caption/choice layer. Phone places the scene above a dedicated control deck. There is no scrolling prose sidebar in normal play.</p><h3>Depth with landmarks</h3><p>Furniture, light, material and perspective make a room readable. Targets stay named. Reduced motion preserves geometry and state changes without decorative drift.</p></div><div><h3>Deliberate cutscenes</h3><p>Act/tale frames and occasional in-scene beats establish time, identity and a change. Continue, Previous and Skip keep the pace with the player. Cinematic pacing is an influence; no Ghost of Tsushima footage, music, dialogue or branding is copied.</p><h3>Optional sound</h3><p>Calm and Detailed ambience support the space. Mono and Off remain complete ways to play. There is no spoken performance or audio-only puzzle. Human listening assessment remains necessary.</p></div></div>
+        <p><a href="docs/art-direction.md">Five original generated illustrations and their provenance</a> support the kitchen, café, greenhouse, garden and recurring book. These are atmospheric stills, not a claim to fully animated film production.</p>
+      </section>
+
+      <section id="privacy" class="chapter" aria-labelledby="privacy-heading" data-search="privacy save storage local offline static github cache account notebook print">
+        <div class="section-label"><span>10</span> State and privacy</div>
+        <h2 id="privacy-heading">A private visit, by default.</h2>
+        <p>The static game needs no account, backend, runtime AI dialogue or analytics. Progress and access preferences stay in this browser. If a chosen action's response was unfinished, resuming restores it before the next task. The first-person edition has a separate save from the archived companion game.</p>
+        <div class="table-wrap"><table><caption>Data boundaries</caption><thead><tr><th scope="col">Keep locally</th><th scope="col">Do not collect</th><th scope="col">Explain</th></tr></thead><tbody><tr><td>Validated tale/step progress, recognised action effects, completion/seen markers and comfort settings.</td><td>Names, diagnoses, personal grief accounts, financial data, free-text disclosures or tracking.</td><td>Storage may be unavailable or cleared. Progress does not sync across devices. External links need network. The notebook contains authored reflections.</td></tr></tbody></table></div>
+        <p>GitHub Pages delivery uses relative paths, no build step and no runtime CDN requirement. The versioned service worker includes local scripts, styles, art and guide files. It must never clear another application's caches.</p>
+      </section>
+
+      <section id="evidence" class="chapter" aria-labelledby="evidence-heading" data-search="research evidence ethics empathy loneliness pity disability grief treatment review NHS RNID RNIB Scope">
+        <div class="section-label"><span>11</span> Evidence and ethics</div>
+        <h2 id="evidence-heading">Feeling moved is not proof of impact.</h2>
+        <p class="lead">The experience aims to produce attention, connection and useful choices. Tears, completion, time spent and reported empathy alone do not establish better attitudes or behaviour.</p>
+        <div class="table-wrap"><table><caption>Risks and review questions</caption><thead><tr><th scope="col">Risk</th><th scope="col">Design response</th><th scope="col">Question to test</th></tr></thead><tbody>
+          <tr><th scope="row">Pity or false certainty</th><td>Particular fictional people, skills and preferences; honest scope.</td><td>Does a player wrongly believe they now know exactly what a condition is like?</td></tr>
+          <tr><th scope="row">Loneliness stereotypes</th><td>Distinguish unwanted absence from chosen quiet; retain agency and interests.</td><td>Does the story imply every older or disabled person is isolated or dependent?</td></tr>
+          <tr><th scope="row">An instant cure</th><td>Specific invitations without guaranteed replies or assembled crowds.</td><td>Does a useful adjustment become an unrealistic promise of belonging?</td></tr>
+          <tr><th scope="row">Grief as a task to finish</th><td>Separate consent, no required ritual, immediate exit and complete bypass.</td><td>Does declining feel valid and avoid spoilers?</td></tr>
+          <tr><th scope="row">Appreciation by comparison</th><td>Value ordinary connection through particular lives.</td><td>Are disabled lives being used to make others grateful for their own?</td></tr>
+        </tbody></table></div>
+        <p>Disability-simulation evidence is mixed, and narrative-game findings do not validate this game. The <a href="docs/research.md">research notes</a> distinguish sources, findings and design inferences. Public guidance includes <a href="https://rnid.org.uk/information-and-support/hearing-loss/communication-tips/">RNID</a>, <a href="https://www.rnib.org.uk/get-involved/volunteer/helping-you-help-others/">RNIB</a>, <a href="https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/how-to-communicate-dementia">Alzheimer’s Society</a>, <a href="https://www.scope.org.uk/social-model-of-disability">Scope</a> and <a href="https://www.cruse.org.uk/understanding-grief/managing-grief/how-support-someone-who-grieving/">Cruse</a>. These are not endorsements.</p>
+      </section>
+
+      <section id="verification" class="chapter" aria-labelledby="verification-heading" data-search="testing QA review release limitations accessibility impact validation duration">
+        <div class="section-label"><span>12</span> Release review</div>
+        <h2 id="verification-heading">Build, then test what it means.</h2>
+        <p>This is an authored playable review edition, not a validated intervention. The <a href="CONTEXT.md">current-state record</a> distinguishes completed checks from remaining work.</p>
+        <div class="table-wrap"><table><caption>Verification layers</caption><thead><tr><th scope="col">Layer</th><th scope="col">Required evidence</th><th scope="col">Not established</th></tr></thead><tbody>
+          <tr><th scope="row">Data and state</th><td>Reachable targets and actions, valid exits/effects, map/resume/replay, save validation and consent.</td><td>Believable writing or emotional impact.</td></tr>
+          <tr><th scope="row">Browser routes</th><td>Spatial and Objects parity, keyboard route, phone control deck, no normal-play page scroll, reduced motion, offline and print.</td><td>Assistive-technology usability across devices.</td></tr>
+          <tr><th scope="row">Access review</th><td>VoiceOver/NVDA, physical touch devices, enlarged text, complete routes with disabled players.</td><td>Conformance from a feature list or a single tool.</td></tr>
+          <tr><th scope="row">Portrayal</th><td>Older people and relevant disabled/bereaved contributors review identity, agency, quiet and consequences.</td><td>One reviewer speaking for a community.</td></tr>
+          <tr><th scope="row">Player evaluation</th><td>Ask players to explain identity, task, preferences and a useful response in a new situation.</td><td>Lasting behaviour change or grief treatment.</td></tr>
+        </tbody></table></div>
+        <div class="limitations"><h3>Known limits</h3><ul><li>Duration and emotional impact remain unvalidated; 45–60 minutes is a design target.</li><li>Lived-experience, assistive-technology, physical-device and listening review remain outstanding unless explicitly recorded.</li><li>First-person fiction cannot represent the whole range of dementia, hearing loss, blindness, loneliness or grief.</li><li>No full voice performance, sign-language translation, gamepad support, cloud save or clinical service is promised.</li><li>New conditions need a distinct situation, credible sources and review, not another filter.</li></ul></div>
+      </section>
+
+      <section id="documents" class="chapter documents" aria-labelledby="documents-heading" data-search="documentation PRD player guide story journey design research sources markdown context">
+        <div class="section-label"><span>13</span> Source documents</div>
+        <h2 id="documents-heading">Keep the work inspectable.</h2>
+        <p>This guide is the readable overview. The repository documents hold the requirements, narrative decisions and implementation record.</p>
+        <div class="document-links">
+          <a href="PRD.md"><span>01</span><div><strong>Product requirements v4</strong><small>Full-screen experience, purpose, scope, acceptance and evaluation.</small></div><span aria-hidden="true">↗</span></a>
+          <a href="docs/player-guide.md"><span>02</span><div><strong>Player guide</strong><small>Controls, map, hints, saves, access and support.</small></div><span aria-hidden="true">↗</span></a>
+          <a href="docs/story.md"><span>03</span><div><strong>Story bible</strong><small>Characters, roles, loneliness, timeline and marked spoilers.</small></div><span aria-hidden="true">↗</span></a>
+          <a href="docs/journeys.md"><span>04</span><div><strong>Intended journeys</strong><small>First visit, a single tale, phone, Objects, grief and return.</small></div><span aria-hidden="true">↗</span></a>
+          <a href="docs/product-design.md"><span>05</span><div><strong>Product design</strong><small>Viewport structure, interaction, narrative and art direction.</small></div><span aria-hidden="true">↗</span></a>
+          <a href="docs/research.md"><span>06</span><div><strong>Research and evidence</strong><small>Sources, uncertainties and portrayal boundaries.</small></div><span aria-hidden="true">↗</span></a>
+          <a href="CONTEXT.md"><span>07</span><div><strong>Current implementation</strong><small>File map, completed checks and remaining review.</small></div><span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="closing"><p>An ordinary room.<br><em>A life worth noticing.</em></p><a class="button" href="./">Return to Still Here <span aria-hidden="true">→</span></a></div>
+      </section>
+      <footer class="document-footer"><p>Still Here · Original fictional story · General information, not advice.</p><div><button type="button" id="print-guide">Print this guide</button><a href="#main">Back to top ↑</a></div></footer>
+    </main>
+  </div>
+</body>
+</html>

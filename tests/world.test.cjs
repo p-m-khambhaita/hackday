@@ -46,6 +46,14 @@ function drawingContext() {
   }
   context.drawImage = () => { context.renders++; };
   context.measureText = value => ({ width: String(value).length * 7 });
+  for (const kind of ['createLinearGradient', 'createRadialGradient']) {
+    context[kind] = (...coordinates) => {
+      assert.ok(coordinates.every(Number.isFinite), `${kind} has finite coordinates`);
+      return { addColorStop(offset, colour) {
+        assert.ok(offset >= 0 && offset <= 1 && typeof colour === 'string');
+      } };
+    };
+  }
   return context;
 }
 
@@ -91,7 +99,7 @@ function fixture({ resizeObserver = true, pixelRatio = 1 } = {}) {
   });
   return {
     world, canvas, document, window, frames, contexts, observers, interactions, targets,
-    rooms: window.SHWorld.rooms,
+    rooms: window.SHWorld.rooms, objectsFor: window.SHWorld.objectsFor,
     tick(time) {
       const pending = [...frames.values()];
       frames.clear();
@@ -173,7 +181,8 @@ test('every room object and exit is reachable and interactable using tap-to-step
       targetCount++;
     }
   }
-  assert.equal(targetCount, 17, 'The three-room milestone exposes eleven objects and six exits');
+  assert.equal(Object.keys(f.rooms).length, 6, 'The complete map has six distinct spaces');
+  assert.equal(targetCount, 40, 'The six-room map exposes twenty-four objects and sixteen exits');
 });
 
 test('movement stops at furniture and room boundaries, including after a delayed frame', t => {
@@ -277,6 +286,22 @@ test('grief removes Nell from drawing targets while the other scenes and flags r
   f.world.setFlags({});
   f.world.setRoom('kitchen', { x: 617, y: 365 });
   assert.equal(f.targets.at(-1).id, 'nell', 'Returning to the first Sunday restores its character');
+});
+
+test('restored positions use the adjusted environment rather than its original solid footprints', t => {
+  const f = fixture();
+  t.after(() => f.world.destroy());
+  for (const [room, flags, saved] of [
+    ['greenhouse', { sightPots: true }, { x: 386, y: 410 }],
+    ['kitchen', { grief: true }, { x: 617, y: 319 }]
+  ]) {
+    f.world.setFlags({});
+    f.world.setRoom(room, saved);
+    assert.notDeepEqual(position(f), saved, 'The original occupied footprint is not a valid spawn');
+    f.world.setFlags(flags);
+    f.world.setRoom(room, saved);
+    assert.deepEqual(position(f), saved, 'A saved position remains valid once the obstacle has moved');
+  }
 });
 
 test('the later Sunday respects the mug choice and clears old tea preparations', t => {
@@ -394,4 +419,94 @@ test('the window resize fallback also cleans up when ResizeObserver is unavailab
   f.world.destroy();
   assert.equal(f.window.listeners.size, 0);
   assert.equal(f.frames.size, 0);
+});
+
+test('chapter room availability removes closed exits from both target and pointer interaction', t => {
+  const f = fixture();
+  t.after(() => f.world.destroy());
+  f.world.setRoom('kitchen', { x: 480, y: 540 });
+  assert.equal(f.targets.at(-1)?.id, 'exit:street');
+  f.world.setFlags({ chapter: 'first', availableRooms: ['kitchen', 'garden', 'sitting'] });
+  assert.notEqual(f.targets.at(-1)?.id, 'exit:street');
+  f.world.interact();
+  f.canvas.dispatch('click', { clientX: 480, clientY: 570 });
+  assert.equal(f.interactions.length, 0);
+  f.world.setFlags({ chapter: 'hearing', availableRooms: ['street', 'cafe', 'sitting'] });
+  assert.equal(f.targets.at(-1)?.id, 'exit:street');
+  f.world.interact();
+  assert.equal(f.interactions.at(-1), 'exit:street');
+});
+
+test('environment adjustments update labels and actual pot collision without mutating map definitions', t => {
+  const f = fixture();
+  t.after(() => f.world.destroy());
+  const basePot = f.rooms.greenhouse.objects.find(o => o.id === 'pots');
+  assert.equal(basePot.x, 354);
+  f.world.setRoom('greenhouse', { x: 386, y: 460 });
+  assert.equal(f.targets.at(-1)?.id, 'pots');
+  f.world.step('up');
+  assert.ok(position(f).y >= 451, 'Pots initially occupy their illustrated footprint');
+  f.world.setFlags({ sightPots: true, sightLabels: true, sightRoute: true });
+  f.world.step('up');
+  assert.ok(position(f).y < 451, 'Agreed pot move genuinely clears that footprint');
+  const movedPot = f.objectsFor('greenhouse', { sightPots: true }).find(o => o.id === 'pots');
+  assert.equal(movedPot.x, 252);
+  assert.match(movedPot.label, /back in their place/);
+  assert.equal(basePot.x, 354, 'The common authored map remains immutable');
+  const labels = [
+    ['greenhouse', { sightLabels: true }, 'seeds', /clear seed/],
+    ['cafe', { hearingMenu: true }, 'menu', /readable/],
+    ['cafe', { hearingNotice: true }, 'noticeboard', /written/],
+    ['kitchen', { memoryRecipe: true }, 'cake', /one step/]
+  ];
+  for (const [room, flags, id, expected] of labels) {
+    assert.match(f.objectsFor(room, flags).find(o => o.id === id).label, expected);
+  }
+  assert.equal(f.objectsFor('unrecognised', {}).length, 0);
+});
+
+test('every chapter and environment-state combination draws finite coordinates in all six rooms', t => {
+  const f = fixture();
+  t.after(() => f.world.destroy());
+  let time = 100;
+  const adjustments = { hearingSpace: true, hearingMenu: true, hearingNotice: true,
+    sightRoute: true, sightPots: true, sightLabels: true, memoryRecipe: true,
+    teaReady: true, flowers: true, mugs: true, cake: true };
+  for (const chapter of ['first', 'hearing', 'sight', 'memory', 'grief', 'still']) {
+    for (const room of Object.keys(f.rooms)) {
+      f.world.setFlags({ ...adjustments, chapter, grief: chapter === 'grief' });
+      f.world.setRoom(room);
+      f.tick(time += 16);
+    }
+  }
+  assert.ok(f.contexts[0].operations > 10000, 'All objects and their depth layers are exercised');
+});
+
+test('a skipped grief route never removes Nell even when a stale grief flag was supplied', t => {
+  const f = fixture();
+  t.after(() => f.world.destroy());
+  const flags = { chapter: 'still', grief: true, griefSkipped: true };
+  assert.ok(f.objectsFor('kitchen', flags).some(o => o.id === 'nell'));
+  f.world.setFlags(flags);
+  f.world.setRoom('kitchen', { x: 617, y: 365 });
+  assert.equal(f.targets.at(-1).id, 'nell');
+});
+
+test('adjusted environments retain walking access to every object and exit', t => {
+  const f = fixture();
+  t.after(() => f.world.destroy());
+  const flags = { hearingSpace: true, hearingMenu: true, hearingNotice: true,
+    sightRoute: true, sightPots: true, sightLabels: true, memoryRecipe: true };
+  f.world.setFlags(flags);
+  for (const roomId of ['greenhouse', 'cafe', 'kitchen']) {
+    const room = { ...f.rooms[roomId], objects: f.objectsFor(roomId, flags) };
+    const { routes, targets } = routesToTargets(room);
+    for (const target of targets) {
+      assert.ok(routes.has(target.id), `${roomId}: ${target.id} remains reachable after changes`);
+      f.world.setRoom(roomId);
+      for (const direction of routes.get(target.id)) f.world.step(direction);
+      assert.equal(f.targets.at(-1)?.id, target.id);
+      assert.equal(f.targets.at(-1)?.label, target.label);
+    }
+  }
 });

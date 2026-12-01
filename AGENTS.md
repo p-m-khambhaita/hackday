@@ -10,6 +10,8 @@ Instructions for any coding agent (Claude, Codex, etc.) or human working in this
 
 ## In progress
 
+- Codex: guided demo tour follow-up (index.html, js/presence.js, js/presence-demo.js, js/presence-world.js, css/presence.css, product.html, docs/, PRD.md, README.md, CONTEXT.md, tests/, sw.js).
+
 <!-- e.g. - Codex: adding Parkinson's room (js/app.js act1 section, index.html #act1) -->
 
 ## Hard rules
@@ -35,6 +37,9 @@ Instructions for any coding agent (Claude, Codex, etc.) or human working in this
 - Moving focus on scene change goes to the scene's heading. Announce changes via the `#live` region.
 
 ## How the code is organised
+
+- **Current game:** `index.html`, `css/presence.css`, `js/presence.js` (director), `js/presence-story.js` (authored first-person tales), `js/presence-world.js` (projected 3D rooms). Walking and Objects controls share one interaction path. Keep the main play surface within the viewport; preserve readable overlays at enlarged text sizes.
+- **Retained prototype:** the following Sunday-book architecture now belongs to `book.html`. Keep its saves separate from the current game.
 
 - `js/game.js`: shared state, `go(room)`, story interpreter, dialogs, settings, saves and journal. Walking and semantic buttons call the same `interact(id)` path. Never store a preview location over the first Sunday's save.
 - `js/world.js`: canvas rooms, collision and movement. Respect pause/reduced motion; own and clean up animation callbacks/listeners.

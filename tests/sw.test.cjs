@@ -152,7 +152,7 @@ test('external requests, other project paths, unknown assets and non-GET request
   const f = fixture();
   await f.install();
   const cacheSize = f.cache().size;
-  for (const url of ['https://www.cruse.org.uk/', 'https://cdn.example/js/world.js', '/another-project/index.html', '/', '/js/world.js', 'docs/research.md', 'js/missing.js']) {
+  for (const url of ['https://www.cruse.org.uk/', 'https://cdn.example/js/world.js', '/another-project/index.html', '/', '/js/world.js', 'docs/unknown.md', 'js/missing.js']) {
     const result = await f.request(url, { mode: 'navigate' });
     assert.equal(result.handled, false, url);
   }

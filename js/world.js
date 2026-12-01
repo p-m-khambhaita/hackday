@@ -1,4 +1,7 @@
-/* Still Here — original, code-drawn Sunday rooms. No external art or dependencies. */
+/* Still Here — six original, code-drawn spaces. No external art or dependencies.
+ * Maps are also the source for the equivalent semantic room interface.
+ * Coordinates describe floor footprints; artwork may rise above those footprints.
+ */
 (function () {
   'use strict';
 
@@ -7,7 +10,7 @@
   const rooms = {
     kitchen: {
       name: "Nell’s kitchen",
-      description: 'Afternoon light falls across the terracotta tiles. There is orange cake on the kitchen island, a little radio by the sink, and mugs waiting on the dresser. Nell is here. The garden door is at the back; the sitting room is to the right.',
+      description: 'Afternoon light falls across the terracotta tiles. There is orange cake on the kitchen island, a little radio by the sink, and mugs waiting on the dresser. Nell is here. The garden door is at the back, the sitting room to the right and the street through the front hallway.',
       spawn: { x: 480, y: 510 },
       objects: [
         { id: 'nell', label: 'Talk with Nell', x: 600, y: 305, w: 34, h: 28, kind: 'person', solid: true },
@@ -17,7 +20,8 @@
       ],
       exits: [
         { id: 'garden-door', label: 'Go into the garden', to: 'garden', x: 773, y: 159, w: 104, h: 28 },
-        { id: 'sitting-door', label: 'Go to the sitting room', to: 'sitting', x: 872, y: 365, w: 38, h: 100 }
+        { id: 'sitting-door', label: 'Go to the sitting room', to: 'sitting', x: 872, y: 365, w: 38, h: 100 },
+        { id: 'street-door', label: 'Go out to the street', to: 'street', x: 425, y: 553, w: 110, h: 32 }
       ],
       bounds: { x: 57, y: 165, w: 846, h: 420 },
       obstacles: [
@@ -29,7 +33,7 @@
     },
     garden: {
       name: 'The shared garden',
-      description: 'A broad stone path winds between beds of lavender and rosemary. Imani is beside the planting bench. There is a sunny seat under the apple tree. The kitchen door is at the lower left and the sitting room door at the lower right.',
+      description: 'A broad stone path winds between lavender and rosemary. Imani is beside the planting bench and a seat rests under the apple tree. The kitchen and sitting room are behind you. A side gate leads to the street; the glasshouse is at the far right.',
       spawn: { x: 470, y: 510 },
       objects: [
         { id: 'imani', label: 'Talk with Imani', x: 550, y: 320, w: 32, h: 28, kind: 'person', solid: true },
@@ -38,7 +42,9 @@
       ],
       exits: [
         { id: 'kitchen-door', label: 'Go to the kitchen', to: 'kitchen', x: 103, y: 530, w: 104, h: 42 },
-        { id: 'sitting-door', label: 'Go to the sitting room', to: 'sitting', x: 755, y: 530, w: 104, h: 42 }
+        { id: 'sitting-door', label: 'Go to the sitting room', to: 'sitting', x: 755, y: 530, w: 104, h: 42 },
+        { id: 'street-gate', label: 'Go out to the street', to: 'street', x: 66, y: 269, w: 32, h: 74 },
+        { id: 'greenhouse-door', label: 'Go into the greenhouse', to: 'greenhouse', x: 842, y: 277, w: 42, h: 61 }
       ],
       bounds: { x: 66, y: 141, w: 828, h: 450 },
       obstacles: [
@@ -51,7 +57,7 @@
     },
     sitting: {
       name: 'The sitting room',
-      description: 'A soft green sofa faces a round table on a patterned rug. Sam is waiting by the window. There are photographs on the sideboard and records by the fireplace. The kitchen is to the left; the garden door is at the back.',
+      description: 'A soft green sofa faces a round table on a patterned rug. Sam is waiting by the window. There are photographs on the sideboard and records by the fireplace. The kitchen is to the left, the garden door at the back and the street through the front hallway.',
       spawn: { x: 470, y: 510 },
       objects: [
         { id: 'sam', label: 'Talk with Sam', x: 607, y: 292, w: 34, h: 28, kind: 'person', solid: true },
@@ -61,7 +67,8 @@
       ],
       exits: [
         { id: 'kitchen-door', label: 'Go to the kitchen', to: 'kitchen', x: 51, y: 365, w: 38, h: 100 },
-        { id: 'garden-door', label: 'Go into the garden', to: 'garden', x: 773, y: 159, w: 104, h: 28 }
+        { id: 'garden-door', label: 'Go into the garden', to: 'garden', x: 773, y: 159, w: 104, h: 28 },
+        { id: 'street-door', label: 'Go out to the street', to: 'street', x: 425, y: 553, w: 110, h: 32 }
       ],
       bounds: { x: 57, y: 165, w: 846, h: 420 },
       obstacles: [
@@ -69,6 +76,64 @@
         { x: 341, y: 188, w: 230, h: 79 },
         { x: 153, y: 465, w: 105, h: 78 },
         { x: 733, y: 484, w: 80, h: 72 }
+      ]
+    },
+    street: {
+      name: 'The neighbourhood',
+      description: 'A short pedestrian street joins the house, shared garden and Corner Table café. Brick façades shelter a broad pavement. A community notice, planted trough and wooden bench give people reasons to stop. The front doors lead home; the green side gate leads to the garden.',
+      spawn: { x: 480, y: 555 },
+      objects: [
+        { id: 'notice', label: 'Read the community notice', x: 243, y: 257, w: 100, h: 65, kind: 'notice', solid: true },
+        { id: 'planter', label: 'The neighbourhood planter', x: 672, y: 337, w: 132, h: 66, kind: 'planter', solid: true },
+        { id: 'streetbench', label: 'Pause on the street bench', x: 400, y: 438, w: 160, h: 54, kind: 'bench', solid: true },
+        { id: 'gate', label: 'The familiar green gate', x: 105, y: 393, w: 67, h: 55, kind: 'gate', solid: true }
+      ],
+      exits: [
+        { id: 'kitchen-door', label: 'Go to the kitchen', to: 'kitchen', x: 106, y: 209, w: 103, h: 30 },
+        { id: 'sitting-door', label: 'Go to the sitting room', to: 'sitting', x: 414, y: 209, w: 103, h: 30 },
+        { id: 'cafe-door', label: 'Go into the café', to: 'cafe', x: 749, y: 209, w: 104, h: 30 },
+        { id: 'garden-gate', label: 'Go into the garden', to: 'garden', x: 866, y: 454, w: 35, h: 80 }
+      ],
+      bounds: { x: 57, y: 205, w: 846, h: 380 },
+      obstacles: [{ x: 569, y: 212, w: 85, h: 41 }]
+    },
+    cafe: {
+      name: 'The Corner Table café',
+      description: 'A small neighbourhood café with amber lamps and deep blue walls. The host stands beside the counter. Sam is by a round table, a menu rests near the till and a noticeboard carries the next gathering. A quiet window nook looks onto the pedestrian street.',
+      spawn: { x: 480, y: 535 },
+      objects: [
+        { id: 'host', label: 'Talk with the café host', x: 299, y: 287, w: 34, h: 28, kind: 'person', solid: true },
+        { id: 'menu', label: 'Read the café menu', x: 116, y: 187, w: 103, h: 67, kind: 'menu', solid: true },
+        { id: 'cafetable', label: 'The table by the window', x: 424, y: 353, w: 178, h: 91, kind: 'cafetable', solid: true },
+        { id: 'samcafe', label: 'Talk with Sam', x: 681, y: 330, w: 34, h: 28, kind: 'person', solid: true },
+        { id: 'noticeboard', label: 'The café noticeboard', x: 744, y: 187, w: 104, h: 68, kind: 'noticeboard', solid: true }
+      ],
+      exits: [{ id: 'street-door', label: 'Go out to the street', to: 'street', x: 51, y: 365, w: 38, h: 100 }],
+      bounds: { x: 57, y: 165, w: 846, h: 420 },
+      obstacles: [
+        { x: 229, y: 179, w: 164, h: 73 },
+        { x: 459, y: 187, w: 209, h: 65 },
+        { x: 142, y: 465, w: 123, h: 76 },
+        { x: 782, y: 467, w: 74, h: 79 }
+      ]
+    },
+    greenhouse: {
+      name: 'Imani’s greenhouse',
+      description: 'Light filters through tall green-painted glass. Imani knows the broad central path, the worktable and the shelf of seeds. A group of pots has been left beside the route. Raised beds and a steady handrail make the space feel familiar. The garden door is behind you.',
+      spawn: { x: 480, y: 535 },
+      objects: [
+        { id: 'imanigreen', label: 'Talk with Imani', x: 600, y: 294, w: 32, h: 28, kind: 'person', solid: true },
+        { id: 'pots', label: 'The pots beside the route', x: 354, y: 380, w: 64, h: 58, kind: 'pots', solid: true },
+        { id: 'route', label: 'Learn the familiar route', x: 96, y: 330, w: 125, h: 54, kind: 'route', solid: true },
+        { id: 'seeds', label: 'The seed labels', x: 680, y: 199, w: 134, h: 72, kind: 'seeds', solid: true }
+      ],
+      exits: [{ id: 'garden-door', label: 'Go into the garden', to: 'garden', x: 425, y: 553, w: 110, h: 32 }],
+      bounds: { x: 66, y: 155, w: 828, h: 430 },
+      obstacles: [
+        { x: 100, y: 177, w: 244, h: 84 },
+        { x: 390, y: 167, w: 201, h: 76 },
+        { x: 697, y: 407, w: 151, h: 91 },
+        { x: 109, y: 472, w: 174, h: 75 }
       ]
     }
   };
@@ -113,7 +178,35 @@
     ctx.fillStyle = color || C.ink; ctx.textAlign = align || 'center';
     ctx.fillText(value, x, y);
   }
+  function gradient(ctx, x1, y1, x2, y2, stops) {
+    const paint = ctx.createLinearGradient(x1, y1, x2, y2);
+    stops.forEach(stop => paint.addColorStop(stop[0], stop[1]));
+    return paint;
+  }
+  function glow(ctx, x, y, radius, colour) {
+    const paint = ctx.createRadialGradient(x, y, 1, x, y, radius);
+    paint.addColorStop(0, colour); paint.addColorStop(1, 'rgba(249,215,148,0)');
+    rect(ctx, x - radius, y - radius, radius * 2, radius * 2, paint);
+  }
+  function castShadow(ctx, x, y, w, h, height) {
+    const d = height || 32;
+    poly(ctx, [[x, y + h - 8], [x + w, y + h - 8], [x + w + d * .65, y + h + d], [x + d * .35, y + h + d]], 'rgba(18,32,28,.16)');
+    ellipse(ctx, x + w / 2 + 5, y + h + 2, w * .52, 11, 'rgba(18,28,23,.12)');
+  }
+  function threshold(ctx, x, y, label) {
+    rect(ctx, x - 7, y - 7, 124, 35, '#263b34', 3);
+    rect(ctx, x, y - 8, 110, 20, '#b6a57d', 2);
+    line(ctx, [[x + 4, y - 4], [x + 106, y - 4]], '#e5d5ac', 2);
+    text(ctx, label, x + 55, y + 5, 9, '#293e34');
+    poly(ctx, [[x + 50, y + 17], [x + 60, y + 17], [x + 55, y + 22]], '#d9cba7');
+  }
+  function materialEdge(ctx, x, y, w, h, depth) {
+    poly(ctx, [[x + w, y], [x + w + 9, y - 6], [x + w + 9, y + h - 6], [x + w, y + h]], 'rgba(15,30,24,.23)');
+    rect(ctx, x, y + h - (depth || 10), w, depth || 10, 'rgba(17,31,26,.13)', 2);
+    line(ctx, [[x + 4, y + 2], [x + w - 4, y + 2]], 'rgba(255,239,194,.45)', 1);
+  }
   function shadow(ctx, x, y, w, h) {
+    castShadow(ctx, x, y, w, h, 25);
     ellipse(ctx, x + w / 2 + 6, y + h, w * .57, 13, C.shadow);
   }
   function speckles(ctx, x, y, w, h, amount, color, seed) {
@@ -167,6 +260,8 @@
     rect(ctx, x - 4, y - 13, w + 8, 31, '#c5b999', 4);
     rect(ctx, x - 4, y + 12, w + 8, 5, '#ab9b78', 1);
     line(ctx, [[x + 6, y - 7], [x + w - 5, y - 7]], '#d8cfb5', 1);
+    materialEdge(ctx, x, y + 17, w, h - 17, 8);
+    rect(ctx, x + 3, y + 19, w - 6, h - 22, gradient(ctx, x, y, x, y + h, [[0, 'rgba(251,232,185,.12)'], [1, 'rgba(17,36,29,.15)']]), 2);
   }
   function windowFrame(ctx, x, y, w, h, garden, evening) {
     rect(ctx, x - 9, y - 8, w + 18, h + 17, '#bdbb9c', 3);
@@ -205,15 +300,19 @@
   }
 
   function indoorBase(ctx, id, flags) {
-    rect(ctx, 0, 0, W, H, '#e6dec6');
-    rect(ctx, 35, 42, 896, 572, '#c6b99a', 12);
+    rect(ctx, 0, 0, W, H, '#152c2a');
+    glow(ctx, 480, 255, 570, 'rgba(154,163,112,.28)');
+    rect(ctx, 32, 51, 903, 579, '#0e2422', 12);
+    poly(ctx, [[35, 42], [925, 42], [940, 57], [940, 618], [925, 609], [35, 609]], '#1b3832');
+    rect(ctx, 35, 42, 890, 572, '#7c8770', 8);
     rect(ctx, 49, 51, 862, 548, '#c3a97d', 6);
-    rect(ctx, 49, 160, 862, 437, id === 'kitchen' ? '#c99d7d' : '#b29568');
+    rect(ctx, 49, 160, 862, 437, id === 'kitchen' ? '#ad7859' : '#966f48');
     ctx.save(); ctx.beginPath(); ctx.rect(49, 160, 862, 437); ctx.clip();
     if (id === 'kitchen') {
       for (let row = 0; row < 10; row++) for (let col = 0; col < 15; col++) {
         const x = 42 + col * 64, y = 154 + row * 48;
-        rect(ctx, x + 1, y + 1, 61, 45, (row + col) % 2 ? '#d0ab8d' : '#be8f74', 1);
+        rect(ctx, x + 1, y + 1, 61, 45, (row + col) % 2 ? '#bd9072' : '#ae7d5e', 1);
+        line(ctx, [[x + 2, y + 2], [x + 60, y + 2]], 'rgba(255,228,177,.17)', 1);
         line(ctx, [[x + 4, y + 43], [x + 58, y + 43]], 'rgba(108,73,48,.11)', 1);
       }
     } else {
@@ -232,8 +331,10 @@
     // The daylight is a static patch, so reduced motion never removes atmosphere.
     poly(ctx, [[390, 163], [585, 163], [733, 476], [410, 476]], flags.grief ? 'rgba(255,242,198,.10)' : 'rgba(255,246,197,.24)');
     line(ctx, [[486, 163], [571, 476]], 'rgba(177,150,100,.1)', 5);
+    rect(ctx, 49, 160, 862, 437, gradient(ctx, 49, 160, 911, 597, [[0, 'rgba(14,41,36,.18)'], [.5, 'rgba(251,205,124,.04)'], [1, 'rgba(14,37,31,.13)']]));
+    rect(ctx, 49, 160, 862, 65, gradient(ctx, 49, 160, 49, 225, [[0, 'rgba(17,36,29,.28)'], [1, 'rgba(17,36,29,0)']]));
     ctx.restore();
-    rect(ctx, 49, 51, 862, 109, id === 'kitchen' ? '#d9ddc2' : '#d5d7bb');
+    rect(ctx, 49, 51, 862, 109, gradient(ctx, 49, 51, 49, 160, [[0, '#acbaa2'], [1, id === 'kitchen' ? '#d1d4b5' : '#bdc8ad']]));
     for (let x = 55; x < 910; x += 22) line(ctx, [[x, 56], [x, 159]], 'rgba(255,255,229,.13)', 1);
     rect(ctx, 49, 153, 862, 13, '#aeb391');
     rect(ctx, 49, 157, 862, 4, '#cdd0ad');
@@ -242,11 +343,14 @@
     rect(ctx, 911, 49, 14, 552, '#a4a587');
     rect(ctx, 35, 595, 890, 14, '#d9caaa', 3);
     rect(ctx, 49, 595, 862, 3, '#ece2c6');
-    backDoor(ctx, 773, 'GARDEN', flags.grief);
-    sideDoor(ctx, id === 'kitchen' ? 'right' : 'left', id === 'kitchen' ? 'SITTING ROOM' : 'KITCHEN');
-    windowFrame(ctx, 409, 62, 153, 89, true, flags.grief);
-    // The two plants on the sill make the house recognisable across visits.
-    plant(ctx, 428, 159, .45, null); plant(ctx, 549, 159, .37, '#edc075');
+    if (id !== 'cafe') {
+      backDoor(ctx, 773, 'GARDEN', flags.grief);
+      sideDoor(ctx, id === 'kitchen' ? 'right' : 'left', id === 'kitchen' ? 'SITTING ROOM' : 'KITCHEN');
+      windowFrame(ctx, 409, 62, 153, 89, true, flags.grief);
+      // The two plants on the sill make the house recognisable across visits.
+      plant(ctx, 428, 159, .45, null); plant(ctx, 549, 159, .37, '#edc075');
+      threshold(ctx, 425, 581, 'STREET');
+    }
   }
   function kitchenBackground(ctx, flags) {
     indoorBase(ctx, 'kitchen', flags);
@@ -322,10 +426,16 @@
   function tree(ctx, x, y, scale) {
     ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
     ellipse(ctx, 13, 14, 82, 25, 'rgba(39,66,34,.15)');
-    poly(ctx, [[-11, 16], [-6, -93], [5, -98], [12, 16]], '#8c7852');
-    line(ctx, [[0, -24], [-31, -69]], '#8c7852', 10); line(ctx, [[1, -45], [33, -89]], '#8c7852', 9);
+    poly(ctx, [[-11, 16], [-6, -93], [5, -98], [12, 16]], gradient(ctx, -11, 0, 12, 0, [[0, '#645b3f'], [.45, '#9c8856'], [1, '#6d6543']]));
+    line(ctx, [[0, -24], [-31, -69]], '#746c48', 10); line(ctx, [[1, -45], [33, -89]], '#746c48', 9);
+    line(ctx, [[0, 8], [-2, -55]], '#b2a06b', 2);
     [[-40, -100, 46], [30, -119, 48], [-10, -145, 48], [65, -87, 35], [-5, -89, 57]].forEach((p, i) => {
-      ellipse(ctx, p[0], p[1], p[2], p[2] * .72, ['#69895a', '#7f975f', '#8ba168', '#72915c', '#86a066'][i]);
+      ellipse(ctx, p[0], p[1], p[2], p[2] * .72, gradient(ctx, p[0] - p[2], p[1] - p[2] * .7, p[0] + p[2], p[1] + p[2] * .7,
+        [[0, ['#80945b', '#94a664', '#a1b26b', '#7f995e', '#91a563'][i]], [1, '#456b42']]));
+      for (let j = 0; j < 6; j++) {
+        const angle = j * 1.05 + i;
+        ellipse(ctx, p[0] + Math.cos(angle) * p[2] * .58, p[1] + Math.sin(angle) * p[2] * .38, 6 + j % 3, 4, j % 2 ? 'rgba(214,221,146,.10)' : 'rgba(29,66,36,.10)');
+      }
     });
     [[-38, -102], [24, -132], [52, -89], [-5, -77], [-13, -127]].forEach(p => {
       ellipse(ctx, p[0], p[1], 5, 6, '#d7a767'); line(ctx, [[p[0], p[1] - 4], [p[0] + 2, p[1] - 9]], '#6e7851', 2);
@@ -333,9 +443,10 @@
     ctx.restore();
   }
   function gardenBackground(ctx, flags) {
-    rect(ctx, 0, 0, W, H, '#dde1bf');
-    rect(ctx, 35, 42, 890, 566, '#7c9669', 12);
-    rect(ctx, 50, 57, 860, 536, '#90a579', 8);
+    rect(ctx, 0, 0, W, H, '#18352f');
+    rect(ctx, 35, 52, 898, 568, '#102b26', 12);
+    rect(ctx, 35, 42, 890, 566, '#405d43', 12);
+    rect(ctx, 50, 57, 860, 536, gradient(ctx, 100, 57, 850, 593, [[0, '#657e52'], [.48, '#829968'], [1, '#536f4d']]), 8);
     speckles(ctx, 52, 59, 856, 532, 1900, 'rgba(49,80,40,.18)', 19);
     speckles(ctx, 52, 59, 856, 532, 900, 'rgba(230,236,182,.2)', 81);
     // Broad routes and generous turning space are a visible feature of the garden.
@@ -368,12 +479,19 @@
     rect(ctx, 105, 567, 99, 31, '#a88860', 3); rect(ctx, 757, 567, 99, 31, '#a88860', 3);
     text(ctx, 'KITCHEN', 154, 587, 11, '#f5eccb'); text(ctx, 'SITTING ROOM', 806, 587, 10, '#f5eccb');
     rect(ctx, 48, 148, 13, 426, '#a8a87c'); rect(ctx, 899, 148, 13, 426, '#86946a');
+    rect(ctx, 49, 274, 25, 64, '#526c50', 3);
+    text(ctx, 'STREET', 103, 263, 10, '#f1e7be');
+    line(ctx, [[842, 267], [864, 307]], '#d7d2ad', 18);
+    text(ctx, 'GLASSHOUSE', 820, 327, 9, '#314e38');
     plant(ctx, 85, 566, .52, '#ebc991'); plant(ctx, 881, 566, .52, '#dba1a0');
     // Tiny static fallen petals are texture, never an obstacle or moving particle effect.
     [[365, 415], [537, 456], [334, 263], [628, 506], [609, 405], [368, 540]].forEach(p => ellipse(ctx, p[0], p[1], 3, 2, '#daca99'));
     rect(ctx, 596, 207, 7, 41, '#978460', 2); rect(ctx, 582, 201, 37, 21, '#e4d7af', 3);
     text(ctx, 'HERBS', 601, 215, 8, '#687253');
     if (flags.grief) { ctx.fillStyle = 'rgba(239,216,169,.045)'; ctx.fillRect(50, 57, 860, 536); }
+    // The apple tree casts a fixed canopy, not distracting animated particles.
+    poly(ctx, [[176, 246], [265, 260], [395, 425], [257, 427]], 'rgba(25,51,32,.13)');
+    glow(ctx, 598, 319, 290, 'rgba(255,225,150,.12)');
   }
 
   function sittingBackground(ctx, flags) {
@@ -426,6 +544,163 @@
     ellipse(ctx, 336, 94, 10, 12, '#bc8b6a'); line(ctx, [[336, 105], [336, 115]], '#73916c', 3);
     rect(ctx, 636, 63, 81, 67, '#a88d62', 2); rect(ctx, 642, 69, 69, 55, '#e8dab6');
     poly(ctx, [[648, 117], [664, 92], [680, 109], [700, 85], [705, 117]], '#8c9d77');
+    glow(ctx, 299, 404, 118, 'rgba(255,211,128,.20)');
+    materialEdge(ctx, 343, 216, 226, 45, 6);
+    rect(ctx, 343, 167, 226, 94, gradient(ctx, 343, 167, 569, 261, [[0, 'rgba(241,232,188,.08)'], [1, 'rgba(15,42,32,.18)']]), 12);
+  }
+
+  function streetBackground(ctx, flags) {
+    rect(ctx, 0, 0, W, H, '#172f2d');
+    rect(ctx, 34, 44, 899, 574, '#0e2524', 10);
+    rect(ctx, 49, 48, 862, 549, '#78918b', 3);
+    ctx.save(); ctx.beginPath(); ctx.rect(49, 48, 862, 549); ctx.clip();
+    // A shallow stage of brick façades, lintels and recessed front doors.
+    rect(ctx, 49, 48, 862, 157, '#a27c61');
+    for (let row = 0; row < 10; row++) for (let col = 0; col < 29; col++) {
+      const x = 43 + col * 32 + (row % 2) * 16, y = 52 + row * 15;
+      rect(ctx, x, y, 29, 12, ['#9c725b', '#ac8264', '#a47a60', '#926d58'][(row * 7 + col * 3) % 4], 1);
+    }
+    rect(ctx, 49, 193, 862, 17, '#766652');
+    [101, 409, 744].forEach((x, i) => {
+      rect(ctx, x - 9, 68, 129, 146, '#654f42', 3);
+      rect(ctx, x - 5, 64, 121, 147, '#d0bea0', 2);
+      rect(ctx, x + 2, 73, 107, 136, i === 2 ? '#254e50' : i ? '#465d59' : '#56705a', 2);
+      rect(ctx, x + 14, 85, 82, 61, i === 2 ? '#809b95' : '#aaa988', 2);
+      poly(ctx, [[x + 15, 145], [x + 15, 86], [x + 44, 86], [x + 84, 145]], 'rgba(244,226,173,.20)');
+      rect(ctx, x + 51, 85, 5, 61, '#b2b49a');
+      rect(ctx, x + 14, 160, 81, 32, 'rgba(10,38,33,.28)', 2);
+      ellipse(ctx, x + 91, 157, 3, 3, '#d5b879');
+      rect(ctx, x - 10, 205, 130, 12, '#b9ae8e', 2);
+      text(ctx, ['KITCHEN', 'SITTING ROOM', 'CORNER TABLE'][i], x + 55, 58, i === 2 ? 10 : 9, '#f4e7c4');
+    });
+    windowFrame(ctx, 248, 76, 98, 92, false, false);
+    windowFrame(ctx, 575, 75, 102, 92, false, false);
+    // The café awning produces an unmistakable silhouette and a long shadow.
+    poly(ctx, [[729, 67], [867, 67], [887, 93], [710, 93]], '#bc9c6d');
+    for (let i = 0; i < 7; i++) poly(ctx, [[729 + i * 20, 67], [740 + i * 20, 67], [725 + i * 25, 93], [710 + i * 25, 93]], i % 2 ? '#d2bd90' : '#355b55');
+    rect(ctx, 710, 93, 177, 11, '#254a45', 2);
+    rect(ctx, 49, 211, 862, 386, gradient(ctx, 49, 211, 911, 597, [[0, '#b9b49b'], [.5, '#a4a58f'], [1, '#858f7e']]));
+    for (let row = 0; row < 10; row++) for (let col = 0; col < 12; col++) {
+      const x = 50 + col * 80 + (row % 2) * 40, y = 215 + row * 40;
+      line(ctx, [[x, y], [x + 76, y]], 'rgba(68,79,66,.23)', 2);
+      line(ctx, [[x, y], [x, y + 37]], 'rgba(68,79,66,.23)', 2);
+      line(ctx, [[x + 3, y + 3], [x + 74, y + 3]], 'rgba(233,226,195,.24)', 1);
+    }
+    rect(ctx, 49, 211, 862, 86, gradient(ctx, 49, 211, 49, 297, [[0, 'rgba(24,47,40,.37)'], [1, 'rgba(24,47,40,0)']]));
+    poly(ctx, [[575, 213], [681, 213], [752, 327], [608, 327]], 'rgba(255,229,168,.25)');
+    poly(ctx, [[710, 213], [886, 213], [908, 261], [725, 261]], 'rgba(28,56,48,.18)');
+    rect(ctx, 570, 211, 84, 44, '#56705a', 3);
+    for (let i = 0; i < 3; i++) plant(ctx, 585 + i * 25, 230, .46, i % 2 ? '#d2a479' : null);
+    // The quiet pedestrian route has no traffic or timed crossing.
+    rect(ctx, 49, 568, 862, 29, '#738174');
+    line(ctx, [[49, 565], [910, 565]], '#d5c9a8', 5);
+    for (let x = 50; x < 910; x += 36) line(ctx, [[x, 569], [x + 12, 595]], 'rgba(39,57,47,.20)', 2);
+    rect(ctx, 878, 441, 25, 101, '#3a6150', 3);
+    for (let i = 0; i < 4; i++) line(ctx, [[881, 451 + i * 22], [900, 451 + i * 22]], '#779373', 3);
+    text(ctx, 'GARDEN', 843, 443, 9, '#2e4c3f');
+    plant(ctx, 73, 562, .7, '#d9bd84');
+    if (flags.chapter === 'still') glow(ctx, 537, 363, 340, 'rgba(255,214,139,.16)');
+    ctx.restore();
+  }
+
+  function cafeBackground(ctx, flags) {
+    indoorBase(ctx, 'cafe', flags);
+    // Café wall treatment replaces the domestic back door and sill.
+    rect(ctx, 49, 51, 862, 109, gradient(ctx, 49, 51, 49, 160, [[0, '#284b4d'], [1, '#406361']]));
+    rect(ctx, 49, 153, 862, 13, '#c6a472');
+    windowFrame(ctx, 473, 64, 178, 85, false, false);
+    rect(ctx, 86, 71, 309, 65, '#223f40', 3);
+    text(ctx, 'THE CORNER TABLE', 241, 100, 18, '#efe3ba');
+    text(ctx, 'coffee · cake · a little time', 241, 122, 11, '#c1cdbb');
+    for (let i = 0; i < 4; i++) {
+      rect(ctx, 712 + i * 39, 73, 29, 48, '#b18b59', 2);
+      rect(ctx, 716 + i * 39, 77, 21, 39, ['#d9bf90', '#85a294', '#c69378', '#c8cbb2'][i], 1);
+    }
+    cabinet(ctx, 229, 179, 164, 73, '#4c716a');
+    rect(ctx, 242, 143, 86, 43, '#939d91', 4);
+    rect(ctx, 248, 149, 73, 25, '#c5c9b1', 3);
+    rect(ctx, 254, 153, 29, 11, '#3e5e58', 2);
+    ellipse(ctx, 304, 159, 7, 7, '#7c8e81');
+    line(ctx, [[267, 172], [267, 185]], '#60746a', 4);
+    mug(ctx, 268, 191, '#e0d0a9', .55);
+    rect(ctx, 345, 150, 28, 34, '#4c635b', 4); ellipse(ctx, 359, 150, 14, 5, '#aaa88e');
+    // Window seat. The agreed quieter arrangement is tangible, not a score.
+    castShadow(ctx, 459, 187, 209, 65, 29);
+    rect(ctx, 459, 178, 209, 71, '#284e4e', 8);
+    rect(ctx, 465, 174, 197, 38, '#54776d', 9);
+    rect(ctx, 465, 213, 97, 31, '#668b7b', 5); rect(ctx, 565, 213, 97, 31, '#70927f', 5);
+    materialEdge(ctx, 459, 211, 209, 38, 7);
+    plant(ctx, 817, 541, 1.12, null);
+    // A reading chair and ordinary books keep this a place, not a training set.
+    rect(ctx, 142, 452, 123, 80, '#986f50', 10);
+    rect(ctx, 152, 445, 103, 53, '#bf946a', 9);
+    rect(ctx, 151, 497, 104, 33, '#c7a67b', 5);
+    materialEdge(ctx, 142, 480, 123, 54, 8);
+    rect(ctx, 177, 492, 48, 8, '#577466', 1); rect(ctx, 181, 485, 42, 7, '#d4bc83', 1);
+    // Two pendant pools complement the cooler daylight at the window.
+    [331, 711].forEach(x => {
+      line(ctx, [[x, 48], [x, 96]], '#243c38', 3);
+      poly(ctx, [[x - 13, 96], [x + 13, 96], [x + 27, 118], [x - 27, 118]], '#b49158');
+      ellipse(ctx, x, 118, 27, 5, '#ead39a');
+      glow(ctx, x, 193, 140, 'rgba(249,206,123,.14)');
+    });
+    sideDoor(ctx, 'left', 'STREET');
+    rect(ctx, 421, 570, 122, 27, '#a48a61', 2);
+    if (flags.hearingSpace) {
+      rect(ctx, 378, 283, 67, 31, '#bfb690', 3);
+      text(ctx, 'QUIET', 411, 302, 11, '#355349');
+      plant(ctx, 748, 301, .8, null);
+    }
+  }
+
+  function greenhouseBackground(ctx, flags) {
+    rect(ctx, 0, 0, W, H, '#15362f');
+    rect(ctx, 34, 52, 900, 567, '#102a25', 9);
+    rect(ctx, 49, 49, 862, 548, '#7d9779', 5);
+    ctx.save(); ctx.beginPath(); ctx.rect(49, 49, 862, 549); ctx.clip();
+    // Glazed roof panes establish architectural depth above the room's floor.
+    rect(ctx, 49, 49, 862, 114, gradient(ctx, 49, 49, 49, 163, [[0, '#6e9a8c'], [1, '#c2d2b0']]));
+    for (let i = 0; i < 7; i++) {
+      const x = 55 + i * 128;
+      poly(ctx, [[x, 55], [x + 113, 55], [x + 90, 149], [x + 8, 149]], 'rgba(236,238,199,.17)');
+      line(ctx, [[x, 52], [x + 7, 157]], '#3d6754', 6);
+      line(ctx, [[x + 8, 57], [x + 12, 151]], '#92b096', 2);
+    }
+    rect(ctx, 48, 150, 864, 15, '#3c6350');
+    rect(ctx, 49, 165, 862, 432, '#8e9b7e');
+    // Generous centre aisle remains passable before every adjustment.
+    rect(ctx, 354, 165, 300, 421, '#b3b497');
+    for (let row = 0; row < 10; row++) for (let col = 0; col < 5; col++) {
+      const x = 354 + col * 60, y = 167 + row * 43;
+      rect(ctx, x + 2, y + 2, 56, 39, (row + col) % 2 ? '#c0bda0' : '#b4b298', 2);
+    }
+    for (let i = 0; i < 5; i++) {
+      const x = 149 + i * 151;
+      poly(ctx, [[x, 166], [x + 76, 166], [x + 190, 550], [x + 111, 550]], 'rgba(253,239,174,.18)');
+      line(ctx, [[x + 70, 166], [x + 182, 550]], 'rgba(50,91,64,.16)', 6);
+    }
+    flowerBed(ctx, 100, 177, 244, 84, 'herbs');
+    flowerBed(ctx, 390, 167, 201, 76, 'flowers');
+    flowerBed(ctx, 697, 407, 151, 91, 'lavender');
+    flowerBed(ctx, 109, 472, 174, 75, 'flowers');
+    rect(ctx, 49, 163, 17, 432, '#3c6552');
+    rect(ctx, 894, 163, 17, 432, '#325747');
+    rect(ctx, 49, 585, 862, 13, '#618069');
+    line(ctx, [[78, 182], [78, 561]], '#c4be96', 7);
+    line(ctx, [[78, 182], [78, 561]], '#e2d9af', 3);
+    [233, 357, 499].forEach(y => line(ctx, [[65, y], [78, y]], '#476b51', 5));
+    plant(ctx, 855, 189, .78, '#d9b36e');
+    plant(ctx, 847, 556, .74, null);
+    threshold(ctx, 425, 581, 'GARDEN');
+    if (flags.sightRoute) {
+      [295, 339, 383, 427, 471].forEach(y => rect(ctx, 588, y, 6, 13, '#6e8160', 2));
+    }
+    if (flags.sightPots) {
+      // Not an accessibility filter: the same clear space is present in room view.
+      rect(ctx, 366, 398, 41, 19, 'rgba(245,229,176,.18)', 2);
+    }
+    glow(ctx, 487, 309, 285, 'rgba(253,228,150,.09)');
+    ctx.restore();
   }
 
   function person(ctx, x, y, name, options) {
@@ -434,17 +709,20 @@
       nell: { skin: '#d7ac86', hair: '#d6d3b9', top: '#a27068', bottom: '#777e69' },
       sam: { skin: '#b97e56', hair: '#4e493d', top: '#5a7d7c', bottom: '#696c61' },
       imani: { skin: '#79523b', hair: '#393c32', top: '#c59854', bottom: '#626f5b' },
+      host: { skin: '#c79670', hair: '#51483d', top: '#8c684d', bottom: '#3e5c52' },
       visitor: { skin: '#c59c73', hair: '#5c4d3c', top: '#ead4a3', bottom: '#617567' }
     };
     const c = colours[name] || colours.visitor;
     ctx.save(); ctx.translate(x, y);
-    ellipse(ctx, 3, 5, 19, 7, 'rgba(44,44,31,.18)');
+    poly(ctx, [[-13, 2], [12, 2], [36, 31], [13, 35]], 'rgba(20,37,27,.13)');
+    ellipse(ctx, 3, 5, 19, 7, 'rgba(22,38,30,.27)');
     const stride = opts.walk ? Math.sin(opts.phase * 11) * 4 : 0;
     const bob = opts.walk ? Math.sin(opts.phase * 22) * 1.2 : 0;
     ctx.translate(0, bob);
     rect(ctx, -12, -12 + stride, 10, 17, c.bottom, 3); rect(ctx, 3, -12 - stride, 10, 17, c.bottom, 3);
     rect(ctx, -14, 1 + stride, 12, 6, '#595143', 3); rect(ctx, 3, 1 - stride, 12, 6, '#595143', 3);
     rect(ctx, -16, -43, 33, 36, c.top, [11, 11, 6, 6]);
+    rect(ctx, -15, -40, 31, 32, gradient(ctx, -15, -40, 16, -8, [[0, 'rgba(255,240,194,.13)'], [1, 'rgba(20,37,30,.24)']]), [9, 9, 6, 6]);
     rect(ctx, -21, -35 - stride, 8, 23, c.top, 4); rect(ctx, 14, -35 + stride, 8, 23, c.top, 4);
     ellipse(ctx, -17, -12 - stride, 4, 5, c.skin); ellipse(ctx, 18, -12 + stride, 4, 5, c.skin);
     rect(ctx, -4, -48, 9, 9, c.skin, 2);
@@ -463,6 +741,10 @@
       if (name === 'sam') {
         line(ctx, [[12, -62], [16, -60], [16, -52]], '#bcb29a', 2);
         rect(ctx, -2, -36, 3, 25, '#47706e', 1);
+      } else if (name === 'host') {
+        rect(ctx, -10, -36, 22, 29, '#d1c29d', 2);
+        line(ctx, [[-9, -37], [10, -37]], '#ede0b9', 2);
+        rect(ctx, -5, -23, 12, 8, '#baa982', 1);
       } else {
         rect(ctx, -11, -38, 22, 7, '#e8b978', 3); rect(ctx, 7, -33, 7, 15, '#e8b978', 2);
       }
@@ -481,10 +763,12 @@
     const { x, y, w, h, id } = object;
     if (object.kind === 'person') {
       if (id === 'nell' && flags.grief) return;
-      person(ctx, x + w / 2, y + h / 2, id);
-      const name = id.charAt(0).toUpperCase() + id.slice(1);
-      rect(ctx, x + w / 2 - 29, y - 80, 58, 23, '#f3eace', 9);
-      text(ctx, name, x + w / 2, y - 64, 12, '#4c5e4a');
+      const character = { samcafe: 'sam', imanigreen: 'imani' }[id] || id;
+      person(ctx, x + w / 2, y + h / 2, character);
+      const name = character === 'host' ? 'Café host' : character.charAt(0).toUpperCase() + character.slice(1);
+      const width = character === 'host' ? 78 : 62;
+      rect(ctx, x + w / 2 - width / 2, y - 80, width, 23, '#223f36', 4);
+      text(ctx, name, x + w / 2, y - 64, 12, '#f4e6bd');
       return;
     }
     if (id === 'cake') {
@@ -503,6 +787,13 @@
         if (flags.cake || flags.teaReady) { poly(ctx, [[x + 88, y - 13], [x + 115, y - 17], [x + 116, y + 7], [x + 91, y + 11]], '#d4b36f'); line(ctx, [[x + 88, y - 13], [x + 116, y - 17]], '#bb9b5c', 2); }
       }
       rect(ctx, x + 142, y - 1, 26, 26, '#e9dfc1', 2); line(ctx, [[x + 147, y + 5], [x + 162, y + 5]], '#c0b18a', 1);
+      materialEdge(ctx, x + 8, y + 41, w - 16, 39, 9);
+      if (flags.memoryRecipe) {
+        for (let i = 0; i < 3; i++) {
+          rect(ctx, x + 6 + i * 29, y + 12, 24, 19, '#f8edc7', 2);
+          text(ctx, String(i + 1), x + 18 + i * 29, y + 26, 12, '#355849');
+        }
+      }
     } else if (id === 'mugs') {
       cabinet(ctx, x, y, w, h);
       if (!flags.grief && !flags.mugs && !flags.teaReady) {
@@ -523,7 +814,7 @@
       plant(ctx, x + 29, y + 9, .64, '#d59c87'); plant(ctx, x + 73, y + 9, .75, '#e3bf6e'); plant(ctx, x + 118, y + 9, .61, '#b2a0b6');
       rect(ctx, x + 23, y + 43, 96, 19, '#887b53', 2); rect(ctx, x + 28, y + 37, 87, 12, '#778b5b', 2);
       if (flags.flowers && !flags.grief) { rect(ctx, x + 98, y + 24, 23, 17, '#e4d5a7', 2); text(ctx, '✓', x + 110, y + 37, 13, '#596f4b'); }
-    } else if (id === 'bench') {
+    } else if (id === 'bench' || id === 'streetbench') {
       shadow(ctx, x, y, w, h);
       [[x + 15, y + 30], [x + w - 23, y + 30]].forEach(p => rect(ctx, p[0], p[1], 8, 32, '#69744e', 2));
       rect(ctx, x + 4, y - 29, 8, 70, '#6c7853', 2); rect(ctx, x + w - 12, y - 29, 8, 70, '#6c7853', 2);
@@ -531,6 +822,7 @@
       for (let i = 0; i < 3; i++) rect(ctx, x - 3, y + 8 + i * 10, w + 6, 8, '#b7a271', 2);
       line(ctx, [[x - 4, y], [x + 24, y]], '#707a52', 5); line(ctx, [[x + w - 24, y], [x + w + 4, y]], '#707a52', 5);
       rect(ctx, x + 52, y + 4, 50, 24, '#d9bd8a', 5); line(ctx, [[x + 59, y + 8], [x + 96, y + 23]], '#bba16c', 2);
+      materialEdge(ctx, x - 3, y + 8, w + 6, 29, 5);
     } else if (id === 'table') {
       shadow(ctx, x, y, w, h); rect(ctx, x + 76, y + 23, 22, 63, '#8a6847', 7);
       ellipse(ctx, x + w / 2, y + 41, w / 2, 45, '#96714c'); ellipse(ctx, x + w / 2, y + 32, w / 2, 43, '#c29b6b');
@@ -556,6 +848,87 @@
       ellipse(ctx, x + 37, y - 8, 25, 14, '#41483c'); ellipse(ctx, x + 37, y - 8, 19, 10, '#515648'); ellipse(ctx, x + 37, y - 8, 9, 5, '#c09261'); ellipse(ctx, x + 37, y - 8, 2, 2, '#d7d1a9');
       line(ctx, [[x + 72, y - 20], [x + 70, y - 1], [x + 56, y + 3]], '#6d7160', 3);
       for (let i = 0; i < 5; i++) rect(ctx, x + 13 + i * 12, y + 31, 8, 32, ['#78917d', '#c09968', '#b67c62', '#e0c18b', '#758e8d'][i], 1);
+    } else if (id === 'notice' || id === 'noticeboard') {
+      castShadow(ctx, x, y, w, h, 48);
+      rect(ctx, x + 9, y + 33, 9, h - 24, '#5c654a', 2); rect(ctx, x + w - 18, y + 33, 9, h - 24, '#5c654a', 2);
+      rect(ctx, x, y - 41, w, h + 13, '#6e654a', 4);
+      rect(ctx, x + 5, y - 36, w - 10, h + 3, '#aa8c5a', 2);
+      const improved = id === 'noticeboard' && flags.hearingNotice;
+      if (improved) {
+        rect(ctx, x + 11, y - 29, w - 22, 50, '#f1e9c7', 2);
+        text(ctx, 'SATURDAY', x + w / 2, y - 11, 12, '#2e5048');
+        text(ctx, 'AT TWO', x + w / 2, y + 7, 10, '#2e5048');
+      } else {
+        [[10, -29, 34, 42], [48, -24, 38, 39], [19, 7, 40, 20]].forEach((p, i) => {
+          rect(ctx, x + p[0], y + p[1], p[2], p[3], ['#e6d5a8', '#b8c4a3', '#d4b280'][i], 1);
+          for (let j = 0; j < 3; j++) line(ctx, [[x + p[0] + 5, y + p[1] + 9 + j * 6], [x + p[0] + p[2] - 5, y + p[1] + 9 + j * 6]], '#8e8a69', 1);
+        });
+      }
+      materialEdge(ctx, x, y - 41, w, h + 13, 6);
+    } else if (id === 'planter') {
+      flowerBed(ctx, x, y, w, h, 'flowers');
+      materialEdge(ctx, x - 3, y + h - 17, w + 6, 30, 6);
+    } else if (id === 'gate') {
+      castShadow(ctx, x, y, w, h, 36);
+      rect(ctx, x - 3, y - 31, 10, h + 36, '#3f5c48', 2);
+      rect(ctx, x + w - 7, y - 31, 10, h + 36, '#3f5c48', 2);
+      for (let i = 0; i < 5; i++) rect(ctx, x + 7 + i * 11, y - 26, 8, h + 20, '#78916b', 2);
+      line(ctx, [[x + 8, y + 38], [x + w - 10, y - 15]], '#587650', 6);
+      rect(ctx, x + 9, y + 9, w - 18, 5, '#4e6c4c', 1);
+      ellipse(ctx, x + w - 14, y + 5, 3, 3, '#dbbd81');
+    } else if (id === 'menu') {
+      cabinet(ctx, x, y, w, h, '#4c716a');
+      const improved = flags.hearingMenu;
+      rect(ctx, x + 15, y - 41, w - 29, 52, improved ? '#eee6c4' : '#274744', 3);
+      text(ctx, 'MENU', x + w / 2, y - 22, 12, improved ? '#25493f' : '#d6c8a4');
+      for (let i = 0; i < 3; i++) line(ctx, [[x + 25, y - 11 + i * 7], [x + w - 25, y - 11 + i * 7]], improved ? '#4a6655' : '#a2ac91', improved ? 2 : 1);
+      if (improved) { rect(ctx, x + 4, y + 11, 47, 18, '#f5edce', 2); text(ctx, 'COPY', x + 28, y + 24, 9, '#2e5545'); }
+    } else if (id === 'cafetable') {
+      shadow(ctx, x, y, w, h);
+      rect(ctx, x + w / 2 - 10, y + 17, 20, h - 13, '#3b5144', 5);
+      ellipse(ctx, x + w / 2, y + h - 10, 43, 12, '#354b3e');
+      ellipse(ctx, x + w / 2, y + 32, w / 2, 43, '#826344');
+      ellipse(ctx, x + w / 2, y + 23, w / 2, 42, gradient(ctx, x, y - 19, x, y + 65, [[0, '#ccb181'], [1, '#a78558']]));
+      ellipse(ctx, x + w / 2, y + 19, w / 2 - 7, 35, '#c4a575');
+      for (let i = 0; i < 3; i++) line(ctx, [[x + 34, y + 5 + i * 13], [x + w - 34, y + 5 + i * 13]], 'rgba(104,72,36,.13)', 1);
+      mug(ctx, x + 43, y + 16, '#e4d2a8', .85);
+      mug(ctx, x + 122, y + 37, '#7d9b87', .85);
+      rect(ctx, x + 77, y - 12, 23, 32, '#54776b', 5);
+      plant(ctx, x + 88, y + 7, .35, '#d4b06d');
+      if (flags.hearingSpace) {
+        rect(ctx, x + 11, y + 34, 29, 22, '#efe5c3', 2);
+        text(ctx, '↔', x + 25, y + 49, 17, '#365b4c');
+      }
+    } else if (id === 'pots') {
+      castShadow(ctx, x, y, w, h, 23);
+      [[17, 12, .8], [46, 29, .7], [18, 49, .55]].forEach((p, i) => {
+        const px = x + p[0], py = y + p[1], s = p[2];
+        poly(ctx, [[px - 18 * s, py - 23 * s], [px + 18 * s, py - 23 * s], [px + 13 * s, py + 6 * s], [px - 12 * s, py + 6 * s]], '#b27650');
+        ellipse(ctx, px, py - 23 * s, 19 * s, 7 * s, '#cb9466');
+        ellipse(ctx, px, py - 23 * s, 14 * s, 4 * s, '#5b5940');
+        if (flags.sightPots && i === 0) plant(ctx, px, py - 4, .35, null);
+      });
+    } else if (id === 'route') {
+      shadow(ctx, x, y, w, h);
+      rect(ctx, x + 7, y + 7, 8, h - 3, '#55734f', 2); rect(ctx, x + w - 15, y + 7, 8, h - 3, '#55734f', 2);
+      rect(ctx, x - 4, y - 23, w + 8, 47, '#a18f60', 3);
+      rect(ctx, x + 4, y - 18, w - 8, 35, '#e4dab3', 2);
+      line(ctx, [[x + 15, y + 6], [x + 44, y + 6], [x + 44, y - 7], [x + 94, y - 7], [x + 94, y + 6]], '#4e7558', 4);
+      [15, 94].forEach(dx => ellipse(ctx, x + dx, y + 6, 5, 5, '#7d965e'));
+      materialEdge(ctx, x - 4, y - 23, w + 8, 47, 5);
+    } else if (id === 'seeds') {
+      cabinet(ctx, x, y, w, h, '#54764f');
+      rect(ctx, x + 9, y - 23, w - 18, 41, '#937344', 3);
+      for (let i = 0; i < 4; i++) {
+        const sx = x + 17 + i * 27;
+        rect(ctx, sx, y - 32, 22, 36, ['#d6bf8d', '#c7c5a1', '#d6ad7d', '#c1c895'][i], 2);
+        ellipse(ctx, sx + 11, y - 19, 6, 7, ['#94834c', '#63905c', '#c58c5f', '#78936b'][i]);
+        if (flags.sightLabels) {
+          rect(ctx, sx - 1, y + 9, 24, 12, '#f4edcd', 1);
+          text(ctx, ['B', 'R', 'S', 'T'][i], sx + 11, y + 19, 10, '#2c513b');
+          ellipse(ctx, sx + 4, y + 14, 1, 1, '#2c513b');
+        }
+      }
     }
   }
 
@@ -563,6 +936,43 @@
     const nx = clamp(p.x, o.x, o.x + o.w);
     const ny = clamp(p.y, o.y, o.y + o.h);
     return Math.hypot(p.x - nx, p.y - ny);
+  }
+
+  function objectsFor(roomId, state) {
+    const flags = state || {};
+    const room = rooms[roomId];
+    if (!room) return [];
+    return room.objects.filter(o => !(flags.grief && !flags.griefSkipped && o.id === 'nell')).map(o => {
+      // Agreed changes alter the world, but never obstruct the player's route.
+      if (o.id === 'pots' && flags.sightPots) return { ...o, x: 252, label: 'The pots, back in their place' };
+      if (o.id === 'seeds' && flags.sightLabels) return { ...o, label: 'The clear seed labels' };
+      if (o.id === 'menu' && flags.hearingMenu) return { ...o, label: 'The readable menu copy' };
+      if (o.id === 'noticeboard' && flags.hearingNotice) return { ...o, label: 'The written gathering details' };
+      if (o.id === 'cake' && flags.memoryRecipe) return { ...o, label: 'The recipe, one step at a time' };
+      return { ...o };
+    });
+  }
+
+  function foreground(ctx, roomId) {
+    // Architectural cutaway edges and plant silhouettes frame, never veil,
+    // the playable floor. Static framing remains identical in reduced motion.
+    if (roomId === 'garden' || roomId === 'greenhouse') {
+      [[29, 591, 1], [935, 608, -1]].forEach(p => {
+        ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(p[2], 1);
+        line(ctx, [[-14, 40], [2, -20], [9, -53]], '#1a4031', 7);
+        [[-9, -3, -.8], [18, -24, .6], [5, -49, -.4], [30, 0, .9]].forEach(leaf => {
+          ctx.save(); ctx.translate(leaf[0], leaf[1]); ctx.rotate(leaf[2]); ellipse(ctx, 0, 0, 12, 28, '#244c36'); ctx.restore();
+        });
+        ctx.restore();
+      });
+    } else {
+      rect(ctx, 35, 600, 382, 14, '#50634f', 2);
+      rect(ctx, 548, 600, 378, 14, '#50634f', 2);
+      line(ctx, [[39, 600], [413, 600]], '#a7b18a', 2);
+      line(ctx, [[552, 600], [920, 600]], '#a7b18a', 2);
+    }
+    rect(ctx, 0, 0, 43, H, gradient(ctx, 0, 0, 43, 0, [[0, 'rgba(5,24,22,.35)'], [1, 'rgba(5,24,22,0)']]));
+    rect(ctx, 917, 0, 43, H, gradient(ctx, 917, 0, 960, 0, [[0, 'rgba(5,24,22,0)'], [1, 'rgba(5,24,22,.35)']]));
   }
 
   function create(canvas, callbacks) {
@@ -589,12 +999,13 @@
 
     function allTargets() {
       const room = rooms[roomId];
-      return room.objects.filter(o => !(flags.grief && o.id === 'nell')).concat(room.exits.map(e => ({ ...e, id: 'exit:' + e.to })));
+      const exits = room.exits.filter(e => !Array.isArray(flags.availableRooms) || flags.availableRooms.includes(e.to));
+      return objectsFor(roomId, flags).concat(exits.map(e => ({ ...e, id: 'exit:' + e.to })));
     }
     function notifyTarget() {
       const ordered = allTargets().map(o => ({ object: o, distance: pointDistance(player, o) })).filter(o => o.distance <= 87).sort((a, b) => a.distance - b.distance);
       const nearest = ordered.length ? ordered[0].object : null;
-      if ((nearest && nearest.id) !== (target && target.id)) {
+      if ((nearest && nearest.id) !== (target && target.id) || (nearest && nearest.label) !== (target && target.label)) {
         target = nearest;
         dirty = true;
         if (typeof cb.onTarget === 'function') cb.onTarget(target ? { id: target.id, label: target.label } : null);
@@ -605,7 +1016,7 @@
       const b = room.bounds;
       const r = 13;
       if (x < b.x + r || x > b.x + b.w - r || y < b.y + r || y > b.y + b.h - r) return true;
-      return room.obstacles.concat(room.objects.filter(o => o.solid && !(o.id === 'nell' && flags.grief))).some(o => x + r > o.x && x - r < o.x + o.w && y + r > o.y && y - r < o.y + o.h);
+      return room.obstacles.concat(objectsFor(roomId, flags).filter(o => o.solid)).some(o => x + r > o.x && x - r < o.x + o.w && y + r > o.y && y - r < o.y + o.h);
     }
     function move(dx, dy) {
       let changed = false;
@@ -625,7 +1036,10 @@
       bg.clearRect(0, 0, W, H);
       if (roomId === 'kitchen') kitchenBackground(bg, flags);
       else if (roomId === 'garden') gardenBackground(bg, flags);
-      else sittingBackground(bg, flags);
+      else if (roomId === 'sitting') sittingBackground(bg, flags);
+      else if (roomId === 'street') streetBackground(bg, flags);
+      else if (roomId === 'cafe') cafeBackground(bg, flags);
+      else greenhouseBackground(bg, flags);
       dirty = true;
     }
     function resize() {
@@ -640,10 +1054,11 @@
       ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(background, 0, 0);
-      const objects = rooms[roomId].objects.filter(o => !(flags.grief && o.id === 'nell'));
+      const objects = objectsFor(roomId, flags);
       const layers = objects.map(o => ({ y: o.y + o.h, draw: () => drawObject(ctx, o, flags) }));
       layers.push({ y: player.y, draw: () => person(ctx, player.x, player.y, 'visitor', { walk: walking && !reduced, phase, facing }) });
       layers.sort((a, b) => a.y - b.y).forEach(l => l.draw());
+      foreground(ctx, roomId);
       if (target) {
         const tx = target.x + target.w / 2;
         const ty = target.y + target.h + 10;
@@ -713,6 +1128,7 @@
       },
       setFlags(nextFlags) {
         flags = { ...(nextFlags || {}) };
+        if (flags.griefSkipped) flags.grief = false;
         if (blocked(player.x, player.y)) player = { ...rooms[roomId].spawn };
         rebuild(); notifyTarget();
       },
@@ -739,5 +1155,5 @@
     };
   }
 
-  window.SHWorld = { rooms, create };
+  window.SHWorld = { rooms, create, objectsFor };
 }());

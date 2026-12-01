@@ -1,7 +1,10 @@
 /* Still Here — cache only this game's shell. Bump CACHE for every runtime release. */
-const CACHE = 'stillhere-sunday-v3';
-const SHELL = ['./', 'index.html', 'css/game.css', 'js/world.js', 'js/story.js',
-  'js/soundscape.js', 'js/game.js', 'manifest.webmanifest', 'icons/icon.svg',
+const CACHE = 'stillhere-presence-v6';
+const SHELL = ['./', 'index.html', 'book.html', 'css/presence.css', 'js/presence-world.js', 'js/presence-story.js', 'js/presence.js', 'css/game.css', 'css/experience.css', 'css/immersive.css', 'css/perspective.css', 'js/world.js', 'js/story.js', 'js/campaign.js', 'js/perspective.js',
+  'js/soundscape.js', 'js/game.js', 'product.html', 'css/product.css', 'js/product.js',
+  'assets/cinematic/garden.png', 'assets/cinematic/book.png', 'assets/cinematic/kitchen.png', 'assets/cinematic/cafe.png', 'assets/cinematic/greenhouse.png', 'PRD.md', 'CONTEXT.md',
+  'docs/product-design.md', 'docs/journeys.md', 'docs/story.md', 'docs/player-guide.md', 'docs/research.md', 'docs/art-direction.md',
+  'manifest.webmanifest', 'icons/icon.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 const ROOT = new URL('./', self.location.href);
 const SHELL_URLS = new Set(SHELL.map(path => new URL(path, ROOT).href));

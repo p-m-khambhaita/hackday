@@ -1,40 +1,46 @@
-# Still Here
+# Still Here — The quiet between visits
 
-An explorable Sunday about making room for each other, noticing ordinary joys and living with loss.
+Six small first-person stories about memory, loneliness, access and the ordinary things that connect us.
 
-[Play Still Here](https://p-m-khambhaita.github.io/hackday/)
+[Play Still Here](https://p-m-khambhaita.github.io/hackday/) · [Story, player guide and product design](https://p-m-khambhaita.github.io/hackday/product.html)
 
-This is **Milestone A: the first playable Sunday**, a prototype of the larger game described in the [PRD](PRD.md). Visit Nell’s kitchen, garden and sitting room; finish a cake, meet her neighbours and help everyone take part in a conversation. A separate, optional glimpse of a later Sunday explores grief through a familiar mug, company and quiet.
+Play as Nell, Sam, Imani, or Nell’s adult child. Walk through a familiar room, handle a small task and make choices that change the objects around you. These are particular fictional lives: quiet days and infrequent visits matter as much as the moments when someone is there.
 
-- Walk with WASD or arrows and interact with E; movement and interaction keys can be remapped. Phone controls offer a Game Boy-style direction pad, action buttons, adjustable layout and tap-to-step.
-- Switch to room view to reach the same people, objects, dialogue and discoveries through ordinary buttons. Both modes share progress and direct room navigation.
-- Adjust text, contrast, spacing and motion. Sound is off by default, with calm, immersive and custom mixes available. All story information is text; there are no sensory-distortion effects, scores or timed challenges.
-- Keep a local journal, choose an optional takeaway, print the plan and find public support resources. Saves stay in this browser; there are no accounts, analytics or private reflections to submit.
+## The experience
 
-All characters and events are fictional. This is a reflection game, not medical, legal or financial advice. Play time has not been validated. The full chapters, lived-experience review and formal assistive-technology testing remain planned; the prototype does not establish improved empathy or grief outcomes.
+- A viewport-filling first-person world with perspective geometry, furniture, window light, cast shadows and interactive objects. Desktop has no scrolling game page; phone play divides the display between the world and a dedicated control deck.
+- A map of six unlocked tales in three acts. Every tale identifies its character, place and time. Death and grief require separate consent.
+- Cinematic act/tale openings, mid-scene beats and endings with original artwork, manual pacing, captions, previous/skip controls and reduced motion.
+- Small playable tasks with choices, interruptions and visible consequences. No reflex tests, memory quizzes, forced sensory filters or empathy score.
+- WASD/arrows to move, Q/E to turn and Space to interact while the scene has focus. Phone directional controls, turn buttons, A to interact and B for the map.
+- Equivalent **Objects** controls for every story action, a **Guide me** route to the next object, current objectives, help, contrast/text/motion settings and opt-in sound.
+- Local progress, a notebook, a printable plan and public support links. No account, telemetry, private reflections or backend.
+
+This is a **playable review edition**, not a claim to reproduce a disability or provide grief treatment. Disabled and bereaved contributor review, assistive-technology evaluation, physical-device testing and impact evaluation remain required. Playing time and emotional/behavioural outcomes are not established.
 
 ## Run and test
 
-No build step, package installation or runtime CDN dependencies. Serve the repository with:
+No build step, package installation or runtime CDN dependencies.
 
 ```sh
 python3 -m http.server 8123
 ```
 
-Open [the local game](http://localhost:8123). Relative paths support GitHub Pages at `/hackday/`. The service worker caches the current game shell after a successful online visit; external support pages require a connection. Browser installation support varies.
-
-Run the zero-dependency Node checks with:
+Open [the local game](http://localhost:8123). Relative paths support GitHub Pages at `/hackday/`. After an online visit, the service worker caches the game, artwork and product documentation. External support pages require a connection.
 
 ```sh
 node --test tests/*.test.cjs
 ```
 
-The checks cover world navigation, story data and audio lifecycle. Browser and accessibility QA are also required; see [AGENTS.md](AGENTS.md).
+## Documentation
 
-## Project notes
+- [PRD](PRD.md): purpose, revised story structure, fullscreen interaction and release criteria.
+- [Player guide](docs/player-guide.md): controls, map, help and troubleshooting.
+- [Story bible](docs/story.md): characters, acts, tales and marked spoilers.
+- [Intended journeys](docs/journeys.md): first visit, returning, object controls, grief and support.
+- [Product design](docs/product-design.md): interface, narrative and design rationale.
+- [Research](docs/research.md): sources and limitations.
+- [Art direction](docs/art-direction.md): original generated assets and provenance.
+- [Technical context](CONTEXT.md): current files, state and remaining work.
 
-- [PRD.md](PRD.md): purpose, evidence, milestones and release criteria.
-- [CONTEXT.md](CONTEXT.md): current architecture, storage and known limits.
-- [docs/research.md](docs/research.md): sources and research limitations.
-
-Legacy v1 scripts, styles and `vr.html` remain as reference files. The current game does not load or cache them.
+The earlier companion-led Sunday-book prototype is retained at `book.html` with its own save data and regression tests. It is not the primary game. Older `js/app.js`, `js/fx.js`, `js/audio.js`, `css/style.css` and `vr.html` are unlinked references.

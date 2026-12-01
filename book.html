@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172d2b">
+<meta name="description" content="An interactive Sunday with Nell and her neighbours. Explore, share a little time, and make room for each other.">
+<title>Still Here — The Sunday book</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/experience.css">
+<link rel="stylesheet" href="css/immersive.css">
+<link rel="stylesheet" href="css/perspective.css">
+<script src="js/world.js" defer></script>
+<script src="js/story.js" defer></script>
+<script src="js/campaign.js" defer></script>
+<script src="js/soundscape.js" defer></script>
+<script src="js/perspective.js" defer></script>
+<script src="js/game.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#room-title">Skip to the game</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Still Here home"><span>Still Here<span class="brand-sub">The Sunday book</span></span></a>
+  <nav class="top-actions" aria-label="Game controls">
+    <button id="contents-button" type="button">Contents</button>
+    <button id="sound-button" type="button" aria-label="Sound settings"><span aria-hidden="true">♫</span> <span id="sound-label">Sound off</span></button>
+    <button id="journal-button" type="button">Journal <span id="journal-count" class="count">0</span></button>
+    <button id="settings-button" type="button">Settings</button>
+    <button id="help-button" type="button">Help</button>
+    <button id="pause-button" type="button" aria-pressed="false">Pause</button>
+  </nav>
+</header>
+<main id="main">
+  <div class="chapter-bar">
+    <div><p class="eyebrow" id="chapter-label">The first Sunday</p><h1 id="room-title" tabindex="-1">Nell’s kitchen</h1></div>
+    <button id="return-sunday" type="button" hidden>Leave this tale</button>
+    <div class="view-switch" role="group" aria-label="How to explore">
+      <button id="world-view-button" type="button" aria-pressed="true">Walk around</button>
+      <button id="room-view-button" type="button" aria-pressed="false">Room view</button>
+    </div>
+  </div>
+  <div class="story-context"><p id="journey-context">You are Nell’s adult child. Together, you’re making a Sunday book for your daughter Ruby.</p><button type="button" class="help-dot" data-help="journey-tip" aria-expanded="false" aria-controls="journey-tip" aria-label="Help with the story">?</button><p id="journey-tip" class="help-tip" role="tooltip" hidden>Each tale is another visit. The act and tale heading tells you where you are in the story. Open Contents to revisit, skip a topic or replay its opening.</p></div>
+  <div class="game-layout">
+    <section class="world-card" aria-label="Explore the world">
+      <div class="scene-guide"><div><p class="eyebrow" id="guide-kicker">Your next moment</p><p id="guide-objective">Explore Nell’s kitchen</p><p id="guide-location" class="subtle"></p></div><div class="scene-guide-actions"><button id="guide-go" type="button">Show me where</button><button id="perspective-launch" type="button" class="primary" hidden>A moment as Nell</button></div></div>
+      <div id="world-surface" tabindex="0" role="group" aria-label="Walking controls" aria-describedby="movement-help">
+        <canvas id="world-canvas" width="960" height="640" aria-hidden="true"></canvas>
+        <div id="world-markers" class="world-markers" role="group" aria-label="Choose a person or object directly"></div>
+        <div class="scene-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="world-caption" aria-hidden="true"><span class="sun-symbol">☀</span><span id="scene-caption">An ordinary Sunday. A little room for everyone.</span></div>
+        <div class="world-prompt" id="world-prompt" aria-hidden="true"><kbd>E</kbd><span>Walk up to someone or something</span></div>
+        <div class="pause-cover" id="pause-cover" hidden><span>Take your time.</span><button id="resume-pause" type="button">Carry on</button></div>
+      </div>
+      <div id="room-view" class="room-view" hidden>
+        <p class="eyebrow">Explore at your own pace</p>
+        <p id="room-description"></p>
+        <div class="help-wrap"><h2>People and things</h2><button type="button" class="help-dot" data-help="room-tip" aria-expanded="false" aria-controls="room-tip" aria-label="Help with room view">?</button><p id="room-tip" class="help-tip" role="tooltip" hidden>Every person and object is a button here. Choose one to start a conversation or explore. This is the full story, without needing walking controls.</p></div>
+        <div id="room-items" class="room-items"></div>
+        <p class="room-view-note">The same story, choices and discoveries. Choose anything to interact.</p>
+      </div>
+      <div class="world-bottom">
+        <p id="movement-help"><span class="key-hint"><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd> Move</span><span><kbd id="interact-key-hint">E</kbd> Interact</span><span><kbd>Esc</kbd> Pause</span></p>
+        <div class="world-tools"><button id="markers-toggle" type="button" aria-pressed="true">Interaction markers on</button><button id="focus-world" class="text-button" type="button">Enter walking controls</button></div>
+      </div>
+      <div class="touch-controls" id="touch-controls" aria-label="Touch movement controls">
+        <div class="dpad" role="group" aria-label="Move one step or hold to walk">
+          <button data-direction="up" class="up" type="button" aria-label="Move up">▲</button>
+          <button data-direction="left" class="left" type="button" aria-label="Move left">◀</button>
+          <span class="pad-centre" aria-hidden="true">✳</span>
+          <button data-direction="right" class="right" type="button" aria-label="Move right">▶</button>
+          <button data-direction="down" class="down" type="button" aria-label="Move down">▼</button>
+        </div>
+        <div class="touch-actions"><button id="touch-interact" type="button"><strong>A</strong><span>Interact</span></button><button id="touch-journal" type="button"><strong>B</strong><span>Journal</span></button></div>
+      </div>
+      <nav class="room-nav" aria-label="Go directly to a room">
+        <button type="button" data-room="kitchen" aria-current="location"><span aria-hidden="true">⌂</span> Kitchen</button>
+        <button type="button" data-room="garden"><span aria-hidden="true">❀</span> Garden</button>
+        <button type="button" data-room="sitting"><span aria-hidden="true">☕</span> Sitting room</button>
+        <button type="button" data-room="street">The lane</button>
+        <button type="button" data-room="cafe">Café</button>
+        <button type="button" data-room="greenhouse">Greenhouse</button>
+      </nav>
+    </section>
+    <aside class="day-panel">
+      <div class="invitation"><p class="eyebrow" id="invitation-kicker">You’re invited</p><h2 id="invitation-title">A place at<br>the table.</h2><p id="invitation-body">Nell’s putting the kettle on. There’s cake to finish, flowers to pick, and a few people worth getting to know.</p><span class="handwritten" aria-hidden="true">Come as you are.</span></div>
+      <div class="preparations" id="preparations"><h3>This tale</h3><ul id="task-list"></ul><p class="subtle" id="task-hint">There’s no hurry. Explore in any order.</p><button id="hint-button" type="button" class="text-button">What do I do next?</button><p id="hint-text" role="status" hidden></p><button id="hint-go" type="button" hidden>Go to the next place</button></div>
+      <div id="nearby-box" class="nearby-box"><p class="eyebrow">Nearby</p><button id="nearby-button" type="button" disabled>Walk closer to explore</button></div>
+      <div id="ending-card" class="ending-card" hidden><p class="eyebrow">A page for the book</p><h3 id="ending-title">A moment to keep.</h3><p id="ending-body">You can stay a little longer, or turn the page.</p><button id="next-chapter" class="primary" type="button">Continue the story</button><button id="ending-journal" type="button">Open your journal</button><button id="grief-preview-button" class="text-button" type="button" hidden>Visit the grief tale</button></div>
+      <div class="field-note"><span aria-hidden="true">✧</span><p id="field-note">You don’t need the perfect words.<br>Start by being here.</p></div>
+    </aside>
+  </div>
+  <footer class="game-footer"><span id="save-status" role="status">Progress stays on this device</span><div><button id="content-button" type="button">Content note</button><button id="plan-button" type="button">Skip to the plan</button><button id="support-button" type="button">Support</button><a href="product.html">Story guide &amp; design</a><button id="exit-button" type="button">Save and leave</button></div></footer>
+</main>
+<noscript><p class="noscript">This game needs JavaScript for movement and choices. You can still find support at <a href="https://www.cruse.org.uk/" target="_blank" rel="noopener">Cruse</a>, <a href="https://rnid.org.uk/" target="_blank" rel="noopener">RNID</a> and <a href="https://www.rnib.org.uk/" target="_blank" rel="noopener">RNIB</a>.</p></noscript>
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="welcome-dialog" aria-labelledby="welcome-title" class="welcome-dialog">
+ <div class="welcome-art" aria-hidden="true"></div>
+ <div class="dialog-inner"><p class="eyebrow">An interactive story in three acts</p><h2 id="welcome-title">Still Here</h2><p class="welcome-deck">Some things only become precious<br>when we learn to notice them.</p><p>You are Nell’s adult child. She wants to make a Sunday book for your daughter Ruby—recipes, jokes, and the little things that make a place feel like home. Come back across six tales. Learn how to make room for each other.</p><div class="content-note"><strong>Before you begin</strong><p>Fictional experiences of hearing loss, blindness and dementia. Death and grief appear only in an optional tale, with a separate warning. No score, timers or required emotional response.</p></div><div class="welcome-actions"><button id="begin-button" class="primary" type="button">Begin the story</button><button id="begin-room-button" type="button">Begin in room view</button></div><div class="welcome-secondary"><button id="welcome-contents" type="button">Contents &amp; shorter visit</button><button id="welcome-settings" type="button">Access settings</button><button id="welcome-plan" type="button">Go straight to support</button><a href="product.html#player-guide">Story &amp; player guide</a></div><p class="welcome-meta">Six tales · Your pace · Saved on this device</p></div>
+</dialog>
+<dialog id="contents-dialog" aria-labelledby="contents-title" class="contents-dialog"><div class="dialog-inner"><div class="dialog-top"><div><p class="eyebrow">The Sunday book</p><h2 id="contents-title" tabindex="-1">Contents</h2></div><button data-close-dialog type="button" class="close-button" aria-label="Close contents">×</button></div><p>Each tale is another visit. Continue in order, revisit a page, or leave out a topic. Nothing is locked.</p><div class="route-options"><button id="full-route" type="button">Follow all six tales</button><button id="short-route" type="button">Take a shorter visit</button><button id="replay-opening" type="button">Replay this tale’s opening</button></div><p id="route-status" role="status"></p><div id="chapter-list"></div><button id="skip-chapter" type="button">Skip this tale with a short bridge</button><p class="subtle">A shorter visit follows the first tale and the final reflection. Duration depends on your pace; there are no timed scenes.</p><a href="product.html#player-guide">Read the full player guide</a></div></dialog>
+<dialog id="cinema-dialog" aria-labelledby="cinema-title" class="cinema-dialog"><div class="cinema-image" aria-hidden="true"></div><div class="cinema-top"><span id="cinema-act"></span><button id="cinema-skip" type="button">Skip opening</button></div><div class="cinema-content"><p id="cinema-count" class="eyebrow"></p><h2 id="cinema-title" tabindex="-1"></h2><p id="cinema-text"></p><details><summary>Visual description</summary><p id="cinema-description"></p></details><div class="cinema-controls"><button id="cinema-back" type="button">Previous</button><button id="cinema-next" type="button" class="primary">Continue</button><button id="cinema-pause" type="button" aria-pressed="false">Pause motion</button></div><div class="cinema-links"><button id="cinema-note" type="button">Content note</button><button id="cinema-plan" type="button">Skip to the plan</button><button id="cinema-settings" type="button">Access settings</button></div><p class="subtle">Advance when you’re ready. Nothing moves the story on without you.</p></div></dialog>
+<dialog id="bridge-dialog" aria-labelledby="bridge-title"><div class="dialog-inner"><p class="eyebrow">A page between visits</p><h2 id="bridge-title" tabindex="-1">The story continues</h2><p id="bridge-text"></p><button id="bridge-continue" class="primary" type="button">Continue</button><button data-close-dialog type="button">Stay here</button></div></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-inner"><div class="dialog-top"><div><p class="eyebrow">A hand when you need one</p><h2 id="help-title" tabindex="-1">Your guide</h2></div><button data-close-dialog type="button" class="close-button" aria-label="Close help">×</button></div><p><strong>Who you are.</strong> Nell is your mum. Ruby is your daughter. Sam and Imani are Nell’s friends. You’re helping them make a Sunday book, with room for everyone’s contribution.</p><section><h3 id="help-tale"></h3><p id="help-goal"></p><p id="help-next"></p><button id="help-next-place" type="button">Take me to the next place</button></section><details open><summary>Moving and interacting</summary><p>Choose Walk around, then Enter walking controls. Use the movement keys shown below the world, and your interaction key near an object. On a phone, use the direction pad and A. Tab leaves walking controls. Room view gives you the same story through buttons, without movement.</p></details><details><summary>Finding your place</summary><p>The sidebar shows this tale’s invitations. Use What do I do next? for a hint and a direct route. Room links move you immediately. Contents shows all six tales, where you are, and which you have visited or skipped.</p></details><details><summary>Choices, saves and returning</summary><p>There is no correct emotion or empathy score. Conversations can be left and retried. Choices and access settings save on this device; clearing site data removes them. The journal collects predefined story memories, never private writing. Revisit any tale from Contents. Save and leave returns to the title screen.</p></details><details><summary>Cutscenes and sensitive content</summary><p>Openings advance only when you choose Continue. Skip opening provides a short context bridge. Reduced motion keeps the artwork still. Replay openings from Contents. The grief tale always asks before entering; Skip this tale keeps the ending available.</p></details><p><a href="product.html#player-guide">Read the illustrated story and player guide</a></p><p><a href="product.html">Explore the product design and PRD</a></p></div></dialog>
+<dialog id="story-dialog" aria-labelledby="story-title" class="story-dialog">
+ <div class="dialog-inner"><div class="story-heading"><span id="speaker-avatar" class="speaker-avatar" aria-hidden="true"></span><div><p id="story-speaker" class="eyebrow"></p><h2 id="story-title" tabindex="-1"></h2></div><button id="story-close" type="button" class="close-button" aria-label="Leave conversation">×</button></div><div id="story-body" class="story-body"></div><div id="story-choices" class="story-choices"></div><p class="story-foot">Take your time. You can come back.</p></div>
+</dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+ <div class="dialog-inner"><div class="dialog-top"><div><p class="eyebrow">Make yourself comfortable</p><h2 id="settings-title">Your way to play</h2></div><button data-close-dialog type="button" class="close-button" aria-label="Close settings">×</button></div><p class="subtle">The world pauses while you’re here.</p>
+ <form id="settings-form">
+ <fieldset><legend>Text and display</legend><label>Text size<select name="text"><option value="normal">Standard</option><option value="large">Large</option><option value="larger">Extra large</option></select></label><label><input type="checkbox" name="contrast"> High contrast</label><label><input type="checkbox" name="spacing"> Wider reading spacing</label><label><input type="checkbox" name="motion"> Reduce motion</label></fieldset>
+ <fieldset><legend>Sound</legend><label>Soundscape<select name="audio"><option value="off">Off — everything is available in text</option><option value="calm">Calm — gentle music and sparse ambience</option><option value="immersive">Immersive — a more detailed world</option><option value="custom">Custom mix</option></select></label><label>Music<input name="music" type="range" min="0" max="100" step="5"></label><label>Ambience<input name="ambience" type="range" min="0" max="100" step="5"></label><label>Interaction sounds<input name="effects" type="range" min="0" max="100" step="5"></label><label><input type="checkbox" name="mono"> Mono sound</label><p class="subtle">Sound is optional. Keep your device volume comfortable. No spoken dialogue or audio-only clues.</p><p id="audio-status" role="status"></p></fieldset>
+ <fieldset><legend>Controls</legend><label>Explore using<select name="view"><option value="world">Walking controls</option><option value="room">Accessible room view</option></select></label><label>Touch layout<select name="hand"><option value="right">Direction pad on left</option><option value="left">Direction pad on right</option></select></label><label>Touch button size<select name="touchSize"><option value="normal">Standard</option><option value="large">Large</option></select></label><label><input name="showTouch" type="checkbox"> Always show touch controls</label><label>Held touch controls<select name="touchMode"><option value="hold">Hold to walk; tap to step</option><option value="step">One step per tap</option></select></label>
+ <p class="subtle">Arrow keys always move. You can change the other movement and interaction keys below. Tab leaves walking controls.</p><div class="key-bindings"><label>Up<input name="keyUp" maxlength="1" aria-label="Up key"></label><label>Left<input name="keyLeft" maxlength="1" aria-label="Left key"></label><label>Down<input name="keyDown" maxlength="1" aria-label="Down key"></label><label>Right<input name="keyRight" maxlength="1" aria-label="Right key"></label><label>Interact<input name="keyInteract" maxlength="1" aria-label="Interact key"></label></div><p id="binding-status" role="status"></p></fieldset>
+ <fieldset><legend>Your progress</legend><p>Your discoveries and choices stay in this browser. Private browsing or clearing website data can remove them.</p><button id="reset-button" type="button">Start the story again…</button></fieldset>
+ <button data-close-dialog class="primary" type="button">Close and carry on</button>
+ </form></div>
+</dialog>
+<dialog id="journal-dialog" aria-labelledby="journal-title" class="journal-dialog">
+ <div class="dialog-inner"><div class="dialog-top"><div><p class="eyebrow">Things worth carrying with you</p><h2 id="journal-title" tabindex="-1">Your little journal</h2></div><button data-close-dialog type="button" class="close-button" aria-label="Close journal">×</button></div><p>A few people, a few small discoveries. You can take any of these into an ordinary day.</p><div id="journal-entries"></div><section class="takeaway-section"><h3>One small thing, if you like</h3><p>Choose something to take with you. There’s nothing to complete or prove.</p><div id="takeaway-options"></div></section><div class="journal-actions"><button id="print-button" class="primary" type="button">Print the plan</button><button id="share-button" type="button">Share this Sunday</button><button id="journal-grief" type="button">Visit the optional grief tale</button></div><section id="support-section" tabindex="-1"><h3>A little support</h3><p>Everyone’s experience is different. These organisations offer further information and support.</p><ul class="support-links"><li><a href="https://rnid.org.uk/information-and-support/hearing-loss/communication-tips/" target="_blank" rel="noopener">RNID — communication and hearing loss</a></li><li><a href="https://www.rnib.org.uk/get-involved/volunteer/helping-you-help-others/" target="_blank" rel="noopener">RNIB — supporting someone with sight loss</a></li><li><a href="https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/how-to-communicate-dementia" target="_blank" rel="noopener">Alzheimer’s Society — communicating with someone with dementia</a></li><li><a href="https://www.cruse.org.uk/" target="_blank" rel="noopener">Cruse — bereavement support</a></li><li><a href="https://www.samaritans.org/how-we-can-help/contact-samaritan/" target="_blank" rel="noopener">Samaritans — someone to talk to</a></li><li><a href="https://www.gov.uk/after-a-death" target="_blank" rel="noopener">GOV.UK — practical steps after a death</a></li></ul><p class="subtle">A fictional story for reflection, not medical, legal or financial advice. This six-tale playable edition awaits lived-experience review and formal accessibility evaluation.</p></section></div>
+</dialog>
+<dialog id="note-dialog" aria-labelledby="note-title"><div class="dialog-inner"><div class="dialog-top"><h2 id="note-title">Before you begin</h2><button data-close-dialog type="button" class="close-button" aria-label="Close content note">×</button></div><p>This fictional story includes hearing loss, blindness, exclusion and a parent sharing a dementia diagnosis. The separately optional fifth tale includes Nell’s death and grief. No cause of death is specified.</p><p>These are particular fictional people. Their experiences don’t represent everyone. The game does not simulate a whole condition, and sound is never needed to understand it.</p><p>Use Contents to skip any tale. Pause, visit the journal and support links, or leave whenever you need. Skipping does not remove access to the ending. No emotional response is required.</p><button data-close-dialog class="primary" type="button">Carry on</button></div></dialog>
+<dialog id="grief-dialog" aria-labelledby="grief-title"><div class="dialog-inner"><p class="eyebrow">Tale V · Optional: death and grief</p><h2 id="grief-title">The next Sunday</h2><p>This tale takes place after your mum Nell has died. It explores the absence of someone you love through familiar rooms, an unfinished note and her blue mug. The story does not specify a cause of death.</p><p>You can choose quiet or company, explore as little as you like, and leave at any time. There is no right response or required ritual. You can skip this tale and still reach the final reflection.</p><div class="dialog-actions"><button id="grief-enter" class="primary" type="button">Enter the grief tale</button><button id="grief-skip" type="button">Skip the grief tale</button><button data-close-dialog type="button">Stay here for now</button></div></div></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><div class="dialog-inner"><h2 id="reset-title">Start the story again?</h2><p>This clears this game’s discoveries and choices on this device. Your access settings stay as they are. This cannot be undone.</p><div class="dialog-actions"><button id="reset-confirm" type="button">Clear progress and begin again</button><button data-close-dialog class="primary" type="button">Keep my story</button></div></div></dialog>
+<section id="print-plan" aria-label="Printable plan" hidden></section>
+</body>
+</html>

@@ -1,215 +1,217 @@
-# Still Here — PRD v2
+# Still Here — PRD v4: The quiet between visits
 
-*An explorable story about making room for each other, noticing ordinary joys, and living with loss.*
+*A full-screen collection of small, first-person playable stories about memory, access, loneliness and connection.*
 
-Status: **Milestone A implemented as a playable prototype, 1 December 2026.** The running site now has a 2D three-room Sunday, walking/touch and semantic room navigation, a complete hearing-access conversation and later transfer opportunity, local saves, opt-in sound, a journal/printable plan and a separate optional grief glimpse. The full chapters below remain the product direction, not shipped scope. Duration targets, character portrayals and outcomes still require player and lived-experience review; this is not a claim of accessibility conformance or therapeutic benefit.
+**Direction updated 1 December 2026.** This edition replaces the scrolling, companion-led game as the primary experience. The player acts as the person living through a particular ordinary day. A neighbourhood map connects six tales across three acts. The former Sunday-book game remains a separate companion archive, not the main play surface.
 
-## 1. Purpose
+This is a playable review edition, not a validated intervention. The [current-state record](CONTEXT.md) records implementation and verification. Lived-experience review, assistive-technology evaluation, playtime validation and impact research remain release gates. Do not claim accessibility conformance, medical fidelity or therapeutic benefit from implementation checks.
 
-Help the general public understand barriers encountered by people living with disabilities and long-term conditions, practise considerate behaviour, and appreciate everyday connection. Give people experiencing grief a gentle place to reflect and find support.
+## Contents
 
-Accessibility is both the subject and a release requirement. Disabled people must be able to play the game that represents them.
+1. [Purpose and audience](#1-purpose-and-audience)
+2. [The experience promise](#2-the-experience-promise)
+3. [Story and emotional structure](#3-story-and-emotional-structure)
+4. [Acts, tales and map](#4-acts-tales-and-map)
+5. [Playable story system](#5-playable-story-system)
+6. [Full-screen presentation](#6-full-screen-presentation)
+7. [Controls and accessibility](#7-controls-and-accessibility)
+8. [Cinematics, art and sound](#8-cinematics-art-and-sound)
+9. [Portrayal and evidence](#9-portrayal-and-evidence)
+10. [Grief, reflection and support](#10-grief-reflection-and-support)
+11. [Saves, privacy and delivery](#11-saves-privacy-and-delivery)
+12. [Success and release criteria](#12-success-and-release-criteria)
+13. [Scope and next decisions](#13-scope-and-next-decisions)
 
-The desired feeling is: **“There is more to this person's life than I noticed. I can listen, make room, and value our time together.”** Appreciation should grow from attention, relationships and shared experiences. Do not make another person's disability a warning about how much worse the player's own life could be.
+Companions: [product and player guide](product.html), [story bible — marked spoilers](docs/story.md), [intended journeys](docs/journeys.md), [player help](docs/player-guide.md), [design specification](docs/product-design.md), [research](docs/research.md), [art provenance](docs/art-direction.md).
 
-## 2. Audience and intended change
+## 1. Purpose and audience
 
-Primary audience: adults with little direct understanding of the experiences portrayed, including friends, relatives and colleagues. Assume no gaming experience. Initial language and support context: UK English; label jurisdiction-specific practical guidance.
+Help the general public notice experiences and barriers they may overlook, understand the value of autonomy and accessible environments, and appreciate ordinary connection. Offer a gentle, optional place for bereavement reflection and public support information.
 
-Disabled players, carers and bereaved people are also participants and reviewers. Do not assume every visitor is non-disabled or that every disabled person identifies as suffering. Show individuality and respect preferences.
+Accessibility is both the subject and a product requirement. Disabled people must be able to play the experience that represents them. The primary audience includes adults with little direct understanding of the portrayed situations; disabled people, older people, carers and bereaved people are players and contributors, not merely subjects.
 
-After playing, a visitor should be able to:
+The intended feeling is: **“I had not noticed how much that ordinary moment could involve. I want to listen, make room and value the time we have.”** Avoid gratitude built on comparing a non-disabled life with a supposedly worse disabled life. No character exists to frighten the player into appreciating their own circumstances.
 
-1. Recognise a specific barrier and distinguish it from an assumption about someone's ability.
-2. Ask what helps, respect the answer, and apply a useful adjustment in a new situation.
-3. Recall a character's interests, humour or contribution as well as their access needs.
-4. Choose a small act of connection, inclusion or appreciation to take into daily life.
-5. If relevant, locate grief support without being required to disclose personal loss.
+Initial language is UK English. Support links clearly belong to named UK organisations. Assume no gaming experience, no headphones, no fast reading, no precise aim and no personal disclosure.
 
-These are hypotheses to test. Completion, tears, time spent and reported empathy alone do not demonstrate impact.
+## 2. The experience promise
 
-## 3. Evidence and design position
+The game should feel like entering a place and inhabiting a task, rather than reading an illustrated lesson about somebody else.
 
-Disability-simulation research gives mixed results. Two small undergraduate experiments found increased distress and pity without improved interaction attitudes. A later review of 12 mobility-simulation studies found mixed benefits and harms, with inconclusive behavioural effects. Neither establishes the outcome of this proposed game. [Simulation study](https://pubmed.ncbi.nlm.nih.gov/28287757/); [meta-analysis](https://doi.org/10.1371/journal.pone.0269357).
+- **A whole viewport:** the game occupies the browser viewport. Desktop has a first-person world with a restrained HUD. Phone has a scene above a dedicated lower control deck. Ordinary play does not scroll a webpage.
+- **A clear identity:** each tale names who the player is, where they are and what they want before control begins. The perspective persists for the tale.
+- **A small, playable situation:** walk, look, inspect, pick or arrange an object, make a request, recover a task, decide what to leave for another day. The scene reacts to those actions.
+- **A particular life:** hobbies, habits, humour, preferences and ordinary competence appear alongside difficulty. The condition is not the character.
+- **Quiet that matters:** many moments occur alone. A call may go unanswered; a visit may be weeks away. People can be loved and still be lonely. One kind exchange does not solve that.
+- **Agency throughout:** pause, change access settings, choose a different tale, skip a cinematic, leave grief, or go straight to support without punishment.
 
-Use bounded perspective scenes, character accounts clearly presented as fiction, and opportunities to change environments. A brief filter or altered task illustrates a particular barrier; it cannot recreate a lifetime of experience. Scope's social model informs the environmental focus, while the story also acknowledges symptoms, fatigue, pain and grief that an adjustment may not remove. [Scope](https://www.scope.org.uk/social-model-of-disability).
+A first-person viewpoint is a narrative technique. It does not give a player complete knowledge of another person's condition or life.
 
-The gameplay below is a design inference. Evidence, limitations and further questions are in [docs/research.md](docs/research.md).
+## 3. Story and emotional structure
 
-Additional evidence reviewed from the supplied Perplexity briefing: a narrative-game meta-analysis found a small average attitude effect with substantial variation and study-quality concerns; a qualitative study of 12 bereaved adults found experiences of meaning-making through games. These support experimentation, not a promise of lasting behavioural change or grief treatment. [Kolek et al.](https://doi.org/10.1016/j.cedpsych.2023.102225); [Eum and Doh](https://pubmed.ncbi.nlm.nih.gov/37588246/).
+The central subject is **the days between visits**. The Sunday book remains a modest recurring object: a place for a recipe, a note, a sketch or something worth passing on. It begins as an ordinary project, not a memorial and not an assignment to perform gratitude.
 
-## 4. Game concept: several Sundays
+Nell is an older retired teacher who enjoys baking and has definite ideas about her cake. Her adult child and granddaughter Ruby care about her, but they are not physically present every day. The first tale begins in a familiar kitchen on a quiet day. A small interruption makes it harder to return to a familiar task. A later tale shows Nell choosing how to work after a dementia diagnosis. The two tales are points in her fictional life, not a universal medical progression.
 
-Explore Nell's home, shared garden, a short street and a neighbourhood café across several Sundays. The opening invitation is simple: **help get everyone together for Sunday tea**.
+Sam lives with hearing loss and enjoys drawing and bad jokes. His tale begins with a reason to go out, not a person waiting to be rescued. A café can contain people yet leave him outside the conversation. Imani is a blind gardener with established methods and strong planting preferences. Her tale concerns a familiar place whose information and arrangements have become less predictable. She remains the expert in her own routines.
 
-The player begins as a visiting relative. Walk between rooms, talk, inspect objects, prepare small things and choose where to spend attention. Clearly introduced, optional perspective scenes explore a particular situation from another character's viewpoint. Return to the visitor role to preserve a coherent story.
+The optional grief tale returns through Nell's adult child's perspective after a clearly signposted loss. The final tale belongs to continuing life and a possible connection; it must remain coherent when grief has been skipped. Do not disclose the skipped loss through the map, finale, artwork caption, save label or journal.
 
-Nell remains a retired teacher who enjoys baking, gardening and her granddaughter Ruby. Introduce her competence, opinions and humour before memory difficulties. Two proposed neighbours broaden the world: Sam, who has hearing loss and loves terrible jokes, and Imani, a blind gardener with strong opinions about planting. Their profiles need lived-experience review before finalisation. Neither represents everyone with a similar condition.
+### Emotional grammar
 
-The neighbours help Nell, help each other, disagree, contribute and receive help. The player is part of this group. No character exists solely to be rescued or teach a lesson.
+Use specific details: the second mug left in the cupboard, a saved message heard again, the sound of a familiar appliance, a chair that remains unoccupied, a recipe note intended for someone who will visit later. Let objects acquire meaning when revisited.
 
-Nell's later death belongs to her particular story. Other disabled characters continue their lives and relationships. Never make disability a universal narrative route to death.
+Avoid constant nearby helpers, a crowd assembled on demand, sudden reconciliation, sentimental speeches and a narrator telling the player what they ought to feel. Absence does not prove abandonment. Loneliness is not inevitable in older age or disability, and wanting quiet is different from unwanted isolation.
 
-### World and interaction
+Each tale has a small arc: **intention → action → complication → choice → changed situation → unfinished life beyond the scene**. The ending can be a meaningful step without a complete resolution.
 
-Use a warm, illustrated top-down 2D world with depth, layered sound and restrained animation. This proposed default suits a static browser game, readable touch controls and an equivalent text interface. Reconsider 3D only if a prototype demonstrates a clear benefit.
+## 4. Acts, tales and map
 
-- Walk through connected spaces with collision, doors and recognisable landmarks.
-- Inspect meaningful objects, talk, carry a few items and make environmental adjustments.
-- Repeat domestic activities: set the table, bake together, select flowers, arrange seating, share a photograph and write an invitation.
-- Make agreed changes persistent: a clear route or written invitation remains on the next visit. Persistence shows continuity, not a kindness score.
-- Provide optional discoveries without scavenger hunts for mandatory story facts.
-- Keep objectives readable; offer hints, a location list and direct navigation. Avoid combat, reflex tests, failure lives, mandatory precision and grinding.
+The map is the primary contents screen. All tales are selectable; no points, locks or prerequisite moral choices. Group stories by act, identify the character and setting, and show local progress. Mark the grief tale as optional before selection. Map selection starts or resumes that tale with its identity and context.
 
-### Repeating learning loop
+| Act | Tale | Player and situation | Emotional purpose |
+|---|---|---|---|
+| I — The quiet hours | An extra place | Nell, alone in her kitchen, begins a familiar recipe and a page for Ruby. | Establish her skill, preferences and an ordinary wish for connection before a lost-thread moment. |
+| I — The quiet hours | The afternoon between calls | Nell, later, chooses how to approach a task after diagnosis. | Show changing needs, retained agency and the effort of a day without constant company. |
+| II — The distance between us | Across the table | Sam, at the café, tries to obtain a complete plan and have a place in the exchange. | Show social exclusion within a populated place, useful communication choices and Sam's contribution. |
+| II — The distance between us | Where I left it | Imani, in her greenhouse, follows familiar methods and responds to changed arrangements. | Show knowledge and autonomy alongside avoidable barriers. |
+| III — What stays | The cup in the cupboard | Nell's adult child, in a separately optional return after bereavement. | Let absence be felt through a small choice without prescribing a response. |
+| III — What stays | A place for next week | Sam, preparing a low-pressure invitation and a shared place in the garden. | Leave room for pleasure, uncertainty and future contact without declaring loneliness or grief solved. |
 
-Meet the person → share a goal → encounter a barrier → ask and try an adjustment → notice what changes and what remains difficult → reflect → choose a real-life action.
+The shipped [story data](js/presence-story.js) is authoritative for exact tale titles, identities, time cards, object actions and endings; the [story bible](docs/story.md) records the rationale. Changes must update both.
 
-Let a character decline help. Conversation mistakes allow listening, repair and another attempt. Avoid a numerical empathy meter or treating distress as punishment for a wrong answer.
+Target a satisfying small tale at around **5–10 minutes** and the complete collection at **45–60 minutes** with optional inspection. These are design targets, not measured durations. Do not inflate length with waiting, repeated walking, unskippable cutscenes or grinding. Test whether each tale earns its length.
 
-## 5. Chapters and emotional progression
+## 5. Playable story system
 
-Target the complete first release at **45–60 minutes**, with optional exploration adding around 15–30 minutes. These are planning targets to test, not established play times. Provide comfortable sessions of approximately 5–12 minutes, saved progress, a separate 10–15 minute guided visit and direct support access.
+The core loop is **orient → act in the room → notice a change → choose how to continue**. Story text supports the action. It must not replace every action with a long dialogue card.
 
-| Chapter | What the player does | Intended purpose |
-|---|---|---|
-| 1. A place at the table | Explore, meet everyone, prepare tea and learn their preferences. | Establish enjoyment and mutual contribution before a simulated barrier. |
-| 2. A conversation worth hearing | Arrange a café gathering; optionally encounter competing speech and missed information, then improve the conversation together. | Notice exclusion, individual communication preferences and participation becoming easier. |
-| 3. The familiar way | Explore Imani's garden route and home arrangements; discover how moved objects, vague directions and inaccessible information disrupt a task. | Appreciate existing skills and useful design; ask before helping or rearranging. |
-| 4. Sunday, differently | Bake with Nell, explore a bounded memory/sequencing scene and practise conversations as needs change over time. | Preserve choices and competence; allow time without quizzes or shame. |
-| 5. The next Sunday | After an explicit warning and time transition, return following Nell's death. Choose to sit, make tea, explore a memory or talk. | Explore absence and continuing connection without a grief timer or prescribed response. |
-| 6. Still here | Gather with the remaining characters, revisit the garden and select something to carry into everyday life. | Show that pleasure, grief and care can coexist; offer a concrete next step. |
+Each tale defines:
 
-Chapter order supports the main story, but content settings allow skipping a topic with a neutral bridge. Never require death-related material to reach the other chapters or ending journal.
+- Character, place, time, aim, content note and cinematic opening.
+- An explorable room with recognisable objects and landmarks.
+- A sequence of small tasks with short first-person thoughts.
+- Object actions with immediate responses and persistent scene state.
+- Non-essential inspection that adds character rather than hiding mandatory clues.
+- A brief ending, reflection and route back to the map.
 
-### A signature moment to prototype
+An interruption occurs because of an authored event after an action, not because the player failed a hidden timer. Returning to a task may require consulting a note, checking an object or choosing a smaller next step. Do not arbitrarily invalidate a correct action to manufacture helplessness.
 
-On the first Sunday, learn where Nell likes to sit, which mug she uses and why the cake matters. Later, set out the same mug, leave it in the cupboard, or ask someone what they would like to do. Each choice receives a thoughtful response. Familiar ritual carries the absence; the game does not score grief.
+Meaningful alternatives can change an arrangement, information, a request, pace or stopping point. They need not branch the entire plot. The visible state and response must honestly reflect the choice; do not imply a later consequence that the state does not track.
 
-Finish with an optional prompt such as “Who would you like to make time for?” alongside an equally valid “Just sit for a moment.” No compulsory gratitude declaration, demand to contact family, or suggestion that appreciation resolves grief.
+### Finding interactions
 
-## 6. Perspective scenes and portrayal
+The active goal and a concise first-person thought remain in the HUD/control deck. The current target receives a visible cue with a readable label and state. Provide an explicit hint and a way to focus or reach the relevant object. **Objects** provides the semantic object route with the same actions and consequences. **Guide me** moves to a safe view of the active target without completing it. A player must never need to discover an invisible hotspot or distinguish a tiny decorative detail.
 
-Identify each scene's scope, offer an immediate exit and preserve controls, captions, support and navigation. Simulation intensity and the player's accessibility settings are separate. Effects may alter the fictional environment, never the essential interface.
+No score grades empathy, memory, hearing, independence, loneliness or grief. Tale progress may be recorded. A stopped task or skipped tale must not become a moral failure.
 
-| Experience | Proposed mechanic | Requirements |
-|---|---|---|
-| Hearing loss | Competing sound and an inaccessible spoken announcement create a bounded communication problem. Request a quieter space, face-to-face conversation or written information. | Keep player captions accurate; separately indicate what the character missed. Show preferences. Do not equate Deaf identity with acquired hearing loss or call muting sound a complete simulation. [RNID](https://rnid.org.uk/information-and-support/hearing-loss/communication-tips/) |
-| Blindness and sight loss | Learn a competent character's route and strategies; compare accessible information and clear layout with obstacles and vague directions. | Always offer descriptions and interaction lists. Avoid a black-screen maze. Any future low-vision filter must depict an optional, reviewed, named example. Assistance begins by asking. [RNIB](https://www.rnib.org.uk/get-involved/volunteer/helping-you-help-others/) |
-| Dementia | A familiar recipe becomes harder to sequence; try single-step cues, a calm setting, time and choices. Practise conversations with repair paths. | No forced failure of correct actions, vanishing global navigation or claim that one reply always works. Retain identity and agency. [Alzheimer's Society](https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/how-to-communicate-dementia) |
-| Grief | Revisit changed spaces, choose company or quiet, handle a remembered object and offer practical support. | No stages to complete, closure trophy, compulsory ritual or penalty for declining. Offer reflection and signposting, not treatment. [Cruse](https://www.cruse.org.uk/understanding-grief/managing-grief/how-support-someone-who-grieving/) |
+## 6. Full-screen presentation
 
-Future chapters may address mobility, chronic pain, fatigue, communication or sensory processing. Each needs a distinct learning goal, individual character, credible sources and appropriate review. Do not promise every condition in one release.
+Use the whole available browser viewport with safe-area support. Native browser fullscreen is optional; the game must work when fullscreen permission is unavailable.
 
-### First playable scene: everyone gets the joke
+### Desktop
 
-Prototype the hearing chapter first as a conversation and environment scene that works with no sensory filtering. Sam misses a joke during preparations and asks for it again. The player can repeat it while facing him, ask what would help, suggest moving away from competing noise, or dismiss the request. Sam expresses his own preference; a dismissive response leads to a repair opportunity without a score or forced humiliation. The scene is informed by RNID's account of people being told “it doesn't matter” when they ask for repetition. [RNID campaign](https://rnid.org.uk/2025/09/it-does-matter-public-support-needed-to-drive-deaf-awareness/).
+A first-person canvas world occupies the play surface. Keep the HUD small: act/tale and character, current intention, target label, pause/map/settings/help. Short captions and choices appear in a controlled overlay. A scene transition changes the composition, lighting or framed artwork rather than sending the player down a webpage.
 
-Once included, Sam contributes his own terrible joke and helps with the gathering. Later, a different conversation gives the player an unprompted chance to use what they learned. Test whether they recognise that opportunity without highlighting a correct button.
+### Phone
 
-Only prototype an optional sensory-effects variant after the baseline works. Compare what each teaches about barriers, capability and helpful behaviour; greater intensity alone does not justify the effect. Keep accurate captions, character preference and the same choices in both variants.
+Use a two-part portrait layout: the upper region shows the scene and the lower region is a dedicated control deck. Aim for approximately half the available height each; allow the ratio to adapt to safe areas, landscape, enlarged text and very short screens. The lower region contains the current thought/goal, action choices, directional and turning controls, and clear A/B-style actions with words as well as letters.
 
-In the sight chapter, let Imani introduce a familiar strategy and give the player supported opportunities to practise it; help should not always flow from player to character. Avoid turning lip-reading or sign language into invented decoding puzzles. Any signed material requires a competent language contributor and review, and must match the particular character's preferences.
+Controls must never cover the information they operate on. Text must not be shrunk or clipped merely to preserve an exact 50/50 split. Paginate longer thought/caption sequences and use concise authoring. The page itself must not scroll during ordinary play.
 
-## 7. Controls and access
+### Panels and reading
 
-Provide two synchronised ways to play: spatial exploration and a semantic room interface listing people, objects, exits and actions. Both use the same state, choices, discoveries and ending. Switching preserves progress. The room interface is not a shortened plot summary.
+Map, help, settings, content notes and support are deliberate overlays. Use readable sections and explicit navigation. Accessibility takes precedence when extreme text enlargement requires a scrollable reading panel; never trap or truncate content. The separate product documentation is a normal readable, searchable, scrollable page and is not part of the game viewport requirement.
 
-- Laptop: WASD/arrows, interact, journal and pause, with remappable bindings and visible prompts. Movement shortcuts apply only while the world has focus; never intercept typing or normal screen-reader navigation.
-- Phone: Game Boy-style directional pad and labelled action controls; left/right-handed layouts and adjustable scale. Offer tap-to-step and destination selection to avoid simultaneous holds. Support portrait and landscape.
-- Menus, dialogue and the room interface work with keyboard and touch. No essential drag, hover, double tap, key chord or timed press. Gamepad support can follow.
-- Target at least 44 × 44 CSS pixels for game touch controls as a product requirement; keep them clear of text and browser edges.
-- Scalable text/UI, high contrast, spacing controls, visible focus, and no colour-only or sound-only objectives.
-- Captions identify speakers and meaningful sounds. Provide transcripts and descriptive narration/text for essential visual events.
-- Pause freezes simulation, story timers and audio progression. Background tabs cannot advance scenes or lose progress.
-- Respect system and in-app reduced motion. No forced shake, spinning, flashing or distortion. Effects off retains the story through descriptions.
-- Keep settings, content note, support, save/exit and “Skip to the plan” reachable throughout, including cutscenes.
-- Target WCAG 2.2 AA across the web experience. Settings and an alternate interface do not establish conformance: audit complete routes using assistive technology and disabled players. [W3C](https://www.w3.org/TR/WCAG22/)
+## 7. Controls and accessibility
 
-## 8. Audio and cutscenes
+Provide equivalent spatial and semantic routes to every essential action. The object list is not a shortened story; it calls the same action handler and shares the same saved state.
 
-Sound starts after the player chooses it. Offer **calm**, **immersive**, **custom** and **off**. Calm uses sparse ambience and gentle music; immersive adds environmental layers and spatial detail. Independently control music, ambience, dialogue and effects; offer mono sound and dialogue ducking. No headphone requirement or sound-only puzzles.
+- Keyboard movement and turning apply only while the play surface has focus. Tab leaves it. Do not intercept typing, browser commands or ordinary screen-reader navigation.
+- Desktop: WASD or arrow keys move, Q/E turn, Space interacts with the nearby target, and Escape pauses while playing. Show these bindings beside the play surface. All overlays and choices use native controls with visible focus.
+- Touch supports a dedicated direction pad, turn controls, **A — Interact** and **B — Map**. Tap-to-step must work without a simultaneous hold or gesture.
+- Do not require pointer lock, dragging, precision aiming, timed presses, chords, hearing, colour discrimination or camera movement to progress.
+- Prefer at least 44 × 44 CSS-pixel targets for game controls.
+- Offer readable text, high contrast, reduced motion and an equivalent object route. Preserve settings between sessions.
+- Keep full player captions distinct from what a character caught. Do not omit access captions to simulate hearing loss.
+- Do not use a black-screen maze to depict blindness. Describe landmarks, routes and changed objects.
+- No forced visual shake, blur, spinning, flashing or access-interface distortion. Reduced motion keeps meaningful state changes and removes ambient movement.
+- Pause, overlays, backgrounding and loss of focus stop active movement and generated audio. Resuming cannot cause a catch-up jump or automatic story advance.
+- Move focus to the new scene or panel heading, announce the change through a live region, and restore it to a meaningful target when closing.
+- Keep content notes, map/leave, settings, help and **Skip to the plan** reachable from play, cinematics and choices.
 
-Uncomfortable auditory effects must be optional and previewable; no tinnitus tone by default. Immersive does not mean louder. All narrative information remains available with sound off. Final mixes need listening tests; browser volume cannot guarantee a safe listening level.
+Target WCAG 2.2 AA across complete routes. Settings, unit tests and an alternate interface do not establish conformance. Test with disabled players and assistive technologies. [W3C](https://www.w3.org/TR/WCAG22/)
 
-Default to brief in-engine transitions: light changes, arrivals, table preparations and later visits. Players control dialogue advance and can pause, skip or replay sequences. Skips supply essential context.
+## 8. Cinematics, art and sound
 
-Remotion is optional if rendered sequences later add value. No available Remotion skill was found in the current skill directories. Rendered video would require captions, transcript and descriptions and ship as a static asset without a production build dependency. Video creation is not required for the first prototype.
+Each act and tale needs deliberate framing: a held image, place and time, named perspective, short text and transition into the task. Three manually advanced opening frames establish the scene. In-tale cinematic beats can mark an interruption, elapsed time or a changed meaning. Every meaningful event must have text; a visual description makes the artwork's role clear.
 
-## 9. Journal, appreciation and grief support
+Provide continue, previous where applicable, skip and pause controls. Nothing advances the story automatically. Skipping retains essential identity and objective. Replay must not overwrite saved task progress or bypass grief consent.
 
-The journal records people, preferences, useful adjustments and optional memories. It offers three takeaway routes:
+Art is original: procedural first-person rooms for play, with five generated illustrations for cinematic atmosphere. Material, light, spatial relationships and restrained motion create depth. Cinematic chapter pacing can be inspired by games such as Ghost of Tsushima without copying its footage, music, characters, dialogue, typography or branding. The existing assets' prompts and provenance are in [art direction](docs/art-direction.md).
 
-- **Make room:** choose one inclusion habit, such as asking about communication preferences before a gathering.
-- **Make time:** choose a shared activity, acknowledge someone or privately notice an ordinary pleasure.
-- **Find support:** access grief information, support organisations and optional practical preparation.
+Sound is opt-in. Calm and more detailed ambience are separate choices; no mode is required for the story. Music, ambience and effects should remain adjustable, with mono support. No full spoken performance is promised. Any future voice or signed material needs an appropriate performer, accurate transcript/captions and review. No uncomfortable tone or sudden loud effect by default.
 
-Offer a small next step first, with detail on demand. Choosing none is valid. Ticking an item is not evidence of real-world completion.
+Remotion is optional when a rendered sequence adds value; it is not a dependency of static gameplay. Player-paced in-engine cinematics are the current delivery approach.
 
-Retain printable resources and public-link sharing. Never share saved choices or private reflections. Do not collect names, diagnoses, passwords, financial details or personal grief accounts. Save only settings, story state and predefined journal selections locally; explain limitations and provide a confirmed reset. If storage is unavailable, explain this and keep the session playable.
+## 9. Portrayal and evidence
 
-The wills, powers of attorney and digital legacy checklist becomes optional reference material. Before reuse, source-check its claims, distinguish capacity-related planning from administration after death, and label jurisdiction. Do not promise that one document or contact unlocks all accounts. Verify support information against official sources before publication.
+Disability-simulation research is mixed. Two small undergraduate experiments found increased distress and pity without improved interaction attitudes. A review of 12 mobility-simulation studies found mixed benefits and harms, with inconclusive behavioural effects. Neither establishes the outcome of this game. [Simulation study](https://pubmed.ncbi.nlm.nih.gov/28287757/); [meta-analysis](https://doi.org/10.1371/journal.pone.0269357).
 
-## 10. Changes from v1
+A narrative-game meta-analysis found a small average attitude effect with substantial variation and study-quality concerns. A qualitative study of 12 bereaved adults described meaning-making through games. These support experimentation, not promises of lasting behaviour change or grief treatment. [Kolek et al.](https://doi.org/10.1016/j.cedpsych.2023.102225); [Eum and Doh](https://pubmed.ncbi.nlm.nih.gov/37588246/). Full notes and the supplied Perplexity review are reflected in [research](docs/research.md).
 
-| Preserve | Rework or retire in v2 |
+This design is an inference from that evidence: particular fictional perspectives, actions that preserve agency, environmental barriers, reflection and a route to practical consideration. It also acknowledges that symptoms, fatigue, pain, loneliness or grief may remain after an adjustment.
+
+| Subject | Required portrayal boundary |
 |---|---|
-| Nell, Ruby, garden, recipe and personal details | Make Nell a participant in an ongoing world rather than a sequence of symptoms. |
-| Static delivery and local settings | Add world state, chapter saves and equal spatial/semantic play. |
-| Content notes, intensity controls and plan access | Extend to every interaction and media sequence. |
-| Communication practice | Replace kindness scoring and punitive cracks with contextual consequences and repair. |
-| Letter and recurring objects | Build their meaning through shared activity; avoid universal claims about retained emotional memory. |
-| Practical resources | Remove universal account-closing countdown and collapse as the central bereavement mechanic. |
-| Optional experimentation | Defer the separate VR room in favour of one coherent accessible game. |
+| Dementia | A particular person's task and preferences. No memory exam, forced failure, shame or universal progression. [Alzheimer's Society](https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/how-to-communicate-dementia) |
+| Hearing | Full player captions, character-specific preferences, useful communication and a contribution. Do not equate acquired hearing loss with every Deaf experience. [RNID](https://rnid.org.uk/information-and-support/hearing-loss/communication-tips/) |
+| Blindness | Familiar strategies, environmental information and autonomy. No helpless maze or assumption that sight is the only way to know a place. [RNIB](https://www.rnib.org.uk/get-involved/volunteer/helping-you-help-others/) |
+| Loneliness | Unwanted absence can coexist with love and independence. Quiet can also be chosen. Do not imply every older or disabled person is lonely or that contact fixes everything. |
+| Grief | Optional, unscored and without stages, closure trophies or prescribed rituals. [Cruse](https://www.cruse.org.uk/understanding-grief/managing-grief/how-support-someone-who-grieving/) |
+| Accessibility | Show barriers in environments and interactions while retaining individual experience and choice. [Scope](https://www.scope.org.uk/social-model-of-disability) |
 
-The earlier v1 files remain as unlinked prototype references; Milestone A is now the entry-page runtime. Do not describe later planned chapters as shipped or claim medical fidelity.
+## 10. Grief, reflection and support
 
-## 11. Delivery and constraints
+Ask separately before entering death-related material, including when resuming a save. Leaving or declining must reveal no loss-specific scene behind the warning. The map and finale provide a complete route around it.
 
-**Milestone A — playable proof, approximately 10–15 minutes:** connected kitchen, garden and gathering space; movement/touch controls; equivalent room interface; local save; calm/immersive/off sound; a warm opening; one complete hearing-access scene; and a separately optional sample of the later grief interaction for review. Validate navigation, attachment and the barrier/adjustment loop before expanding.
+Reflection may invite a useful access habit, a moment of connection, a thought about an ordinary pleasure, or nothing today. Do not demand a gratitude declaration, real-life contact, forgiveness, a disclosure or a specific emotion.
 
-**Milestone B — complete first release:** all six chapters, memory and sight scenes, grief route, journal, printable resources, reviewed dialogue, accessible transitions, offline core and shorter route. The 45–60 minute target applies here. Label staged prototypes accurately.
+Support is reachable without playing. Keep information general and link to NHS, GOV.UK or named charities. Do not invent statistics, medical claims or phone numbers. This experience does not assess or treat a health condition or grief.
 
-**Milestone C — evaluated expansion:** additional conditions, fuller narration, localisation and controller support, informed by testing. Full 3D, VR and rendered cutscenes remain optional.
+## 11. Saves, privacy and delivery
 
-Keep GitHub Pages, relative paths and no deployment build step. No backend, accounts, API keys, live AI dialogue or analytics by default. Use fictional in-game content and original/licensed assets. Pin dependencies; plan offline assets and bump the service-worker cache for runtime changes. Distinguish cached core content from optional media not yet downloaded.
+Save only versioned local story progress, recognised choices, current tale/step, a pending chosen response where needed, suitable position data and access preferences. Reloading after a choice must restore its unfinished response rather than silently skip the consequence. Do not collect names, diagnoses, financial data, free-text grief accounts or telemetry. No account or cross-device synchronisation.
 
-Budget, capacity, asset production and reviewer availability are unknown. Milestones express sequence and scope, not delivery dates.
+Explain that browser storage can be unavailable or cleared. A failed save must not stop play. Reset requires confirmation and preserves access preferences where practical. Existing companion-game saves must not be mistaken for the new first-person save schema.
 
-## 12. Evaluation and release criteria
+Static GitHub Pages delivery is non-negotiable: relative paths under `/hackday/`, no build step, backend, API key or runtime AI service. Pin any CDN dependencies; prefer no runtime dependency. New scripts, CSS, art and documentation belong in the versioned service-worker shell. Only this project's cache may be updated or removed. External support links require a connection.
 
-Plan paid lived-experience input where feasible at outline and playable-scene stages. Seek more than one perspective for each experience. Do not imply organisational endorsement. Record misleading claims, forced dependency, infantilisation, missing ordinary life and unresolved concerns. Reviewers and research participants have not yet been recruited.
+## 12. Success and release criteria
 
-Invite contributors to shape the character's goal, strategies, humour and choices before scripting, as well as review the result. Fictional characters do not replace contact or collaboration with real people. Agree acknowledgement separately and keep the repository's fictional-content rule: do not copy personal stories or identifiers into the game.
+After playing, a visitor should be able to describe a specific barrier, a character preference or contribution, and a useful response in a new situation. They should understand that the portrayal is particular, not complete. They should be able to find support and choose whether to engage with grief.
 
-Run a formative pilot with roughly 8–12 target-audience players plus a separate set of relevant disabled and bereaved reviewers. This tests usability and interpretation, not efficacy. Offer content choice and withdrawal; do not require disclosure. Agree the research process before collecting data.
+These are hypotheses. Tears, completion, time spent and a self-reported empathy score alone do not demonstrate impact.
 
-| Question | Test | Decision rule |
-|---|---|---|
-| Is learning transferable? | Parallel unfamiliar scenarios before/after: what would you do and why? | Revise scenes if people repeat slogans without adapting their response. |
-| Does pity or false certainty increase? | Ask about characters' abilities/preferences and what remains unknown. | Repeated dependency assumptions or “I know exactly what it is like” interpretations require revision. |
-| Do characters matter beyond conditions? | Ask for interests, contributions and relationships without prompting. | If only symptoms are recalled, strengthen everyday interactions. |
-| Does anything carry into daily life? | Separately consented follow-up around one week later on chosen actions and obstacles. | Report intention separately from action; small-sample self-report cannot establish causality. |
-| Does grief content support choice? | Review language and access to quiet, company, skip and support. | Remove pressure toward disclosure, a prescribed emotion or closure. |
-| Is independent play possible? | Complete equivalent routes on keyboard, touch and screen reader, with access settings. | Resolve known blocking access defects on required routes. |
+Before release, verify:
 
-If later making effectiveness claims, design a separate, adequately sized comparison with an informational version covering the same material and similar engagement time, baseline/immediate measures and a 4–6 week follow-up. Predefine outcomes, assess relevant validated measures and their permitted use, and report dropout and negative outcomes. This is a proposed research design, not a scheduled study or a prerequisite for an honestly labelled prototype. Do not silently add tracking: a resource click or signup is neither verified supportive behaviour nor permission to collect third-party account data.
+1. **Playable structure:** every tale opens from the map, names its perspective, has reachable actions and exits, records consequences and reaches an ending without an unintended loop.
+2. **Spatial/semantic parity:** every essential action works through movement and the object route, with identical story state.
+3. **Viewport:** desktop and 375px phone play fit without page scroll; controls remain reachable at supported text settings and orientations. Reading overlays never clip essential information.
+4. **Input and lifecycle:** keyboard-only complete route, touch step/hold controls, visible focus, pause, backgrounding, focus loss and cleanup.
+5. **Safety routes:** content note and plan from every scene; grief consent on entry/resume; decline and exit leave a coherent route.
+6. **Cinematics:** no forced advance, complete text, skip/replay, reduced motion and correct return to gameplay.
+7. **Persistence/offline:** save/resume, invalid/absent storage, reset, old-save separation, local cached assets and external-link behaviour.
+8. **Presentation:** no console errors, no unresolved assets, coherent artwork, legible HUD/captions, meaningful print output where offered.
+9. **Human review:** disabled and bereaved contributors, older players, assistive technologies, physical devices and listening assessment.
+10. **Formative evaluation:** clarity of identity and goal, understanding of loneliness without stereotypes, agency, useful learning and unwanted effects such as pity or false certainty.
 
-Before public release:
+Record completed checks and remaining limitations in CONTEXT.md. Do not substitute automated tests for human review.
 
-- Every chapter has sourced learning aims, reviewed portrayal, scope explanations and an accessible exit.
-- All modes reach equivalent choices and outcomes; access settings never remove narrative rewards.
-- Test 375px width, 200% text, high contrast, wide spacing, zoom/reflow and both phone orientations. Test VoiceOver/Safari and NVDA with Firefox or Chrome; document support and remaining issues.
-- Test interruption, storage failure, save migration, backgrounding, restart, direct support, print and advertised offline routes. No uncaught errors in those flows.
-- Target stable movement of at least 30 fps on a named baseline phone selected during Milestone A; semantic navigation remains responsive independently of animation.
-- Publish limitations and accurate feature descriptions. Claims of improved empathy or grief outcomes require evidence beyond the formative pilot.
+## 13. Scope and next decisions
 
-## 13. Decisions to validate next
+This edition prioritises six authored tales, first-person procedural spaces, a map, direct object actions, cinematic framing, phone controls and a complete descriptive route. It is not an open-world life simulator, diagnosis tool or treatment.
 
-1. Does a short playable Sunday make people care enough to return?
-2. Does the barrier/adjustment loop improve confidence without increasing pity?
-3. Can spatial and semantic play feel equally complete with manageable authoring effort?
-4. Which scenes and duration work in testing, and which should be optional?
-5. What reviewer availability, budget and production capacity can support the full release?
+Further conditions, voice performance, sign-language content, localisation, gamepad support and richer animation need separate goals and review. Add them when they improve a specific experience rather than multiplying condition filters.
 
-Next: test Milestone A with players and paid lived-experience contributors. Use its results to refine the larger game before additional conditions or expensive cutscenes. See CONTEXT.md for the implemented file map and remaining validation.
+Before expanding, test whether a small tale feels like doing something in a life, whether its quiet moments are understood, and whether the player retains the character's individuality. Revise the story and interaction together.
