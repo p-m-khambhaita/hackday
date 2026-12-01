@@ -205,7 +205,7 @@ function fixture({storage=new Map(), canvasUnavailable=false, storageUnavailable
   const sound={paused:true,mode:'off',modes:[],destroyed:false,setMode(value){this.mode=value;this.modes.push(value);},setPaused(value){this.paused=value;},setRoom(value){this.room=value;},setMono(value){this.mono=value;},chime(){},destroy(){this.destroyed=true;}};
   window.SHPresenceWorld={create(options){callbacks=options;if(canvasUnavailable){options.onError('Visual world unavailable.');return null;}return world;}};
   window.SHSound={create:()=>sound};
-  const localStorage={getItem(key){if(storageUnavailable)throw Error('Storage unavailable');return storage.get(key)||null;},setItem(key,value){if(storageUnavailable)throw Error('Storage unavailable');storage.set(key,value);}};
+  const localStorage={getItem(key){if(storageUnavailable)throw Error('Storage unavailable');return storage.get(key)||null;},setItem(key,value){if(storageUnavailable)throw Error('Storage unavailable');storage.set(key,value);},removeItem(key){if(storageUnavailable)throw Error('Storage unavailable');storage.delete(key);}};
   const context=vm.createContext({document,window,localStorage,navigator:{},location:{hash,search},console,URLSearchParams,Date:class extends Date{static now(){return now;}},setTimeout(fn,ms){const id=++timerId;timers.set(id,{fn,at:now+ms});return id;},clearTimeout(id){timers.delete(id);}});
   vm.runInContext(read('js/presence-story.js'),context);
   if(demo)vm.runInContext(read('js/presence-demo.js'),context);
@@ -375,4 +375,15 @@ test('story choices can be picked with number keys and moved between with arrows
   f.document.dispatch('keydown',{key:'ArrowUp'});f.document.dispatch('keydown',{key:'ArrowUp'});assert.equal(f.document.activeElement,choices[choices.length-1],'Arrows wrap');
   f.document.dispatch('keydown',{key:'2'});assert.equal(f.saved().tales.first.pending.action,1,'Number 2 chooses the second option and saves it');
   assert.equal(f.element('interaction-keys').textContent,'','Continue has no numbered hint');
+});
+test('Start again asks first, then clears progress but not settings, and returns to the title',()=>{
+  const storage=new Map();const f=fixture({storage});f.begin();
+  const s=f.data.tales[0].steps[0];f.interactObject(s.target,true);f.chooseAction(0);f.continueResponse();assert.equal(f.saved().tales.first.step,1);
+  f.click('settings-open');f.clickLabel('Start again…');assert.match(f.element('panel-title').textContent,/Start again from the beginning/);
+  f.clickLabel('Keep my progress');assert.equal(f.saved().tales.first.step,1,'Declining changes nothing');
+  f.click('pause-open');f.clickLabel('Start again…');f.clickLabel('Clear progress and start again');
+  assert.equal(f.element('experience').dataset.screen,'title');assert.equal(storage.has('stillhere.presence.v1'),false,'Save is removed');
+  assert.equal(f.element('start').textContent,'Begin Nell’s story ↗');assert.equal(f.element('title-reset').hidden,true,'Nothing left to reset');
+  assert.equal(f.element('panel').open,false);assert.equal(f.element('live').textContent,'Progress cleared. You are back at the start.');
+  f.begin();assert.equal(f.saved().tales.first.step,0,'A new run starts from the first step');
 });

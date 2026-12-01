@@ -48,3 +48,12 @@ body:has(#script-panel:not([hidden])):not(.script-only){padding-right:min(440px,
 @media(max-width:800px){body:has(#script-panel:not([hidden])):not(.script-only){padding-right:0}#script-panel{top:auto;height:55dvh;width:100%;border-left:0;border-top:1px solid var(--gold)}}
 #steps button,.tools button{white-space:nowrap}.tools button kbd{margin-left:.3rem}
 @media(max-width:560px){#full,.mark span,.foot p{display:none}.bar{padding:.5rem .8rem}.foot{justify-content:space-between;padding:.5rem .8rem}.slide{padding:1rem .9rem}.addr-actions{flex-wrap:wrap}}
+
+/* Scale with the window and keep content centred; navigation pinned left and right. */
+:root{font-size:clamp(16px,.95vw + .2vh,32px)}
+.slide>*{margin-inline:auto;width:min(100%,72rem)}.slide>h2,.slide>h1,.slide>.lead,.slide>.by,.slide>.hint{max-width:none}.slide.live>*{width:min(100%,110rem)}.slide.cover>*{width:min(100%,60rem)}
+.foot{display:grid;grid-template-columns:1fr auto 1fr;padding-bottom:max(.6rem,env(safe-area-inset-bottom))}.foot-r{display:flex;justify-content:flex-end;align-items:center;gap:.8rem}.foot button{min-width:7.5rem;min-height:48px;font-size:1.05rem}.foot button.quiet{min-width:0;font-size:.85rem}
+@media(max-width:560px){.foot{grid-template-columns:auto 1fr auto}.foot button{min-width:0}}
+.slide>*{max-width:none}.slide>blockquote{width:min(100%,56rem);margin-inline:0}.slide:not(.live)>*{margin-inline:auto}.slide>blockquote,.slide>.did{margin-inline:auto}
+
+.slide:not(.live){align-items:center}.slide:not(.live)>*{width:min(100%,72rem);margin-inline:0}.slide:not(.live)>blockquote{width:min(100%,72rem)}.slide.cover>*{width:min(100%,60rem)}

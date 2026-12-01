@@ -44,6 +44,7 @@ Your story progress is unchanged. The demo uses temporary choices and restores t
 | **W A S D** or **arrow keys** | Move through the scene while the play surface has focus. |
 | **Q / E** | Turn left or right. |
 | **Mouse look** | Click once on the scene, or select this button, to lock the mouse. You do not need to hold a button. Move it to look left/right and up/down; click or press Space to interact. Escape releases it. If unavailable, drag the scene or use Q / E. |
+| **Start again** | From Pause or Settings choose Start again…, then confirm. It clears your progress in every tale on this device and returns you to the title screen. Comfort and sound settings stay. If you have progress, the title screen also offers Reset progress and start again. |
 | **Choosing** | In a choice, press 1–9 for that numbered option, or use the arrow keys to move between options and Enter to choose. |
 | **Space** | Interact with the nearby target. |
 | **Escape** | Release a captured mouse; otherwise pause while playing. In a panel, use the visible close/return control or Escape where offered. |

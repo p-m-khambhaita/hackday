@@ -156,7 +156,16 @@
     playCinema([{title:tale.ending.title,text:tale.ending.text,art:tale.ending.art || tale.opening.at(-1).art},{title:'What stays with you?',text:tale.ending.reflection,art:'book'}],showMap,'ending');
   }
   function openObjects() { openPanel('objects'); }
-  function leaveToTitle() { if(demoSession)demo?.stop();write(); started = false; griefConsent = false; closePanel(true); showScreen('title'); $('start').textContent = 'Continue your story ↗'; $('title-heading').focus(); }
+  function hasProgress() { return Object.values(saved.tales).some(t => t.seen || t.step > 0 || t.complete || t.pending); }
+  function syncTitle() { $('start').textContent = saved.tales[saved.current]?.seen ? 'Continue your story ↗' : 'Begin Nell’s story ↗'; $('title-reset').hidden = !hasProgress(); }
+  function resetProgress() {
+    if(demoSession)demo?.stop();
+    saved.current = tales[0].id; saved.tales = {}; tale = tales[0]; started = false; griefConsent = false; cinema = null; interaction = false; interactionView = null;
+    try { localStorage.removeItem(SAVE); } catch (_) { /* nothing was saved */ }
+    releaseMouse(); closePanel(true); showScreen('title'); syncTitle(); $('save-status').textContent = 'Progress cleared';
+    announce('Progress cleared. You are back at the start.'); $('title-heading').focus();
+  }
+  function leaveToTitle() { if(demoSession)demo?.stop();write(); started = false; griefConsent = false; closePanel(true); showScreen('title'); syncTitle(); $('title-heading').focus(); }
   function guide() { if(demoSession){demo?.pause();return;}if (entry().complete) { showMap(); return; } if (!world) { openObjects();return; } world.focusTarget(step().target); canvas.focus(); announce(step().goal + ' You are beside the next object. Use Space or A to interact.'); }
   function openPanel(type,payload = {},nested = false) {
     if (panel.open && nested && panelState) panelStack.push(panelState);
@@ -204,6 +213,7 @@
       select('Text size','text',[['normal','Standard'],['large','Large']]);select('Motion','motion',[['full','Gentle movement'],['reduced','Reduced motion']]);
       select('Sound','audio',[['off','Off'],['calm','Calm'],['immersive','Detailed ambience']]);check('High contrast','contrast');check('Mono sound','mono');check('Use object controls after each step','objects');body.append(grid);
       para('Sound is optional and contains no spoken dialogue. All story information is captioned. Progress saves only in this browser.');
+      para('Your progress stays in this browser. You can clear it and return to the start.');action('Start again…',() => openPanel('reset',{},true));
       action('Return to the experience',() => closePanel(),true);
     } else if (type === 'help') {
       title('Make yourself at home'); para('You are ' + tale.person + '. ' + (started ? $('objective').textContent : 'Choose a tale on the map to begin.'));
@@ -213,8 +223,11 @@
       title('Before you play'); para('Fictional stories of memory difficulties, dementia, hearing loss, blindness and older people’s loneliness. The later grief tale has a separate warning before entry.');
       para('You play particular people with their own skills, preferences and relationships. No short game can reproduce a whole life or condition. There are no timed tests, sensory-distortion filters or scores.');
       para('Pause or choose another tale whenever you need. Room controls, captions and support remain available.'); action('Return',()=>closePanel(),true);action('Choose a different tale',showMap);
+    } else if (type === 'reset') {
+      title('Start again from the beginning?'); para('This clears your progress in every tale on this device, then returns you to the title screen. Your comfort and sound settings stay as they are. It cannot be undone.');
+      action('Keep my progress',() => closePanel(),true);action('Clear progress and start again',resetProgress);
     } else if (type === 'pause') {
-      title('Take your time.');para('The world and sound are paused. Your progress is saved at each choice.');action('Carry on',()=>closePanel(),true);action('Choose a tale',showMap);action('Open notebook',()=>openPanel('journal',{},true));action('Controls & help',()=>openPanel('help',{},true));action('Save and leave',leaveToTitle);
+      title('Take your time.');para('The world and sound are paused. Your progress is saved at each choice.');action('Carry on',()=>closePanel(),true);action('Choose a tale',showMap);action('Open notebook',()=>openPanel('journal',{},true));action('Controls & help',()=>openPanel('help',{},true));action('Save and leave',leaveToTitle);action('Start again…',() => openPanel('reset',{},true));
     } else if (type === 'journal') {
       title('The notebook'); const visited = tales.filter(t => saved.tales[t.id]?.complete);
       if (!visited.length) {para('A place for what you notice. Finishing a tale adds its reflection here. Nothing is scored, and you do not need to disclose anything personal.');}
@@ -230,7 +243,7 @@
   listen($('start'),'click',() => chooseTale(saved.current));listen($('title-map'),'click',showMap);listen($('map-open'),'click',showMap);
   listen($('map-return'),'click',() => { if (!started) return; if (tale.warning && !griefConsent) chooseTale(tale.id); else enterPlay(); });
   listen($('home'),'click',leaveToTitle);
-  listen($('settings-open'),'click',()=>openPanel('settings'));listen($('title-settings'),'click',()=>openPanel('settings'));
+  listen($('settings-open'),'click',()=>openPanel('settings'));listen($('title-settings'),'click',()=>openPanel('settings'));listen($('title-reset'),'click',()=>openPanel('reset'));
   listen($('pause-open'),'click',()=>openPanel('pause'));listen($('help-open'),'click',()=>openPanel('help'));
   listen($('journal-open'),'click',()=>openPanel('journal'));listen($('note-open'),'click',()=>openPanel('note'));listen($('plan-open'),'click',()=>openPanel('plan'));
   listen($('panel-note'),'click',()=>{if(panelState?.type !== 'note')openPanel('note',{},true);});listen($('panel-plan'),'click',()=>{if(panelState?.type !== 'plan')openPanel('plan',{},true);});
@@ -327,7 +340,7 @@
     let resumed = false; const resume=()=>{if(resumed)return;resumed=true;document.removeEventListener('pointerdown',resume);document.removeEventListener('keydown',resume);sound?.setMode(prefs.audio);syncPause();};
     listen(document,'pointerdown',resume);listen(document,'keydown',resume);
   }
-  if (saved.tales[saved.current]?.seen) $('start').textContent='Continue your story ↗';
+  syncTitle();
   syncPause();$('title-heading').focus();
   if(location.hash==='#plan')openPanel('plan');
   else if(demo&&new URLSearchParams(location.search || '').get('demo')==='1')openPanel('demo');

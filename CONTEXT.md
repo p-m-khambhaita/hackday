@@ -58,6 +58,7 @@ Settings include text size, high contrast, reduced motion, mono, sound off/calm/
 - Current save key: stillhere.presence.v1. Schema version 1 stores current tale and per-tale step, recognised action flags, completion and opening-seen state. Pending choice indices preserve a selected response before Continue, including across reload. Controller validates saved IDs, indices and effects against authored data.
 - Current preferences: stillhere.presence.access.v1. No typed private reflections or personal data are collected.
 - The prior prototype’s stillhere.sunday.v1 and stillhere.access.v1 remain untouched; progression differs and is not silently converted.
+- Start again (Pause, Settings and the title screen) confirms, removes stillhere.presence.v1, resets to the first tale and returns to the title; preferences are kept. The title button appears only when progress exists.
 - Local storage failures keep the game playable and show a warning.
 - Cache stillhere-presence-v8 includes both current runtime and retained prototype, five artwork files and product documentation. Only explicit same-project shell URLs are intercepted; the exact ?demo=1 navigation uses the canonical page cache. External support sites require network.
 - Add new runtime/assets to SHELL and bump CACHE for each release.

@@ -17,7 +17,7 @@ test('the deck presents the five required parts, in order, with the product open
 
 test('every script option covers the cover and all five sections, and the live cues point at real tour highlights', () => {
   const options = script.split(/^## /m).slice(1);
-  assert.equal(options.length, 3);
+  assert.equal(options.length, 4);
   const highlights = (read('js/presence-demo.js').match(/\{id:'/g) || []).length;
   for (const option of options) {
     const sections = [...option.matchAll(/^### (?:(\d) · )?(.+)$/gm)].map(m => m[1] || 'cover');
