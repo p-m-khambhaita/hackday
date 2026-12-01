@@ -6,8 +6,8 @@ Living status doc. **Update this whenever you finish a slice of work.** Read `PR
 
 A static, story-driven website about dementia, caring and preparing for death. Hack day project, 1 Dec 2026. Everything is fictional.
 
-- Live: https://p-m-khambhaita.github.io/still-here/
-- Repo: https://github.com/p-m-khambhaita/still-here
+- Live: https://p-m-khambhaita.github.io/hackday/
+- Repo: https://github.com/p-m-khambhaita/hackday
 - Hosting: GitHub Pages from `main` / root. No build step.
 
 ## File map

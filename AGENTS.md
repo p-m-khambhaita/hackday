@@ -16,7 +16,7 @@ Instructions for any coding agent (Claude, Codex, etc.) or human working in this
 
 - **Fictional and public content only.** No real people, no real bank names/logos, no LBG material, no real personal or financial data.
 - **No API keys or secrets** anywhere in the repo or browser code.
-- **Static only.** It must run on GitHub Pages with no build step. Use relative paths (the site lives at `/still-here/`).
+- **Static only.** It must run on GitHub Pages with no build step. Use relative paths (the site lives at `/hackday/`).
 - **Pin CDN versions** (e.g. `animejs/3.2.2`). Add any new cached file to `sw.js` and bump `CACHE` in `sw.js`.
 - **Not advice.** Guidance wording must stay general and link to NHS, GOV.UK or the named charities. Don't invent statistics or phone numbers.
 
